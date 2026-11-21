@@ -104,3 +104,8 @@
 	name = "Star Rod"
 	item_path = /obj/item/toy/starwand
 	ckeywhitelist = list("bluedragon66")
+
+/datum/loadout_item/toys/jamletplush
+	name = "\improper Republic Jamlet Commander plushie"
+	item_path = /obj/item/toy/plush/jamletplush
+	ckeywhitelist = null
