@@ -115,10 +115,13 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	var/job_spawn_title = victim?.mind?.assigned_role?.title
 	var/list/available = GLOB.start_landmarks_list.Copy()
 	var/obj/effect/landmark/start/spawnpoint
-	for(var/obj/effect/landmark/start/spawn_point as anything in GLOB.start_landmarks_list)
-		if(spawn_point.name == job_spawn_title)
-			spawnpoint = spawn_point
+	var/list/valid_spawnpoints
+	for(var/obj/effect/landmark/start/spawn_point as anything in available)
+		if(spawn_point.name != job_spawn_title)
+			continue
+		valid_spawnpoints += spawn_point
 
+	spawnpoint = pick(valid_spawnpoints)
 	if(isnull(spawnpoint))
 		spawnpoint = locate() in available
 		if(!spawnpoint) // last attempt
