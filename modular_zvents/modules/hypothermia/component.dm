@@ -505,10 +505,6 @@
 		qdel(src)
 		return
 
-	for (var/mob/living/remove_alert_from as anything in alerts)
-		remove_alert_from.clear_alert(alert_category)
-		alerts -= remove_alert_from
-
 	var/area/A = get_area(AM)
 	if(istype(A, /area/hypothermia) && !A.outdoors)
 		var/area/hypothermia/HA = A
@@ -519,11 +515,14 @@
 				var/temp_delta = heat_energy / (20 * volume)
 				HA.adjust_temperature_scaled(temp_delta, target_temperature)
 
+	var/list/in_range = list()
 	if(heat_range > 0)
 		for(var/mob/living/L in range(heat_range, parent))
-			var/atom/movable/screen/alert/heating/alert = L.throw_alert(alert_category, /atom/movable/screen/alert/heating, new_master = parent)
-			alert.desc = "[parent] is warming you."
-			alerts[L] = TRUE
+			in_range[L] = TRUE
+			if(!alerts[L])
+				var/atom/movable/screen/alert/heating/alert = L.throw_alert(alert_category, /atom/movable/screen/alert/heating, new_master = parent)
+				alert?.desc = "[parent] is warming you."
+				alerts[L] = TRUE
 
 			var/dist = get_dist(AM, L)
 			if(dist == 0)
@@ -532,6 +531,12 @@
 			var/effective_heat = heat_energy / (1 + dist * 2)
 			SEND_SIGNAL(L, COMSIG_MOB_HEAT_SOURCE_ACT, src, effective_heat * seconds_per_tick, target_temperature)
 
+	for(var/mob/living/left as anything in alerts)
+		if(in_range[left])
+			continue
+		if(!QDELETED(left))
+			left.clear_alert(alert_category)
+		alerts -= left
 
 /atom/movable/screen/alert/heating
 	name = "Heating"
