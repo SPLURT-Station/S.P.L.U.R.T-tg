@@ -41,6 +41,7 @@
 	)
 	disable_ai = TRUE
 	disable_synthetics = TRUE
+	custom_spawn_text = TRUE
 
 	var/planet_tempeture
 
@@ -71,7 +72,6 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 
 /datum/full_round_event/hypothermia/proc/hypothermia_setup(mob/living/victim)
 	intro_sequence(victim)
-	setup_hypothermia_fluff(victim)
 
 /datum/full_round_event/hypothermia/proc/intro_sequence(mob/living/victim)
 	victim.move_to_error_room()
@@ -80,52 +80,40 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	victim.Stun(50 SECONDS)
 
 	victim.dispatch_personal_announcement("WARNING! CRITICAL HULL DEPRESSURIZATION DETECTED! EMERGENCY LANDING IN 45 SECONDS! BRACE FOR IMPACT!", 'sound/announcer/intern/meteors.ogg')
-	sleep(10 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "30 SECONDS TO IMPACT! EVERYONE TAKE YOUR CRASH SEATS!", 'sound/effects/explosion/explosion_distant.ogg', 60), 10 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, null, 'sound/effects/explosion/explosionfar.ogg'), 16 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "20 SECONDS LEFT! BRACE FOR IMPACT!"), 20 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, null, 'sound/effects/explosion/explosionfar.ogg'), 23 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "10 SECONDS... BRACE! BRACE! BRACE!", 'sound/effects/alert.ogg', 70, 1), 28 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, null, 'sound/effects/explosion/explosion_distant.ogg'), 31 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "5 SECONDS...", 'sound/effects/explosion/explosion_distant.ogg', 80), 34 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(teleport_to_crashsite), victim), 34 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "Impact confirmed. All primary systems offline. External temperature: -15°C and dropping fast.", 'sound/effects/explosion/explosion_distant.ogg', 85), 43 SECONDS)
 
-	victim.dispatch_personal_announcement("30 SECONDS TO IMPACT! EVERYONE TAKE YOUR CRASH SEATS!", 'sound/effects/explosion/explosion_distant.ogg', volume = 60)
-	sleep(6 SECONDS)
-	SEND_SOUND(victim, 'sound/effects/explosion/explosionfar.ogg')
-
-	sleep(4 SECONDS)
-	victim.dispatch_personal_announcement("20 SECONDS LEFT! BRACE FOR IMPACT!")
-	sleep(3 SECONDS)
-	SEND_SOUND(victim, 'sound/effects/explosion/explosionfar.ogg')
-
-	sleep(5 SECONDS)
-
-	shake_camera(victim, 25, 2)
-
-	victim.dispatch_personal_announcement("10 SECONDS... BRACE! BRACE! BRACE!", volume = 70)
-	sleep(3 SECONDS)
-	SEND_SOUND(victim, 'sound/effects/explosion/explosion_distant.ogg')
-	sleep(3 SECONDS)
-	victim.dispatch_personal_announcement("5 SECONDS...", 'sound/effects/explosion/explosion_distant.ogg', volume = 80)
-	INVOKE_ASYNC(src, PROC_REF(teleport_to_crashsite), victim)
-	sleep(5 SECONDS)
-
-	victim.playsound_local(victim, 'sound/effects/explosion/explosioncreak1.ogg', 100)
-	shake_camera(victim, 50, 5)
-
-	sleep(6 SECONDS)
-	victim.dispatch_personal_announcement("Impact confirmed. All primary systems offline. External temperature: -15°C and dropping fast.", 'sound/effects/explosion/explosion_distant.ogg', volume = 85)
-
+/datum/full_round_event/hypothermia/proc/intro_beat(mob/living/victim, message, sound, volume = 50, rumble = 0)
+	if(QDELETED(victim))
+		return
+	if(message)
+		victim.dispatch_personal_announcement(message, sound || 'sound/effects/alert.ogg', volume)
+	else if(sound)
+		SEND_SOUND(victim, sound)
+	if(rumble)
+		shake_camera(victim, 10, rumble)
 
 /datum/full_round_event/hypothermia/proc/teleport_to_crashsite(mob/living/victim)
+	if(QDELETED(victim))
+		return
 	victim.clear_fullscreen("crash_blackout", animated = 1 SECONDS)
-	var/job_spawn_title = victim?.mind?.assigned_role?.title
+	var/job_spawn_title = victim.mind?.assigned_role?.title
 	var/list/available = GLOB.start_landmarks_list.Copy()
-	var/obj/effect/landmark/start/spawnpoint
-	var/list/valid_spawnpoints
+	var/list/valid_spawnpoints = list()
 	for(var/obj/effect/landmark/start/spawn_point as anything in available)
-		if(spawn_point.name != job_spawn_title)
-			continue
-		valid_spawnpoints += spawn_point
+		if(spawn_point.name == job_spawn_title)
+			valid_spawnpoints += spawn_point
 
-	spawnpoint = pick(valid_spawnpoints)
-	if(isnull(spawnpoint))
-		spawnpoint = locate() in available
-		if(!spawnpoint) // last attempt
-			spawnpoint = pick(available)
+	var/obj/effect/landmark/start/spawnpoint = length(valid_spawnpoints) ? pick(valid_spawnpoints) : (locate(/obj/effect/landmark/start) in available)
+	if(!spawnpoint && length(available))
+		spawnpoint = pick(available)
 	if(!spawnpoint)
 		message_admins("[victim] could not find a job based spawn point, please help [ADMIN_FLW(victim)]")
 		to_chat(victim, span_userdanger("ERROR: No valid spawn point found for you, something really fucked up. Contact an admin."))
@@ -138,26 +126,34 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 			)
 		)
 		return
-	var/saved_offset_y = victim.pixel_y
-	// var/saved_offset_x = victim.pixel_x
-	victim.pixel_y = 200
-	// victim.pixel_x = rand(-16, 16)
+	var/landing_offset_y = victim.pixel_y
+	victim.pixel_y = landing_offset_y + 200
 	victim.alpha = 0
-	victim.spin(3 SECONDS, 1)
 	victim.forceMove(get_turf(spawnpoint))
 	victim.Knockdown(3 SECONDS)
 	animate(victim, 1 SECONDS, alpha = 255)
-	animate(victim, 3 SECONDS, pixel_y = saved_offset_y, easing = BOUNCE_EASING, flags = ANIMATION_PARALLEL)
-	// animate(victim, 3 SECONDS, pixel_x = saved_offset_x, flags = ANIMATION_PARALLEL, easing = BOUNCE_EASING)
-	sleep(2.8 SECONDS)
-	INVOKE_ASYNC(src, PROC_REF(cause_crash_injury), victim)
+	animate(victim, 3 SECONDS, pixel_y = landing_offset_y, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
+	addtimer(CALLBACK(src, PROC_REF(crash_landing), victim), 3 SECONDS)
+
+/datum/full_round_event/hypothermia/proc/crash_landing(mob/living/victim)
+	if(QDELETED(victim))
+		return
+	victim.playsound_local(victim, 'sound/effects/explosion/explosioncreak1.ogg', 100)
+	shake_camera(victim, 15, 2)
 	victim.throw_at(get_step(victim, pick(GLOB.alldirs)), rand(1, 3), 2)
+	cause_crash_injury(victim)
+	setup_hypothermia_fluff(victim)
+	victim.client?.show_spawn_text_overlay(custom_text = {"
+		[victim.name] - [victim.mind?.assigned_role?.title || "Unknown"]
+		Uncharted ice world
+		[get_area_name(victim, format_text = TRUE) || "Unknown Location"]
+		[server_timestamp(format = "YYYY-MM-DD hh:mm:ss", ic_time = TRUE)] - No signal
+	"})
 
 /datum/full_round_event/hypothermia/proc/cause_crash_injury(mob/living/victim)
 	set waitfor = FALSE
 	victim.Knockdown(25 SECONDS)
 	victim.Stun(20 SECONDS)
-	shake_camera(victim, 50, 5)
 	to_chat(victim, span_userdanger("IMPACT! THE SHIP SLAMS INTO THE ICE! YOU ARE VIOLENTLY THROWN THROUGH THE WRECKAGE!"))
 	var/injured = FALSE
 

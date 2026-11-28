@@ -114,7 +114,7 @@
 	daylight = TRUE
 
 /area/hypothermia/outdoor/crashland
-	name = "Crash side"
+	name = "Crash site"
 	icon_state = "away1"
 
 /area/hypothermia/outdoor/query

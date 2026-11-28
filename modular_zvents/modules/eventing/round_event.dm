@@ -17,6 +17,7 @@
 	var/disable_synthetics = FALSE
 	var/custom_event_map
 	var/custom_map_path
+	var/custom_spawn_text = FALSE
 
 
 /datum/full_round_event/proc/before_initialization()

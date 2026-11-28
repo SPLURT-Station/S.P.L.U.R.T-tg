@@ -47,3 +47,8 @@
 	var/static/_dm_pad_37
 	var/static/_dm_pad_38
 	var/static/_dm_pad_39
+	var/static/_dm_pad_40
+	var/static/_dm_pad_41
+	var/static/_dm_pad_42
+	var/static/_dm_pad_43
+	var/static/_dm_pad_44

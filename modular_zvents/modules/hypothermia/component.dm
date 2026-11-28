@@ -543,6 +543,24 @@
 	icon_state = "template"
 	use_user_hud_icon = TRUE
 
+
+/atom/movable/screen/alert/heating/add_atom_icon(atom/atom)
+	var/mutable_appearance/atom_appearance = ..()
+	var/list/icon_dimensions = get_icon_dimensions(atom.icon)
+	var/width = icon_dimensions["width"]
+	var/height = icon_dimensions["height"]
+	if(width <= ICON_SIZE_X && height <= ICON_SIZE_Y)
+		return atom_appearance
+	atom_appearance.pixel_x = 0
+	atom_appearance.pixel_y = 0
+	atom_appearance.pixel_w = 0
+	atom_appearance.pixel_z = 0
+	var/matrix/fit = matrix()
+	fit.Scale(min(ICON_SIZE_X / width, ICON_SIZE_Y / height))
+	fit.Translate((ICON_SIZE_X - width) / 2, (ICON_SIZE_Y - height) / 2)
+	atom_appearance.transform = fit
+	return atom_appearance
+
 /atom/movable/screen/fullscreen/cold_effect
 	icon = 'modular_zvents/icons/fullscreen/fullscreen_effects.dmi'
 	icon_state = "hypothermiaoverlay"
