@@ -1,6 +1,6 @@
 PROCESSING_SUBSYSTEM_DEF(interactions)
 	name = "Interactions"
-	flags = SS_BACKGROUND | SS_POST_FIRE_TIMING
+	ss_flags = SS_BACKGROUND | SS_POST_FIRE_TIMING
 	init_order = INIT_ORDER_INTERACTIONS
 	wait = INTERACTION_SPEED_MIN
 	stat_tag = "ACT"
@@ -129,7 +129,7 @@ PROCESSING_SUBSYSTEM_DEF(interactions)
 		/datum/reagent/consumable/ethanol/hellfire,
 		/datum/reagent/consumable/ethanol/hotlime_miami,
 		/datum/reagent/consumable/ethanol/crevice_spike,
-		/datum/reagent/consumable/ethanol/isloation_cell/morphine,
+		/datum/reagent/consumable/ethanol/isolation_cell/morphine,
 		/datum/reagent/consumable/ethanol/chemical_ex,
 		/datum/reagent/consumable/ethanol/heart_of_gold,
 		/datum/reagent/consumable/ethanol/moth_in_chief,

@@ -2554,7 +2554,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
-/obj/item/stamp{
+/obj/item/stamp/granted{
 	pixel_x = 8;
 	pixel_y = 1
 	},
@@ -3587,14 +3587,11 @@
 	},
 /obj/effect/turf_decal/trimline/dark_red/line,
 /obj/structure/rack/shelf,
-/obj/item/ai_module/core/full/dauntless{
+/obj/item/ai_module/law/core/full/dauntless{
 	pixel_y = 3
 	},
-/obj/item/ai_module/supplied/freeform{
+/obj/item/ai_module/law/supplied/freeform{
 	pixel_y = 11
-	},
-/obj/item/ai_module/reset/purge{
-	pixel_y = -4
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless/sci/robotics)
@@ -3611,7 +3608,7 @@
 	name = "Vault Bolt Control";
 	req_access = list("syndicate")
 	},
-/obj/structure/closet/crate/goldcrate,
+/obj/structure/closet/crate/goldcrate/stocked,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless/command/vault)
 "pX" = (
@@ -5212,9 +5209,9 @@
 	},
 /obj/item/vending_refill/wardrobe/syndie_wardrobe,
 /obj/item/binoculars,
-/obj/item/computer_disk/syndicate/camera_app,
-/obj/item/computer_disk/syndicate/camera_app,
-/obj/item/computer_disk/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
 /obj/machinery/light/red/directional/east{
 	pixel_y = 16
 	},
@@ -5243,8 +5240,8 @@
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
-/obj/item/computer_disk/ordnance,
-/obj/item/computer_disk/ordnance,
+/obj/item/disk/computer/ordnance,
+/obj/item/disk/computer/ordnance,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless/sci/rnd)
 "wG" = (
@@ -7436,7 +7433,7 @@
 	dir = 10
 	},
 /obj/structure/cable,
-/obj/item/stack/sticky_tape,
+/obj/item/stack/medical/wrap/sticky_tape,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/space/has_grav/bubbers/dauntless/engineering)
 "Fk" = (
@@ -9743,7 +9740,7 @@
 /area/ruin/space/has_grav/bubbers/dauntless/service/diner)
 "Qo" = (
 /obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/computer_disk/ordnance,
+/obj/item/disk/computer/ordnance,
 /obj/item/modular_computer/laptop/preset/syndicate,
 /obj/item/transfer_valve,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
@@ -10588,7 +10585,7 @@
 	dir = 2
 	},
 /obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/mmi/posibrain,
+/obj/item/brain_processor/positronic,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
 	},

@@ -4,7 +4,7 @@
 	quickicspawn(target, src)
 
 /mob/dead/observer/proc/quickicspawn(mob/target, mob/user)
-	if(!isobserver(target) || !check_rights(R_SPAWN))
+	if(!isobserver(target) || !check_rights(R_SPAWN, FALSE))
 		return
 
 	/// Whether to spawn in with sparks or in a pod
@@ -23,7 +23,8 @@
 	var/outfit_option
 	/// Initial list of outfits
 	var/list/outfit_options = list(
-		"Bluespace Tech" = /datum/outfit/admin/bst,
+		"Bluespace Tech (Admin) (MODSuit)" = /datum/outfit/admin/bst/mod,
+		"Bluespace Tech (Admin)" = /datum/outfit/admin/bst,
 		"Naked" = /datum/outfit,
 		"Show All" = "Show All",
 	)
@@ -32,7 +33,7 @@
 	/// Whether to spawn with quirks and/or loadout
 	var/give_quirks_loadout
 	/// Quirk/loadout options
-	var/list/quirk_loadout_options = list("Quirks & Loadout", "Quirks Only", "Loadout Only", "Neither")
+	var/list/quirk_loadout_options = list("Quirks Only", "Loadout Only", "Quirks & Loadout", "None")
 
 	teleport_option = tgui_alert(user, "How would you like to be spawned in?", "IC Quick Spawn", teleport_options)
 	if(!teleport_option || teleport_option == teleport_options[3])
@@ -54,7 +55,7 @@
 		return
 
 	outfit_option = tgui_input_list(user, "Which outfit to use?", "IC Quick Spawn", outfit_options)
-	if(outfit_option == outfit_options[3])
+	if(outfit_option == outfit_options[4])
 		outfit_option = user.client.robust_dress_shop_skyrat()
 	else
 		outfit_option = outfit_options[outfit_option]
@@ -63,7 +64,7 @@
 
 	// The give return option is only relevant if the user is spawning in someone else
 	if(target != user)
-		give_return = tgui_alert(user, "Do you want to give them the power to return? Not recommended for non-admins.", "IC Quick Spawn", list("Yes", "No"))
+		give_return = tgui_alert(user, "Do you want to give them the power to return? Not recommended for non-admins.", "IC Quick Spawn", list("No", "Yes"))
 		if(!give_return)
 			return
 
@@ -82,10 +83,11 @@
 
 	if(give_quirks_loadout == quirk_loadout_options[1])
 		SSquirks.AssignQuirks(new_player, target.client)
-		new_player.equip_outfit_and_loadout(outfit_option, target.client?.prefs)
+		new_player.equipOutfit(outfit_option)
 	else if(give_quirks_loadout == quirk_loadout_options[2])
-		SSquirks.AssignQuirks(new_player, target.client)
+		new_player.equip_outfit_and_loadout(outfit_option, target.client?.prefs)
 	else if(give_quirks_loadout == quirk_loadout_options[3])
+		SSquirks.AssignQuirks(new_player, target.client)
 		new_player.equip_outfit_and_loadout(outfit_option, target.client?.prefs)
 	else if(give_quirks_loadout == quirk_loadout_options[4] || !give_quirks_loadout) // null case matches if they chose random character
 		new_player.equipOutfit(outfit_option)
@@ -102,11 +104,8 @@
 
 	if(teleport_option == teleport_options[1])
 		new_player.forceMove(current_turf)
+		do_sparks(10, TRUE, new_player, spark_type = /datum/effect_system/basic/spark_spread/quantum)
 		playsound(new_player, 'sound/effects/magic/Disable_Tech.ogg', 100, FALSE)
-		var/datum/effect_system/spark_spread/quantum/sparks = new
-		sparks.set_up(10, 1, new_player)
-		sparks.attach(get_turf(new_player))
-		sparks.start()
 	else if(teleport_option == teleport_options[2])
 		var/obj/structure/closet/supplypod/podspawn/empty_pod = new(null, pod_style)
 		new_player.forceMove(empty_pod)

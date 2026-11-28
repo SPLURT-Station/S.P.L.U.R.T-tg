@@ -2,7 +2,6 @@
 	title = JOB_TELECOMMS_SPECIALIST
 	description = "Monitor, configure, and maintain all station communications \
 		and assist with light engineering work."
-	department_head = list(JOB_CHIEF_ENGINEER)
 	faction = FACTION_STATION
 	total_positions = 1
 	spawn_positions = 1
@@ -39,10 +38,18 @@
 		/obj/item/reagent_containers/cup = 10,
 		/obj/item/stock_parts/subspace = 8,
 		/obj/item/banhammer = 8,
-		/obj/item/computer_disk/maintenance = 1,
+		/obj/item/disk/computer/maintenance = 1,
 	)
 	rpg_title = "Code Whisperer"
 	job_flags = STATION_JOB_FLAGS
+	alt_titles = list(
+		"Telecomms Specialist",
+		"Wireless Operator",
+		"Network Engineer",
+		"Sysadmin",
+		"Tram Technician",
+	)
+	tgui_icon = FA_ICON_RADIO
 
 /obj/effect/landmark/start/telecomms_specialist
 	name = "Telecomms Specialist"
@@ -55,13 +62,13 @@
 
 	id_trim = /datum/id_trim/job/telecomms_specialist
 	uniform = /obj/item/clothing/under/rank/engineering/engineer/skyrat/utility/telecomm
-	suit = /obj/item/clothing/suit/toggle/jacket/tcomm
+	suit = /obj/item/clothing/suit/toggle/labcoat/technical/engineer/tcomm
 	neck = /obj/item/clothing/neck/link_scryer
 	belt = /obj/item/storage/belt/utility/full/engi
 	ears = /obj/item/radio/headset/headset_eng
 	head = /obj/item/clothing/head/utility/hardhat/dblue
 	shoes = /obj/item/clothing/shoes/laceup
-	l_pocket = /obj/item/modular_computer/pda/telecomms
+	l_pocket = /obj/item/modular_computer/pda/crew/telecomms
 	r_pocket = /obj/item/holosign_creator/atmos
 
 	backpack = /obj/item/storage/backpack/industrial
@@ -77,7 +84,7 @@
 		/obj/item/paper/monitorkey,
 	)
 
-/obj/item/modular_computer/pda/telecomms
+/obj/item/modular_computer/pda/crew/telecomms
 	name = "telecomms PDA"
 	icon_state = "/obj/item/modular_computer/pda/telecomms"
 	greyscale_config = /datum/greyscale_config/tablet/stripe_split

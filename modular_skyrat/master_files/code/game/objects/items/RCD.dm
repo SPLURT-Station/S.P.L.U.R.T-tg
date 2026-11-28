@@ -78,7 +78,7 @@
 	desc = "A modified RCD that has less storage than your usual NT RCD is and has less construction options and has lost the ability to deconstruct in favor of being more accessible for synthetic repairs. Reload using metal, glass, or plasteel."
 	icon = 'modular_skyrat/master_files/icons/obj/tools.dmi'
 	icon_state = "roborcd"
-	worn_icon_state = "RCD"
+	inhand_icon_state = "roborcd"
 	lefthand_file = 'modular_skyrat/modules/aesthetics/tools/tools_lefthand.dmi'
 	righthand_file = 'modular_skyrat/modules/aesthetics/tools/tools_righthand.dmi'
 	max_matter = 50
@@ -89,3 +89,22 @@
 /obj/item/construction/rcd/robotics_rcd/interact_with_atom_secondary(atom/interacting_with, mob/living/user, list/modifiers)
 	balloon_alert(user, "no deconstruction mode")
 	return NONE
+
+//Research cyborg RCD upgrade
+/obj/item/construction/rcd/borg/robotics_rcd
+	name = "Robotics RCD"
+	desc = "A modified RCD designed specifically for synthetic repairs."
+	icon = 'modular_skyrat/master_files/icons/obj/tools.dmi'
+	icon_state = "roborcd"
+	inhand_icon_state = "roborcd"
+	lefthand_file = 'modular_skyrat/modules/aesthetics/tools/tools_lefthand.dmi'
+	righthand_file = 'modular_skyrat/modules/aesthetics/tools/tools_righthand.dmi'
+	action_slots = NONE
+	banned_upgrades = RCD_ALL_UPGRADES
+
+/obj/item/construction/rcd/borg/robotics_rcd/interact_with_atom_secondary(atom/interacting_with, mob/living/user, list/modifiers)
+	return ITEM_INTERACT_BLOCKING
+
+/obj/item/construction/rcd/borg/robotics_rcd/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	SHOULD_CALL_PARENT(FALSE)
+	return ITEM_INTERACT_BLOCKING

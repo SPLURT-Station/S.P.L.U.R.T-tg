@@ -21,16 +21,16 @@
 
 	var/mob/dead/observer/ghost = user.ghostize(FALSE)
 
-	var/datum/effect_system/spark_spread/quantum/sparks = new
-	sparks.set_up(10, 1, user)
-	sparks.attach(user.loc)
-	sparks.start()
+	do_sparks(10, TRUE, user, spark_type = /datum/effect_system/basic/spark_spread/quantum)
 
 	qdel(user)
-
 
 	// Get them back to their regular name.
 	ghost.set_ghost_appearance()
 	if(ghost.client && ghost.client.prefs)
 		ghost.deadchat_name = ghost.client.prefs?.read_preference(/datum/preference/name/real_name)
 
+/datum/action/cooldown/spell/return_back/ghostcafe
+	name = "Leave Cafe"
+	desc = "Leave the Cafe to observe the round."
+	invocation_type = INVOCATION_NONE

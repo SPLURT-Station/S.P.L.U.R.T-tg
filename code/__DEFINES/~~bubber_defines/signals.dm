@@ -4,8 +4,6 @@
 #define COMSIG_NAME_CHANGED "name_changed"
 ///from [/mob/living/carbon/human/Move]: ()
 #define COMSIG_NECK_STEP_ACTION "neck_step_action"
-/// from /obj/item/organ/proc/on_bodypart_remove(obj/item/bodypart/limb, movement_flags)
-#define COMSIG_ORGAN_BODYPART_REMOVED "organ_bodypart_removed"
 /// From /datum/controller/subsystem/economy/proc/issue_paydays()
 #define COMSIG_ON_BANK_ACCOUNT_PAYOUT "bank_account_payout"
 /// identical to COMSIG_MOB_APPLY_DAMAGE, but always runs, even if there is no damage
@@ -49,3 +47,29 @@
 /// returns the bitflag if it indeed reached max blood, otherwise NONE
 #define COMSIG_MOB_REACHED_MAX_BLOOD "mob_reached_max_blood"
 #define REACHED_MAX_BLOOD (1 << 0)
+
+/// From /obj/structure/trash_pile/attack_hand - trigged on successful search. (atom/source, obj/structure/trash_pile)
+#define COMSIG_LIVING_SEARCHED_TRASH_PILE "living_searched_trash_pile"
+/// From /datum/component/cleaner/proc/clean - triggered on successful clean. (/datum/component/cleaner/source, mob/living/user)
+#define COMSIG_ATOM_POST_CLEAN "atom_post_clean"
+
+// CORRUPTION SIGNALS
+
+/// From /obj/structure/fleshmind/structure/proc/activate_ability() (src)
+#define COMSIG_CORRUPTION_STRUCTURE_ABILITY_TRIGGERED "corruption_structure_ability_triggered"
+
+/// From /mob/living/basic/fleshmind/phaser/proc/phase_move_to(atom/target, nearby = FALSE)
+#define COMSIG_PHASER_PHASE_MOVE "phaser_phase_move"
+/// from /mob/living/basic/fleshmind/phaser/proc/enter_nearby_closet()
+#define COMSIG_PHASER_ENTER_CLOSET "phaser_enter_closet"
+
+/// from /obj/structure/fleshmind/structure/core/proc/rally_troops()
+#define COMSIG_FLESHMIND_CORE_RALLY "fleshmind_core_rally"
+
+#define COMSIG_MECHIVER_CONVERT "mechiver_convert"
+
+//#define COMSIG_CORE_DEATH "fleshmind_core_death"
+
+#define COMSIG_HERETIC_CURSED_TARGET "heretic_cursed_target"
+#define COMSIG_HERETIC_STOLE_MONEY "heretic_stole_money"
+#define COMSIG_HERETIC_POTION_CONSUMED "heretic_potion_consumed"

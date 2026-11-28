@@ -10,7 +10,7 @@
 		//knot_try(target, user, CLIMAX_POSITION_TARGET, knotfucking)
 		btm = user
 	if(user.client?.prefs?.read_preference(/datum/preference/choiced/erp_status_extmharm) != "No" || target.client?.prefs?.read_preference(/datum/preference/choiced/erp_status_extmharm) != "No")
-		if(btm.stat > UNCONSCIOUS) // Got damn, quit fucking yourself into a paste, top can keep going I guess
+		if(btm.stat > HARD_CRIT) // Got damn, quit fucking yourself into a paste, top can keep going I guess
 			btm.apply_damage(2, BRUTE)
 	..()
 
@@ -27,8 +27,16 @@
 		"slams their %KNOT% in and out of %TARGET%'s cunt."
 	)
 	sound_possible = list(
-		'modular_zzplurt/sound/interactions/champ1.ogg',
-		'modular_zzplurt/sound/interactions/champ2.ogg'
+		'modular_zzplurt/sound/interactions/WetPlap01.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap02.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap03.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap04.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap05.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap06.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap07.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap08.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap09.ogg',
+		'modular_zzplurt/sound/interactions/WetPlap10.ogg'
 	)
 	sound_range = 1
 	sound_use = TRUE
@@ -92,7 +100,7 @@
 	if(user.client?.prefs?.read_preference(/datum/preference/choiced/erp_status_extmharm) != "No" || target.client?.prefs?.read_preference(/datum/preference/choiced/erp_status_extmharm) != "No")
 		var/stat_before = target.stat
 		target.adjust_oxy_loss(3)
-		if(target.stat == UNCONSCIOUS && stat_before != UNCONSCIOUS)
+		if(target.stat == HARD_CRIT && stat_before != HARD_CRIT)
 			message = list("%TARGET% passes out on %USER%'s %KNOT%.")
 
 /datum/interaction/lewd/knotting/knotfucking/knotfuck_nipple

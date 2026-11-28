@@ -1,8 +1,4 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"aa" = (
-/obj/structure/transit_tube/curved,
-/turf/template_noop,
-/area/space/nearstation)
 "ab" = (
 /turf/closed/mineral/random,
 /area/ruin/space/has_grav/port_tarkon/asteroid)
@@ -81,9 +77,17 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
 "aw" = (
+/obj/machinery/mineral/stacking_machine{
+	id_tag = "tarkon"
+	},
 /obj/structure/window/reinforced/survival_pod/spawner/directional/west,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
+"ax" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "ay" = (
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/developement)
@@ -242,8 +246,9 @@
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 8
 	},
-/obj/machinery/computer/rdconsole{
-	dir = 4
+/obj/machinery/computer/rdconsole/unlocked{
+	dir = 4;
+	req_access = null
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
@@ -637,10 +642,6 @@
 /obj/machinery/camera/preset/tarkon/directional/north,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
-"cp" = (
-/obj/structure/transit_tube/curved/flipped,
-/turf/template_noop,
-/area/space/nearstation)
 "cq" = (
 /obj/machinery/light/small/directional/east,
 /obj/machinery/hydroponics/constructable,
@@ -701,11 +702,6 @@
 /obj/machinery/power/apc/auto_name/directional/west,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/power2)
-"cy" = (
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/wood/large,
-/area/ruin/space/has_grav/port_tarkon/lounge)
 "cA" = (
 /obj/structure/alien/egg/burst,
 /turf/open/floor/plating,
@@ -1045,10 +1041,6 @@
 /obj/structure/chair/office/light,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"dC" = (
-/obj/structure/lattice/catwalk,
-/turf/open/space/basic,
-/area/solars/tarkon)
 "dE" = (
 /obj/machinery/firealarm/directional/west,
 /obj/effect/turf_decal/tile/blue/half{
@@ -1575,6 +1567,15 @@
 /obj/item/reagent_containers/dropper,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"fm" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/disposalpipe/segment,
+/obj/structure/lattice/catwalk,
+/obj/structure/cable/layer3,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "fp" = (
 /obj/effect/turf_decal/trimline/purple/filled/warning,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -1592,12 +1593,6 @@
 /obj/effect/turf_decal/tile/neutral/anticorner,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
-"fs" = (
-/obj/structure/transit_tube/junction{
-	dir = 8
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "ft" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -1619,6 +1614,10 @@
 /obj/structure/fans/tiny,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/developement)
+"fx" = (
+/obj/item/stack/cable_coil/five,
+/turf/template_noop,
+/area/space/nearstation)
 "fy" = (
 /obj/structure/cable,
 /turf/open/floor/iron,
@@ -1645,12 +1644,6 @@
 /obj/structure/trash_pile,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/atmos)
-"fE" = (
-/obj/structure/transit_tube/diagonal{
-	dir = 4
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "fF" = (
 /obj/structure/bodycontainer/morgue{
 	dir = 1
@@ -2038,15 +2031,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"gU" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/developement)
 "gV" = (
 /turf/open/misc/asteroid/airless,
 /area/ruin/space/has_grav/port_tarkon/asteroid)
@@ -2238,6 +2222,13 @@
 	amount = 5
 	},
 /obj/item/mod/module/jetpack/advanced,
+/obj/item/circuitboard/computer/rdconsole/unlocked{
+	req_access = null
+	},
+/obj/item/circuitboard/computer/rdconsole/unlocked{
+	req_access = null;
+	pixel_y = -4
+	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
 "hz" = (
@@ -2296,10 +2287,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
-"hG" = (
-/obj/structure/fluff/metalpole,
-/turf/template_noop,
-/area/space/nearstation)
 "hH" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/table/reinforced/rglass,
@@ -2408,6 +2395,15 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"hY" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "ia" = (
 /turf/closed/mineral/random/high_chance,
 /area/ruin/space/has_grav/port_tarkon/asteroid)
@@ -2768,6 +2764,10 @@
 /obj/structure/alien/egg/burst,
 /turf/open/floor/circuit,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
+"jr" = (
+/obj/structure/transit_tube/curved,
+/turf/template_noop,
+/area/space/nearstation)
 "js" = (
 /obj/structure/alien/weeds/node,
 /turf/open/floor/plating,
@@ -2852,10 +2852,6 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/forehall)
-"jH" = (
-/obj/structure/transit_tube/crossing/horizontal,
-/turf/template_noop,
-/area/space/nearstation)
 "jJ" = (
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 4
@@ -2875,6 +2871,10 @@
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
+"jM" = (
+/obj/structure/transit_tube/crossing,
+/turf/template_noop,
+/area/space/nearstation)
 "jN" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored/plasma_output/tarkon{
 	dir = 8
@@ -2898,10 +2898,10 @@
 	dir = 4
 	},
 /obj/structure/safe/floor,
-/obj/item/bitrunning_disk/prefs,
-/obj/item/bitrunning_disk/prefs,
-/obj/item/bitrunning_disk/prefs,
-/obj/item/bitrunning_disk/prefs,
+/obj/item/disk/bitrunning/prefs,
+/obj/item/disk/bitrunning/prefs,
+/obj/item/disk/bitrunning/prefs,
+/obj/item/disk/bitrunning/prefs,
 /obj/item/circuitboard/computer/order_console/bitrunning,
 /obj/item/market_uplink/blackmarket,
 /turf/open/floor/iron,
@@ -3013,10 +3013,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
-"kl" = (
-/obj/structure/lattice/catwalk,
-/turf/template_noop,
-/area/space/nearstation)
 "km" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
 /obj/machinery/portable_atmospherics/canister/nitrous_oxide,
@@ -3108,12 +3104,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
-"kD" = (
-/obj/structure/transit_tube/curved/flipped{
-	dir = 4
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "kF" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -3167,6 +3157,16 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/engineering)
+"kQ" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 5
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "kR" = (
 /obj/effect/turf_decal/tile/blue/half,
 /obj/structure/reagent_dispensers/fueltank/large,
@@ -3278,6 +3278,15 @@
 /obj/structure/extinguisher_cabinet/directional/north,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/porthall)
+"lr" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable/layer3,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "ls" = (
 /obj/structure/training_machine,
 /obj/item/target/syndicate,
@@ -3401,11 +3410,14 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
 "lL" = (
-/obj/machinery/atmospherics/components/unary/passive_vent/layer2{
+/obj/machinery/modular_computer{
 	dir = 4
 	},
-/turf/template_noop,
-/area/space/nearstation)
+/obj/effect/turf_decal/tile/blue/anticorner{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "lM" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -3418,6 +3430,16 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
+"lQ" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 6
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "lR" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/plating,
@@ -3549,6 +3571,10 @@
 "mu" = (
 /turf/closed/wall/r_wall,
 /area/ruin/space/has_grav/port_tarkon/trauma)
+"mv" = (
+/obj/structure/transit_tube/crossing/horizontal,
+/turf/template_noop,
+/area/space/nearstation)
 "mw" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -3693,13 +3719,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
-"mW" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/transit_tube/curved/flipped{
-	dir = 8
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "mZ" = (
 /obj/effect/turf_decal/sand,
 /obj/machinery/light/small/directional/east,
@@ -3737,14 +3756,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"nf" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment,
-/turf/template_noop,
-/area/space/nearstation)
 "ng" = (
 /obj/machinery/vending/dinnerware,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
@@ -3898,6 +3909,10 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/porthall)
+"nJ" = (
+/obj/structure/fluff/metalpole,
+/turf/template_noop,
+/area/space/nearstation)
 "nL" = (
 /obj/machinery/airalarm/directional/east,
 /obj/effect/mapping_helpers/airalarm/all_access,
@@ -3979,13 +3994,16 @@
 	dir = 1
 	},
 /obj/structure/table/reinforced,
-/obj/item/hackc{
-	pixel_x = 10
-	},
-/obj/item/hackc{
-	pixel_x = -10
-	},
-/obj/item/hackc,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
+/obj/item/flashlight/lantern,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "nY" = (
@@ -4054,17 +4072,6 @@
 /obj/machinery/recycler,
 /turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/port_tarkon/cargo)
-"ok" = (
-/obj/structure/transit_tube/diagonal,
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "ol" = (
 /obj/machinery/light/directional/west,
 /obj/effect/turf_decal/tile/brown/half{
@@ -4178,17 +4185,6 @@
 "oK" = (
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/dorms)
-"oL" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "oM" = (
 /obj/machinery/light/directional/south,
 /obj/effect/turf_decal/tile/brown/anticorner{
@@ -4264,13 +4260,7 @@
 	dir = 1
 	},
 /obj/machinery/camera/preset/tarkon/directional/north,
-/obj/structure/table/reinforced,
-/obj/item/flashlight/lantern,
-/obj/item/flashlight/lantern,
-/obj/item/flashlight/lantern,
-/obj/item/flashlight/lantern,
-/obj/item/flashlight/lantern,
-/obj/item/flashlight/lantern,
+/obj/effect/mob_spawn/ghost_role/human/tarkon/sec,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "oY" = (
@@ -4292,10 +4282,6 @@
 /obj/machinery/door/puzzle/keycard/personal_ensign,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
-"pe" = (
-/obj/structure/transit_tube/diagonal,
-/turf/template_noop,
-/area/space/nearstation)
 "pf" = (
 /obj/structure/table/reinforced,
 /obj/item/pipe_dispenser,
@@ -4306,9 +4292,6 @@
 /obj/item/construction/rcd/arcd/tarkon,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/atmos)
-"ph" = (
-/turf/closed/wall,
-/area/space/nearstation)
 "pi" = (
 /obj/structure/rack,
 /obj/item/keycard/tarkon_job_command,
@@ -4399,6 +4382,10 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aiante)
+"py" = (
+/obj/structure/transit_tube/diagonal,
+/turf/template_noop,
+/area/space/nearstation)
 "pz" = (
 /obj/machinery/computer/operating{
 	dir = 8
@@ -4565,17 +4552,6 @@
 /obj/machinery/light_switch/directional/north,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
-"pY" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 9
-	},
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/afthall)
 "pZ" = (
 /obj/effect/turf_decal/tile/green/half{
 	dir = 8
@@ -4831,9 +4807,6 @@
 /obj/effect/mapping_helpers/apc/unlocked,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/port_tarkon/dorms)
-"qR" = (
-/turf/open/floor/plating/airless,
-/area/space/nearstation)
 "qS" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 4
@@ -4845,6 +4818,13 @@
 /obj/structure/alien/resin/membrane,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"qV" = (
+/obj/machinery/computer,
+/obj/machinery/light/directional/west{
+	dir = 1
+	},
+/turf/open/floor/plating/reinforced,
+/area/ruin/space/has_grav/port_tarkon/cargo)
 "qW" = (
 /obj/machinery/disposal/bin,
 /obj/structure/disposalpipe/trunk{
@@ -5186,11 +5166,6 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"si" = (
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/secoff)
 "sj" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/yellow/half{
@@ -5312,6 +5287,14 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
+"sF" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment,
+/turf/template_noop,
+/area/space/nearstation)
 "sG" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -5423,13 +5406,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
-"sW" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/white,
-/area/ruin/space/has_grav/port_tarkon/trauma)
 "sX" = (
 /obj/effect/turf_decal/tile/blue/anticorner{
 	dir = 1
@@ -5567,14 +5543,6 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
-"tx" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/disposalpipe/segment,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/turf/open/space/basic,
-/area/space/nearstation)
 "ty" = (
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 4
@@ -5733,7 +5701,7 @@
 /area/ruin/space/has_grav/port_tarkon/storage)
 "uf" = (
 /obj/structure/safe/floor,
-/obj/item/ai_module/supplied/freeform,
+/obj/item/ai_module/law/supplied/freeform,
 /obj/item/circuitboard/aicore,
 /obj/item/stack/sheet/rglass,
 /obj/item/stack/sheet/rglass,
@@ -5743,7 +5711,7 @@
 /obj/item/stack/sheet/rglass,
 /obj/item/stack/sheet/rglass,
 /obj/item/stack/cable_coil/thirty,
-/obj/item/mmi/posibrain/sphere,
+/obj/item/brain_processor/positronic/sphere,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aiante)
 "ug" = (
@@ -5826,16 +5794,6 @@
 /obj/effect/mapping_helpers/apc/full_charge,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/viro)
-"uv" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 6
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "uw" = (
 /obj/effect/turf_decal/tile/yellow/half{
 	dir = 1
@@ -5857,12 +5815,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
-"uB" = (
-/obj/effect/turf_decal/tile/bar/opposingcorners,
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/kitchen)
 "uC" = (
 /obj/effect/turf_decal/tile/blue/half{
 	dir = 1
@@ -6144,7 +6096,7 @@
 	pixel_x = 3;
 	pixel_y = -4
 	},
-/obj/item/mmi/posibrain/sphere,
+/obj/item/brain_processor/positronic/sphere,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
 "vy" = (
@@ -6339,16 +6291,6 @@
 	},
 /turf/open/floor/grass,
 /area/ruin/space/has_grav/port_tarkon/park)
-"we" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "wf" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -6585,14 +6527,6 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
-"wU" = (
-/obj/structure/transit_tube/diagonal{
-	dir = 4
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/cable,
-/turf/template_noop,
-/area/space/nearstation)
 "wV" = (
 /obj/machinery/airlock_sensor/incinerator_tarkon{
 	pixel_x = 6;
@@ -6616,9 +6550,9 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
 "wZ" = (
-/obj/item/stack/sticky_tape/surgical,
+/obj/item/stack/medical/wrap/sticky_tape/surgical,
 /obj/structure/table/glass,
-/obj/item/stack/sticky_tape/surgical,
+/obj/item/stack/medical/wrap/sticky_tape/surgical,
 /obj/item/stack/medical/bone_gel,
 /obj/machinery/light/directional/north,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -6656,10 +6590,6 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/forehall)
-"xg" = (
-/obj/structure/lattice,
-/turf/template_noop,
-/area/space/nearstation)
 "xh" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -6825,6 +6755,13 @@
 /obj/structure/alien/weeds/node,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"xK" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/transit_tube/curved/flipped{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "xL" = (
 /obj/machinery/door/firedoor/solid,
 /obj/structure/disposalpipe/segment{
@@ -6994,12 +6931,6 @@
 /obj/structure/spawner/tarkon_xenos/minor,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/viro)
-"ys" = (
-/obj/structure/transit_tube/curved/flipped,
-/obj/structure/lattice/catwalk,
-/obj/structure/cable,
-/turf/template_noop,
-/area/space/nearstation)
 "yt" = (
 /obj/machinery/firealarm/directional/east,
 /obj/machinery/light/directional/east,
@@ -7054,6 +6985,10 @@
 	},
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/port_tarkon/dorms)
+"yE" = (
+/obj/structure/transit_tube/curved/flipped,
+/turf/template_noop,
+/area/space/nearstation)
 "yF" = (
 /obj/machinery/camera/preset/tarkon/directional/south,
 /turf/open/floor/grass,
@@ -7197,15 +7132,6 @@
 /obj/machinery/light/floor,
 /turf/open/floor/wood/parquet,
 /area/ruin/space/has_grav/port_tarkon/lounge)
-"zd" = (
-/obj/machinery/modular_computer/console{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/blue/anticorner{
-	dir = 8
-	},
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "ze" = (
 /obj/effect/mapping_helpers/broken_floor,
 /obj/effect/turf_decal/tile/purple/half,
@@ -7580,6 +7506,17 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/porthall)
+"Am" = (
+/obj/structure/transit_tube/curved/flipped{
+	dir = 1
+	},
+/turf/template_noop,
+/area/space/nearstation)
+"An" = (
+/mob/living/basic/carp/mega,
+/obj/machinery/camera/preset/tarkon/directional/north,
+/turf/open/floor/plating/airless,
+/area/space/nearstation)
 "Ao" = (
 /obj/effect/turf_decal/tile/purple/half,
 /obj/structure/table/optable,
@@ -7703,6 +7640,14 @@
 /obj/structure/alien/resin,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
+"AH" = (
+/obj/structure/transit_tube/diagonal{
+	dir = 4
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "AI" = (
 /turf/closed/wall,
 /area/ruin/space/has_grav/port_tarkon/toolstorage)
@@ -7987,12 +7932,31 @@
 /obj/structure/sign/warning/explosives,
 /turf/closed/wall/r_wall,
 /area/ruin/space/has_grav/port_tarkon/developement)
+"BG" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 10
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "BH" = (
 /obj/machinery/processor,
 /obj/structure/table/reinforced/titaniumglass,
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/kitchen)
+"BI" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 9
+	},
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/port_tarkon/afthall)
 "BJ" = (
 /obj/machinery/computer/pod/old/mass_driver_controller/ordnancedriver{
 	pixel_y = 22
@@ -8050,14 +8014,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
-"BR" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/centerhall)
 "BS" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/misc/asteroid/airless,
@@ -8084,24 +8040,12 @@
 	},
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/porthall)
-"BV" = (
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/mining)
 "BW" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/port_tarkon/cargo)
-"BX" = (
-/obj/effect/spawner/structure/window/reinforced,
-/obj/structure/transit_tube/curved{
-	dir = 8
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "BY" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
@@ -8662,11 +8606,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/viro)
-"Ek" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/cable,
-/turf/template_noop,
-/area/space/nearstation)
 "El" = (
 /obj/machinery/door/airlock/mining/glass,
 /obj/effect/turf_decal/sand/plating,
@@ -9108,15 +9047,6 @@
 /obj/structure/trash_pile,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/porthall)
-"FM" = (
-/obj/machinery/modular_computer/console{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/blue/anticorner{
-	dir = 8
-	},
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "FN" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/alien/weeds/node,
@@ -9229,6 +9159,14 @@
 /obj/structure/alien/egg/burst,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/viro)
+"Gi" = (
+/obj/structure/transit_tube/junction{
+	dir = 1
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "Gj" = (
 /obj/machinery/firealarm/directional/east,
 /obj/effect/turf_decal/tile/blue/half{
@@ -9279,17 +9217,16 @@
 /obj/machinery/door/firedoor/solid,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/porthall)
-"Gs" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/cable,
-/turf/open/space/basic,
-/area/solars/tarkon)
 "Gt" = (
 /obj/effect/turf_decal/trimline/purple/filled/warning{
 	dir = 4
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"Gv" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/solars/tarkon)
 "Gx" = (
 /obj/structure/closet/crate,
 /obj/item/target/alien,
@@ -9463,6 +9400,12 @@
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/port_tarkon/dorms)
+"Hd" = (
+/obj/structure/transit_tube/diagonal{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "Hh" = (
 /obj/structure/closet,
 /obj/item/pickaxe/silver,
@@ -9809,6 +9752,15 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
+"Iv" = (
+/obj/machinery/modular_computer{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/blue/anticorner{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "Iy" = (
 /obj/effect/turf_decal/tile/brown/half{
 	dir = 4
@@ -10046,11 +9998,6 @@
 /obj/machinery/autolathe,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
-"Jn" = (
-/mob/living/basic/carp/mega,
-/obj/machinery/camera/preset/tarkon/directional/north,
-/turf/open/floor/plating/airless,
-/area/space/nearstation)
 "Jo" = (
 /obj/effect/turf_decal/stripes{
 	dir = 1
@@ -10393,6 +10340,12 @@
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
+"KE" = (
+/obj/structure/transit_tube/junction{
+	dir = 8
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "KF" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -10440,15 +10393,6 @@
 /obj/structure/alien/egg/burst,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/aiante)
-"KO" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/disposalpipe/segment,
-/obj/structure/lattice/catwalk,
-/obj/structure/cable/layer3,
-/obj/structure/cable,
-/turf/open/space/basic,
-/area/space/nearstation)
 "KP" = (
 /obj/structure/rack,
 /obj/item/gun/energy/laser/carbine/practice{
@@ -10645,12 +10589,6 @@
 /obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"Lt" = (
-/obj/machinery/holopad/secure,
-/obj/structure/alien/weeds/node,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/port_tarkon/comms)
 "Lu" = (
 /obj/effect/turf_decal/tile/purple/half,
 /obj/structure/table/reinforced,
@@ -10706,6 +10644,10 @@
 /obj/structure/alien/resin/membrane,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/aiante)
+"LE" = (
+/obj/structure/lattice/catwalk,
+/turf/template_noop,
+/area/space/nearstation)
 "LF" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -10771,10 +10713,6 @@
 /obj/structure/reagent_dispensers/wall/virusfood/directional/north,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/viro)
-"LR" = (
-/obj/effect/spawner/structure/window/reinforced,
-/turf/open/floor/plating/airless,
-/area/space/nearstation)
 "LS" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -10858,6 +10796,8 @@
 /obj/item/storage/box/nif_ghost_box/ghost_role{
 	pixel_x = -7
 	},
+/obj/item/storage/belt/utility/full,
+/obj/item/storage/belt/utility/full,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "Mc" = (
@@ -10910,6 +10850,16 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/afthall)
+"Mk" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "Ml" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 1
@@ -10929,13 +10879,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
-"Mq" = (
-/obj/machinery/light/directional/west{
-	dir = 1
-	},
-/obj/structure/frame/computer,
-/turf/open/floor/plating/reinforced,
-/area/ruin/space/has_grav/port_tarkon/cargo)
 "Mr" = (
 /obj/machinery/camera/emp_proof/directional/west{
 	network = list("tarkon")
@@ -10952,12 +10895,6 @@
 "Mv" = (
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/vault)
-"Mw" = (
-/obj/structure/transit_tube/curved{
-	dir = 4
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "Mx" = (
 /obj/machinery/light/directional/east,
 /obj/effect/turf_decal/tile/yellow/half{
@@ -11089,6 +11026,12 @@
 /obj/structure/cable,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/dorms)
+"MX" = (
+/obj/structure/transit_tube/curved/flipped{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "MZ" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -11110,9 +11053,9 @@
 /obj/item/clothing/under/tarkon/sec,
 /obj/item/clothing/under/tarkon/sec,
 /obj/item/clothing/under/tarkon/sec,
-/obj/item/storage/backpack/duffelbag/sec/redsec,
-/obj/item/storage/backpack/satchel/sec/redsec,
-/obj/item/storage/backpack/security/redsec,
+/obj/item/storage/backpack/duffelbag/sec,
+/obj/item/storage/backpack/satchel/sec,
+/obj/item/storage/backpack/security,
 /obj/item/clothing/head/utility/welding/hat,
 /obj/item/clothing/head/utility/welding/hat,
 /turf/open/floor/wood,
@@ -11140,6 +11083,12 @@
 /obj/machinery/camera/preset/tarkon/directional/north,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
+"Ng" = (
+/obj/structure/transit_tube/curved/flipped,
+/obj/structure/lattice/catwalk,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "Nh" = (
 /obj/structure/toilet{
 	dir = 8
@@ -11174,6 +11123,14 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/mining)
+"Nn" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/disposalpipe/segment,
+/obj/structure/cable/layer3,
+/turf/template_noop,
+/area/space/nearstation)
 "No" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -11455,15 +11412,6 @@
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/kitchen)
-"Oq" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable/layer3,
-/obj/structure/cable,
-/turf/open/space/basic,
-/area/space/nearstation)
 "Or" = (
 /obj/effect/mapping_helpers/broken_floor,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -11493,6 +11441,10 @@
 /obj/structure/cable,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"Ow" = (
+/obj/structure/lattice/catwalk,
+/turf/template_noop,
+/area/solars/tarkon)
 "Oy" = (
 /obj/structure/chair/office{
 	dir = 8
@@ -11695,10 +11647,6 @@
 /obj/structure/table/reinforced,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
-"Pj" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/floor/plating/airless,
-/area/space/nearstation)
 "Pk" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -11769,7 +11717,7 @@
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/engineering)
 "Pu" = (
-/obj/machinery/ammo_workbench/unlocked,
+/obj/machinery/ammo_workbench/prefilled/unlocked,
 /obj/effect/turf_decal/tile/red/real_red/half{
 	dir = 1
 	},
@@ -11821,14 +11769,6 @@
 	},
 /turf/open/floor/wood/large,
 /area/ruin/space/has_grav/port_tarkon/garden)
-"PB" = (
-/obj/structure/transit_tube/junction{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/cable,
-/turf/template_noop,
-/area/space/nearstation)
 "PC" = (
 /obj/structure/railing/wooden_fencing,
 /turf/open/floor/grass/lavaland{
@@ -11843,16 +11783,6 @@
 "PI" = (
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/porthall)
-"PK" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 10
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "PL" = (
 /turf/closed/wall/r_wall,
 /area/ruin/space/has_grav/port_tarkon/forehall)
@@ -11876,6 +11806,17 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/toolstorage)
+"PR" = (
+/obj/structure/transit_tube/diagonal,
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "PS" = (
 /obj/structure/extinguisher_cabinet{
 	pixel_x = -5;
@@ -11883,7 +11824,7 @@
 	},
 /obj/structure/table/glass,
 /obj/machinery/smartfridge/disks,
-/obj/item/disk/plantgene,
+/obj/item/disk/computer/plantgene,
 /obj/structure/disposalpipe/segment{
 	dir = 4
 	},
@@ -11909,6 +11850,13 @@
 /obj/effect/turf_decal/tile/purple/half,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/porthall)
+"PV" = (
+/obj/structure/sign/warning/secure_area{
+	desc = "A warning sign which reads 'BOMB RANGE";
+	name = "BOMB RANGE"
+	},
+/turf/closed/wall,
+/area/space/nearstation)
 "PW" = (
 /obj/structure/window/reinforced/spawner/directional/north,
 /obj/effect/turf_decal/tile/red/fourcorners{
@@ -11925,6 +11873,12 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/secoff)
+"Qa" = (
+/obj/structure/transit_tube/curved{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "Qb" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -11938,10 +11892,15 @@
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
 "Qd" = (
+/obj/structure/table/reinforced,
+/obj/item/hackc{
+	pixel_x = 10
+	},
+/obj/item/hackc{
+	pixel_x = -10
+	},
+/obj/item/hackc,
 /obj/effect/turf_decal/tile/yellow/anticorner,
-/obj/structure/table,
-/obj/item/storage/belt/utility/full,
-/obj/item/storage/belt/utility/full,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "Qe" = (
@@ -11987,7 +11946,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/table/reinforced,
 /obj/item/pipe_dispenser,
-/obj/item/computer_disk/ordnance,
+/obj/item/disk/computer/ordnance,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
 "Qn" = (
@@ -12013,11 +11972,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/comms)
-"Qt" = (
-/obj/structure/lattice/catwalk,
-/obj/item/stack/cable_coil/five,
-/turf/open/space/basic,
-/area/solars/tarkon)
 "Qu" = (
 /obj/effect/spawner/structure/window/reinforced,
 /obj/structure/disposalpipe/segment{
@@ -12133,6 +12087,13 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/developement)
+"QI" = (
+/obj/effect/spawner/structure/window/reinforced,
+/obj/structure/transit_tube/curved{
+	dir = 8
+	},
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/comms)
 "QJ" = (
 /obj/effect/turf_decal/tile/blue/half{
 	dir = 1
@@ -12195,6 +12156,10 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"QY" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/floor/plating/airless,
+/area/space/nearstation)
 "QZ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -12278,10 +12243,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
-"Rn" = (
-/obj/structure/transit_tube/crossing,
-/turf/template_noop,
-/area/space/nearstation)
 "Ro" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
@@ -12362,12 +12323,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"RE" = (
-/obj/structure/transit_tube/curved/flipped{
-	dir = 1
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "RF" = (
 /obj/structure/cable,
 /obj/effect/turf_decal/tile/yellow/half,
@@ -12594,7 +12549,7 @@
 /obj/effect/turf_decal/tile/yellow/anticorner{
 	dir = 4
 	},
-/obj/effect/mob_spawn/ghost_role/human/tarkon,
+/obj/effect/mob_spawn/ghost_role/robot/tarkon,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "Ss" = (
@@ -12645,10 +12600,6 @@
 /obj/machinery/firealarm/directional/west,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/forehall)
-"SA" = (
-/obj/structure/lattice,
-/turf/open/space/basic,
-/area/solars/tarkon)
 "SB" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
@@ -12681,11 +12632,6 @@
 /obj/effect/mapping_helpers/broken_floor,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
-"SG" = (
-/obj/structure/lattice,
-/obj/item/stack/cable_coil/five,
-/turf/open/space/basic,
-/area/solars/tarkon)
 "SH" = (
 /obj/machinery/quantumpad,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -12826,6 +12772,10 @@
 /obj/structure/alien/resin,
 /turf/open/floor/circuit,
 /area/ruin/space/has_grav/port_tarkon/aichamber)
+"Tb" = (
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/plating/airless,
+/area/space/nearstation)
 "Td" = (
 /obj/effect/turf_decal/tile/blue/half{
 	dir = 4
@@ -12949,6 +12899,15 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/dorms)
+"Tt" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/cable,
+/obj/structure/disposalpipe/junction/yjunction{
+	dir = 1
+	},
+/turf/open/floor/iron,
+/area/ruin/space/has_grav/port_tarkon/atmos)
 "Tv" = (
 /obj/effect/turf_decal/stripes/red/line,
 /obj/machinery/light/directional/south,
@@ -12966,6 +12925,21 @@
 /obj/machinery/vending/games,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
+"Tx" = (
+/obj/structure/safe/floor,
+/obj/item/ai_module/law/supplied/freeform,
+/obj/item/circuitboard/aicore,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/sheet/rglass,
+/obj/item/stack/cable_coil/thirty,
+/obj/item/brain_processor/positronic,
+/turf/open/floor/plating,
+/area/ruin/space/has_grav/port_tarkon/aiante)
 "TA" = (
 /obj/effect/turf_decal/tile/green,
 /obj/structure/cable,
@@ -13277,6 +13251,14 @@
 /obj/structure/alien/resin/wall,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
+"Uq" = (
+/obj/structure/lattice/catwalk,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/disposalpipe/segment,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/cable,
+/turf/template_noop,
+/area/space/nearstation)
 "Ur" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/white,
@@ -13315,6 +13297,11 @@
 "Uw" = (
 /turf/open/floor/wood/large,
 /area/ruin/space/has_grav/port_tarkon/random_dorm)
+"Ux" = (
+/obj/structure/lattice/catwalk,
+/obj/item/stack/cable_coil/five,
+/turf/template_noop,
+/area/solars/tarkon)
 "Uy" = (
 /obj/machinery/ai_slipper{
 	uses = 10
@@ -13386,6 +13373,12 @@
 	},
 /turf/closed/indestructible/fakeglass,
 /area/ruin/space/has_grav/port_tarkon/comms)
+"UL" = (
+/obj/machinery/atmospherics/components/unary/passive_vent/layer2{
+	dir = 4
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "UN" = (
 /obj/machinery/airalarm/directional/east,
 /obj/effect/mapping_helpers/airalarm/all_access,
@@ -13526,6 +13519,9 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/forehall)
+"Vk" = (
+/turf/closed/wall,
+/area/space/nearstation)
 "Vl" = (
 /obj/effect/turf_decal/tile/purple/anticorner{
 	dir = 1
@@ -13577,10 +13573,6 @@
 "Vt" = (
 /turf/closed/indestructible/reinforced,
 /area/ruin/space/has_grav/port_tarkon/vault)
-"Vu" = (
-/obj/item/stack/cable_coil/five,
-/turf/template_noop,
-/area/space/nearstation)
 "Vv" = (
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/cargo)
@@ -13601,17 +13593,6 @@
 	},
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/storage)
-"Vz" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/cable,
-/obj/structure/disposalpipe/junction{
-	dir = 4
-	},
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/porthall)
 "VB" = (
 /obj/machinery/light_switch/directional/north,
 /obj/effect/turf_decal/tile/brown/anticorner{
@@ -13708,7 +13689,6 @@
 	id = "tarkonrecycle";
 	dir = 1
 	},
-/obj/machinery/mineral/stacking_machine,
 /turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/port_tarkon/cargo)
 "VU" = (
@@ -13737,7 +13717,7 @@
 /obj/effect/turf_decal/tile/yellow/half{
 	dir = 1
 	},
-/obj/effect/mob_spawn/ghost_role/human/tarkon/sec,
+/obj/effect/mob_spawn/ghost_role/human/tarkon,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon)
 "VZ" = (
@@ -13958,6 +13938,9 @@
 /obj/machinery/door/airlock/medical,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/trauma)
+"WJ" = (
+/turf/open/floor/plating/airless,
+/area/space/nearstation)
 "WK" = (
 /obj/structure/table/reinforced,
 /obj/machinery/reagentgrinder{
@@ -14012,17 +13995,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/trauma)
-"WT" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/cable,
-/obj/structure/disposalpipe/junction/yjunction{
-	dir = 1
-	},
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/atmos)
 "WU" = (
 /obj/machinery/atmospherics/components/binary/pump/off/general{
 	dir = 4
@@ -14101,6 +14073,12 @@
 /obj/structure/rack,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/secoff)
+"Xh" = (
+/turf/closed/indestructible/riveted{
+	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
+	name = "hyper-reinforced wall"
+	},
+/area/space/nearstation)
 "Xj" = (
 /obj/effect/turf_decal/tile/yellow/anticorner{
 	dir = 1
@@ -14468,13 +14446,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/centerhall)
-"Ys" = (
-/obj/structure/sign/warning/secure_area{
-	desc = "A warning sign which reads 'BOMB RANGE";
-	name = "BOMB RANGE"
-	},
-/turf/closed/wall,
-/area/space/nearstation)
 "Yt" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/table/reinforced/rglass,
@@ -14623,11 +14594,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/atmos)
-"YN" = (
-/obj/machinery/holopad,
-/obj/effect/turf_decal/bot,
-/turf/open/floor/iron,
-/area/ruin/space/has_grav/port_tarkon/cargo)
 "YP" = (
 /obj/effect/turf_decal/trimline/green/filled/line,
 /turf/open/floor/iron/white,
@@ -14791,16 +14757,6 @@
 /obj/item/wrench,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/port_tarkon/atmos)
-"Zt" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/cable,
-/obj/structure/disposalpipe/segment{
-	dir = 5
-	},
-/turf/template_noop,
-/area/space/nearstation)
 "Zu" = (
 /obj/machinery/door/puzzle/keycard/vault,
 /turf/open/floor/iron/dark,
@@ -14880,12 +14836,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/port_tarkon/scienceaway)
-"ZE" = (
-/turf/closed/indestructible/riveted{
-	desc = "A wall impregnated with Fixium, able to withstand massive explosions with ease";
-	name = "hyper-reinforced wall"
-	},
-/area/space/nearstation)
 "ZF" = (
 /obj/effect/turf_decal/tile/purple/half{
 	dir = 1
@@ -14924,14 +14874,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/port_tarkon/porthall)
-"ZO" = (
-/obj/structure/lattice/catwalk,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/disposalpipe/segment,
-/obj/structure/cable/layer3,
-/turf/open/space/basic,
-/area/space/nearstation)
 "ZQ" = (
 /obj/effect/turf_decal/trimline/green/filled/corner{
 	dir = 4
@@ -14952,6 +14894,11 @@
 /obj/machinery/recharge_station,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/power1)
+"ZT" = (
+/obj/structure/lattice,
+/obj/item/stack/cable_coil/five,
+/turf/template_noop,
+/area/solars/tarkon)
 "ZU" = (
 /obj/machinery/rnd/production/protolathe/tarkon,
 /obj/structure/window/reinforced/spawner/directional/south,
@@ -14970,6 +14917,10 @@
 /obj/item/pipe_dispenser/bluespace,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/port_tarkon/atmos)
+"ZW" = (
+/obj/structure/lattice,
+/turf/template_noop,
+/area/space/nearstation)
 "ZY" = (
 /obj/structure/cable,
 /turf/closed/wall,
@@ -16763,22 +16714,22 @@ za
 za
 za
 za
-uv
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
+lQ
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
 QG
 QG
 HN
@@ -16885,7 +16836,7 @@ za
 za
 za
 za
-we
+Mk
 za
 za
 za
@@ -17007,7 +16958,7 @@ za
 za
 za
 za
-we
+Mk
 za
 za
 za
@@ -17088,27 +17039,27 @@ za
 za
 za
 za
-LR
-ph
-LR
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
+Tb
+Vk
+Tb
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
 ab
 ia
 ab
@@ -17129,7 +17080,7 @@ za
 za
 za
 za
-we
+Mk
 za
 za
 za
@@ -17209,27 +17160,27 @@ za
 za
 za
 za
-Ys
-Pj
-Pj
-Pj
-Ys
-xg
+PV
+QY
+QY
+QY
+PV
+ZW
 za
-xg
-za
-za
-xg
-za
-xg
+ZW
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
 za
-xg
+ZW
+za
+ZW
+za
+za
+ZW
 bM
 bM
 bM
@@ -17251,7 +17202,7 @@ za
 ia
 ia
 za
-we
+Mk
 gV
 ia
 ia
@@ -17330,24 +17281,24 @@ za
 za
 za
 za
-ph
-ZE
-Jn
-Pj
-qR
-Pj
+Vk
+Xh
+An
+QY
+WJ
+QY
 za
-xg
-za
-za
-za
-za
-xg
+ZW
 za
 za
 za
 za
-xg
+ZW
+za
+za
+za
+za
+ZW
 za
 za
 za
@@ -17453,27 +17404,27 @@ za
 za
 za
 za
-Ys
-Pj
-qR
-Pj
-Ys
-xg
+PV
+QY
+WJ
+QY
+PV
+ZW
 za
-xg
-za
-za
-xg
-za
-xg
+ZW
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
 za
-xg
+ZW
+za
+ZW
+za
+za
+ZW
 bM
 BJ
 WG
@@ -17576,26 +17527,26 @@ za
 za
 za
 za
-LR
-ph
-LR
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
-xg
+Tb
+Vk
+Tb
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
+ZW
 gX
 Uu
 WG
@@ -18344,7 +18295,7 @@ So
 No
 LM
 ee
-gU
+ee
 Yz
 kA
 Mo
@@ -20420,7 +20371,7 @@ up
 bM
 ab
 ab
-kl
+LE
 za
 za
 za
@@ -20437,7 +20388,7 @@ ab
 ab
 ab
 ab
-lL
+UL
 ab
 ab
 ia
@@ -20542,14 +20493,14 @@ Hu
 bM
 ab
 ab
-kl
-kl
-kl
-kl
-kl
-kl
-kl
-kl
+LE
+LE
+LE
+LE
+LE
+LE
+LE
+LE
 md
 Pc
 Ih
@@ -21003,7 +20954,7 @@ jX
 vb
 jC
 Mt
-sW
+gI
 ud
 fg
 Mt
@@ -21345,19 +21296,19 @@ za
 za
 za
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 za
 za
@@ -21465,21 +21416,21 @@ za
 za
 za
 za
-xg
+ZW
 Lq
-Gs
-Lq
-pM
-Lq
-dC
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
+Lq
+pM
+Lq
+Ow
 Lq
 za
 za
@@ -21586,22 +21537,22 @@ za
 za
 za
 za
-xg
+ZW
 za
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 za
 za
@@ -21707,23 +21658,23 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 Lq
-dC
-Lq
-pM
-Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
+Lq
+pM
+Lq
+Ow
 Lq
 za
 za
@@ -21828,24 +21779,24 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 za
 za
@@ -21949,26 +21900,26 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
 za
-SA
-Gs
-SG
+Gv
+Xz
+ZT
 pM
-SA
-dC
-SA
+Gv
+Ow
+Gv
 pM
-SA
-Gs
-SA
+Gv
+Xz
+Gv
 pM
-SG
-dC
-SA
+ZT
+Ow
+Gv
 za
 za
 za
@@ -22070,27 +22021,27 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 Ir
 za
 mP
-dC
-dC
-dC
-dC
-dC
-Qt
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dC
-dC
+Ow
+Ow
+Ow
+Ow
+Ow
+Ux
+Ow
+Ow
+Ow
+Ow
+Ow
+Ow
+Ow
+Ow
+Ow
 Xz
 Xz
 za
@@ -22191,29 +22142,29 @@ Vt
 Vt
 Vt
 Vt
-xg
+ZW
 za
-xg
-za
-za
+ZW
 za
 za
-SG
-dC
-SA
+za
+za
+ZT
+Ow
+Gv
 pM
-SA
-dC
-SA
+Gv
+Ow
+Gv
 pM
-SG
-dC
-SA
+ZT
+Ow
+Gv
 pM
-SA
-Gs
-SA
-Vu
+Gv
+Xz
+Gv
+fx
 Xz
 za
 za
@@ -22314,26 +22265,26 @@ pc
 pi
 Vt
 za
-xg
+ZW
 za
 za
 za
 za
 za
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 za
 Xz
@@ -22367,7 +22318,7 @@ UX
 xh
 Fe
 qK
-Vz
+Ak
 Ji
 BU
 aP
@@ -22382,7 +22333,7 @@ Ji
 Ji
 Gr
 ZG
-WT
+Tt
 FJ
 JT
 HR
@@ -22435,7 +22386,7 @@ jn
 Vt
 Vt
 Vt
-xg
+ZW
 za
 za
 za
@@ -22443,19 +22394,19 @@ za
 za
 za
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 za
 Xz
@@ -22565,19 +22516,19 @@ za
 za
 za
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 za
 Xz
@@ -22687,19 +22638,19 @@ za
 za
 za
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 za
 Xz
@@ -22809,19 +22760,19 @@ za
 za
 za
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-Gs
+Xz
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 pM
 Lq
-dC
+Ow
 Lq
 za
 Xz
@@ -23054,25 +23005,25 @@ za
 za
 za
 za
-uv
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-nf
-tx
-Oq
-KO
-ZO
-ZO
-ZO
+lQ
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+sF
+Uq
+lr
+fm
+Nn
+Nn
+Nn
 ds
 aO
 aO
@@ -23176,7 +23127,7 @@ za
 za
 za
 za
-we
+Mk
 za
 za
 za
@@ -23191,7 +23142,7 @@ za
 za
 za
 za
-Ek
+ax
 za
 za
 za
@@ -23298,22 +23249,22 @@ za
 za
 za
 za
-we
+Mk
 za
 za
 za
-aa
-Rn
-Rn
-Rn
-Rn
-Rn
-RE
+jr
+jM
+jM
+jM
+jM
+jM
+Am
 za
 za
 za
 za
-Ek
+ax
 za
 za
 za
@@ -23420,22 +23371,22 @@ za
 za
 za
 za
-we
+Mk
 za
 za
-pe
-za
-za
-za
+py
 za
 za
 za
 za
-fE
 za
 za
 za
-Ek
+Hd
+za
+za
+za
+ax
 za
 za
 za
@@ -23542,11 +23493,9 @@ za
 za
 za
 za
-we
+Mk
 za
-pe
-za
-za
+py
 za
 za
 za
@@ -23554,10 +23503,12 @@ za
 za
 za
 za
-fE
 za
 za
-Ek
+Hd
+za
+za
+ax
 za
 za
 za
@@ -23655,21 +23606,17 @@ eq
 Vh
 jY
 Fc
-kl
-kl
-kl
-kl
-kl
-kl
+LE
+LE
+LE
+LE
+LE
+LE
 za
 za
 za
-we
-kD
-za
-za
-za
-za
+Mk
+MX
 za
 za
 za
@@ -23677,9 +23624,13 @@ za
 za
 za
 za
-fE
 za
-Ek
+za
+za
+za
+Hd
+za
+ax
 za
 ia
 ia
@@ -23777,17 +23728,17 @@ Vt
 Vt
 Vt
 Vt
-xg
+ZW
 za
 za
 za
 za
-kl
-kl
-kl
-kl
-we
-jH
+LE
+LE
+LE
+LE
+Mk
+mv
 za
 za
 za
@@ -23800,8 +23751,8 @@ za
 za
 Ir
 za
-fE
-Ek
+Hd
+ax
 za
 za
 za
@@ -23848,7 +23799,7 @@ fk
 yn
 yn
 Zi
-si
+yn
 OF
 yn
 bi
@@ -23898,20 +23849,18 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
-za
-za
-za
-kl
+ZW
 za
 za
 za
-we
-fs
+LE
 za
 za
+za
+Mk
+KE
 za
 za
 za
@@ -23923,12 +23872,14 @@ za
 za
 za
 za
-wU
+za
+za
+AH
 za
 za
 za
 za
-aa
+jr
 eL
 PL
 PL
@@ -24021,22 +23972,22 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
 za
-kl
-za
-ia
-za
-ok
-za
-fE
+LE
 za
 ia
+za
+PR
+za
+Hd
+za
 ia
 ia
+ia
 za
 za
 za
@@ -24045,11 +23996,11 @@ za
 za
 za
 za
-Ek
-fE
+ax
+Hd
 za
 za
-pe
+py
 za
 Xc
 Vi
@@ -24144,18 +24095,18 @@ za
 za
 za
 za
-xg
+ZW
 za
-xg
+ZW
 za
-kl
+LE
 ia
 ia
-kD
-PK
-Zt
+MX
+BG
+kQ
 za
-Mw
+Qa
 ab
 ab
 ab
@@ -24167,12 +24118,12 @@ za
 za
 za
 za
-Ek
-Ek
-ys
-PB
-Ek
-Ek
+ax
+ax
+Ng
+Gi
+ax
+ax
 Et
 jG
 ik
@@ -24267,17 +24218,17 @@ za
 za
 za
 za
-xg
+ZW
 za
 Pa
 Qj
 Pa
 Pa
-BX
+QI
 jw
 Fa
 jw
-mW
+xK
 Pa
 ab
 ab
@@ -24293,7 +24244,7 @@ za
 za
 za
 za
-fE
+Hd
 za
 Xc
 Mg
@@ -24390,7 +24341,7 @@ za
 za
 za
 Ir
-xg
+ZW
 Pa
 Jq
 Jq
@@ -24416,7 +24367,7 @@ za
 za
 za
 za
-cp
+yE
 Ew
 ks
 bw
@@ -24454,7 +24405,7 @@ XO
 BL
 gc
 BL
-pY
+BI
 Hj
 qE
 LC
@@ -24563,7 +24514,7 @@ jV
 Fy
 fe
 tP
-cy
+fe
 JQ
 fe
 Fy
@@ -24641,7 +24592,7 @@ Pa
 Pa
 IJ
 Jq
-oL
+hY
 Jq
 td
 Pa
@@ -24947,7 +24898,7 @@ Vv
 as
 ga
 SJ
-YN
+Vv
 Vv
 Vv
 Vv
@@ -25404,7 +25355,7 @@ Sa
 Sa
 Sa
 pn
-BR
+CK
 WY
 Qi
 TZ
@@ -25549,7 +25500,7 @@ CZ
 sq
 cu
 fy
-BV
+bc
 Hv
 wD
 bc
@@ -25621,7 +25572,7 @@ AG
 jz
 dE
 gq
-zd
+lL
 UK
 UK
 UK
@@ -25678,7 +25629,7 @@ rG
 zh
 ml
 df
-Mq
+qV
 BW
 kL
 Dl
@@ -25745,7 +25696,7 @@ Jq
 Jq
 Oy
 Cj
-FM
+Iv
 UK
 za
 za
@@ -25783,7 +25734,7 @@ JW
 oy
 Gc
 RS
-uB
+Gc
 Gc
 nR
 bC
@@ -25987,10 +25938,10 @@ XG
 XG
 Jq
 fY
-Lt
+oB
 Qr
 Di
-FM
+Iv
 UK
 za
 za
@@ -26774,7 +26725,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -26896,7 +26847,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27018,7 +26969,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27140,7 +27091,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27262,7 +27213,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27384,7 +27335,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27506,7 +27457,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27572,7 +27523,7 @@ KN
 js
 wH
 Hb
-uf
+Tx
 xu
 wX
 wX
@@ -27628,7 +27579,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27750,7 +27701,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27872,7 +27823,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -27994,7 +27945,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -28116,7 +28067,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za
@@ -28238,7 +28189,7 @@ za
 za
 za
 za
-hG
+nJ
 za
 za
 za

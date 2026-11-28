@@ -25,7 +25,7 @@
 		/obj/item/katana/ninja_blade = list("dragon-ninja", "katana"),
 		/obj/item/kinetic_crusher = list("dragon-mining", "hammer"),
 		/obj/item/gun/energy/recharge/kinetic_accelerator/cyborg = list("dragon-mining", "pka"),
-		/obj/item/melee/energy/sword/cyborg = list("dragon-syndi", "esword"),
+		/obj/item/melee/energy/sword/saber/cyborg = list("dragon-syndi", "esword"),
 		/obj/item/gun/energy/laser/cyborg = list("all-sec", "laser"),
 		/obj/item/gun/energy/disabler/cyborg = list("all-sec", "disabler"),
 		/obj/item/gun/energy/e_gun/advtaser/cyborg = list("all-sec", "disabler"),
@@ -59,6 +59,10 @@
 					icon_state = "[model.cyborg_base_icon]-sit"
 				if(ROBOT_REST_BELLY_UP)
 					icon_state = "[model.cyborg_base_icon]-bellyup"
+				//Splurt Edit start, I don't fucking know how to modularize it, I tried and failed
+				if(ROBOT_REST_SLEEP)
+					icon_state = "[model.cyborg_base_icon]-rest_deep"
+				//Splurt Edit end
 				else
 					icon_state = "[model.cyborg_base_icon]"
 			cut_overlays()

@@ -1,11 +1,3 @@
-/////////// BUBBER EDIT THIS WILL BE FORCED TO CONFLICT READ THIS
-/*
-	RESET THIS FILE BACK TO TG ONCE YOU GET FISH INFUSION
-	RESET THIS FILE BACK TO TG ONCE YOU GET FISH INFUSION
-	RESET THIS FILE BACK TO TG ONCE YOU GET FISH INFUSION
-	RESET THIS FILE BACK TO TG ONCE YOU GET FISH INFUSION
-
-*/
 /datum/status_effect/fire_handler
 	duration = STATUS_EFFECT_PERMANENT
 	id = STATUS_EFFECT_ID_ABSTRACT
@@ -27,7 +19,7 @@
 	/// For how much firestacks does one our stack count
 	var/stack_modifier = 1
 
-/datum/status_effect/fire_handler/refresh(mob/living/new_owner, new_stacks, forced = FALSE)
+/datum/status_effect/fire_handler/refresh(effect, new_stacks, forced = FALSE)
 	if(forced)
 		set_stacks(new_stacks)
 	else
@@ -144,11 +136,11 @@
 	/// Reference to the mob light emitter itself
 	var/obj/effect/dummy/lighting_obj/moblight
 	/// Type of mob light emitter we use when on fire
-	var/moblight_type = /obj/effect/dummy/lighting_obj/moblight/fire
+	var/obj/effect/dummy/lighting_obj/moblight/moblight_type = /obj/effect/dummy/lighting_obj/moblight/fire
 	/// Cached particle type
 	var/cached_state
 
-/datum/status_effect/fire_handler/fire_stacks/get_examine_text()
+/datum/status_effect/fire_handler/fire_stacks/get_examine_text(mob/examiner)
 	if(owner.on_fire)
 		return
 
@@ -165,8 +157,14 @@
 
 /datum/status_effect/fire_handler/fire_stacks/on_remove()
 	UnregisterSignal(owner, COMSIG_ATOM_TOUCHED_SPARKS)
-	if (cached_state)
-		owner.remove_shared_particles(cached_state)
+
+/datum/status_effect/fire_handler/fire_stacks/cache_stacks()
+	. = ..()
+	if(isnull(moblight))
+		return
+	var/stack_percent = stacks / stack_limit
+	moblight.set_light_power(max(0.5, round(moblight_type::light_power * stack_percent, 0.1)))
+	moblight.set_light_range(max(1.5, round(moblight_type::light_range * stack_percent, 0.1)))
 
 /datum/status_effect/fire_handler/fire_stacks/tick(seconds_between_ticks)
 	if(stacks <= 0)
@@ -176,7 +174,7 @@
 	if(!on_fire)
 		return TRUE
 
-	var/decay_multiplier = HAS_TRAIT(owner, TRAIT_HUSK) ? 2 : 1 // husks decay twice as fast
+	var/decay_multiplier = HAS_TRAIT_NOT_FROM(owner, TRAIT_HUSK, /datum/status_effect/zombie::id) ? 2 : 1 // husks decay twice as fast
 	adjust_stacks(owner.fire_stack_decay_rate * decay_multiplier * seconds_between_ticks)
 	SEND_SIGNAL(owner, COMSIG_FIRE_STACKS_UPDATED, stacks)
 
@@ -185,30 +183,11 @@
 		return TRUE
 
 	var/datum/gas_mixture/air = owner.loc.return_air()
-	if(!air.gases[/datum/gas/oxygen] || air.gases[/datum/gas/oxygen][MOLES] < 1)
+	if(air.moles[/datum/gas/oxygen] < 1)
 		qdel(src)
 		return TRUE
 
 	deal_damage(seconds_between_ticks)
-
-/datum/status_effect/fire_handler/fire_stacks/update_particles()
-	if (!on_fire)
-		if (cached_state)
-			owner.remove_shared_particles(cached_state)
-		cached_state = null
-		return
-
-	var/particle_type = /particles/embers/minor
-	if(stacks > MOB_BIG_FIRE_STACK_THRESHOLD)
-		particle_type = /particles/embers
-
-	if (cached_state == particle_type)
-		return
-
-	if (cached_state)
-		owner.remove_shared_particles(cached_state)
-	owner.add_shared_particles(particle_type)
-	cached_state = particle_type
 
 /**
  * Proc that handles damage dealing and all special effects
@@ -317,60 +296,13 @@
 		return
 
 	overlays |= created_overlay
+	overlays |= source.make_fire_emissive(created_overlay)
 
-/*
-/datum/status_effect/fire_handler/wet_stacks
-	id = "wet_stacks"
+#define WET_STACKS_DAMP 3
+#define WET_STACKS_DRIPPING 7.5
+#define WET_STACKS_SOAKED 15
+#define WET_STACKS_MINIMUM_VFX WET_STACKS_DAMP
 
-	enemy_types = list(/datum/status_effect/fire_handler/fire_stacks)
-	stack_modifier = -1
-	/// If the mob has the TRAIT_SLIPPERY_WHEN_WET trait, the mob gets this component while it's wet
-	//var/datum/component/slippery/slipperiness - BUBBER EDIT - REQUIRES FISH INFUSION
-
-/datum/status_effect/fire_handler/wet_stacks/on_apply()
-	. = ..()
-	RegisterSignals(owner, list(SIGNAL_ADDTRAIT(TRAIT_WET_FOR_LONGER), SIGNAL_REMOVETRAIT(TRAIT_WET_FOR_LONGER)), PROC_REF(update_wet_stack_modifier))
-	update_wet_stack_modifier()
-	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_SLIPPERY_WHEN_WET), PROC_REF(become_slippery))
-	RegisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_SLIPPERY_WHEN_WET), PROC_REF(no_longer_slippery))
-	if(HAS_TRAIT(owner, TRAIT_SLIPPERY_WHEN_WET))
-		become_slippery()
-	ADD_TRAIT(owner, TRAIT_IS_WET,  TRAIT_STATUS_EFFECT(id))
-	owner.add_shared_particles(/particles/droplets)
-
-/datum/status_effect/fire_handler/wet_stacks/on_remove()
-	. = ..()
-	REMOVE_TRAIT(owner, TRAIT_IS_WET, TRAIT_STATUS_EFFECT(id))
-	if(HAS_TRAIT(owner, TRAIT_SLIPPERY_WHEN_WET))
-		no_longer_slippery()
-	owner.remove_shared_particles(/particles/droplets)
-
-/datum/status_effect/fire_handler/wet_stacks/proc/update_wet_stack_modifier()
-	SIGNAL_HANDLER
-	stack_modifier = HAS_TRAIT(owner, TRAIT_WET_FOR_LONGER) ? -3.5 : -1
-
-/datum/status_effect/fire_handler/wet_stacks/proc/become_slippery()
-	SIGNAL_HANDLER
-	slipperiness = owner.AddComponent(/datum/component/slippery, 5 SECONDS, lube_flags = SLIPPERY_WHEN_LYING_DOWN)
-	ADD_TRAIT(owner, TRAIT_NO_SLIP_WATER, TRAIT_STATUS_EFFECT(id))
-
-/datum/status_effect/fire_handler/wet_stacks/proc/no_longer_slippery()
-	SIGNAL_HANDLER
-	QDEL_NULL(slipperiness)
-	REMOVE_TRAIT(owner, TRAIT_NO_SLIP_WATER, TRAIT_STATUS_EFFECT(id))
-
-/datum/status_effect/fire_handler/wet_stacks/get_examine_text()
-	return "[owner.p_They()] look[owner.p_s()] a little soaked."
-
-/datum/status_effect/fire_handler/wet_stacks/tick(seconds_between_ticks)
-	adjust_stacks(-0.5 * seconds_between_ticks)
-	if(stacks <= 0)
-		qdel(src)
-
-/datum/status_effect/fire_handler/wet_stacks/check_basic_mob_immunity(mob/living/basic/basic_owner)
-	return !(basic_owner.basic_mob_flags & IMMUNE_TO_GETTING_WET)
-
-BUBBER EDIT RESET THIS TG BACK TO MASTER ONCE YOU GET FISH INFUSION*/
 /datum/status_effect/fire_handler/wet_stacks
 	id = "wet_stacks"
 
@@ -380,8 +312,6 @@ BUBBER EDIT RESET THIS TG BACK TO MASTER ONCE YOU GET FISH INFUSION*/
 	var/datum/component/slippery/slipperiness
 
 /datum/status_effect/fire_handler/wet_stacks/on_apply()
-	if(HAS_TRAIT(owner, TRAIT_SHADED))
-		return FALSE
 	. = ..()
 	RegisterSignals(owner, list(SIGNAL_ADDTRAIT(TRAIT_WET_FOR_LONGER), SIGNAL_REMOVETRAIT(TRAIT_WET_FOR_LONGER)), PROC_REF(update_wet_stack_modifier))
 	update_wet_stack_modifier()
@@ -390,14 +320,12 @@ BUBBER EDIT RESET THIS TG BACK TO MASTER ONCE YOU GET FISH INFUSION*/
 	if(HAS_TRAIT(owner, TRAIT_SLIPPERY_WHEN_WET))
 		become_slippery()
 	ADD_TRAIT(owner, TRAIT_IS_WET,  TRAIT_STATUS_EFFECT(id))
-	owner.add_shared_particles(/particles/droplets)
 
 /datum/status_effect/fire_handler/wet_stacks/on_remove()
 	. = ..()
 	REMOVE_TRAIT(owner, TRAIT_IS_WET, TRAIT_STATUS_EFFECT(id))
 	if(HAS_TRAIT(owner, TRAIT_SLIPPERY_WHEN_WET))
 		no_longer_slippery()
-	owner.remove_shared_particles(/particles/droplets)
 
 /datum/status_effect/fire_handler/wet_stacks/proc/update_wet_stack_modifier()
 	SIGNAL_HANDLER
@@ -413,15 +341,45 @@ BUBBER EDIT RESET THIS TG BACK TO MASTER ONCE YOU GET FISH INFUSION*/
 	QDEL_NULL(slipperiness)
 	REMOVE_TRAIT(owner, TRAIT_NO_SLIP_WATER, TRAIT_STATUS_EFFECT(id))
 
-/datum/status_effect/fire_handler/wet_stacks/get_examine_text()
-	return "[owner.p_They()] look[owner.p_s()] a little soaked."
+/datum/status_effect/fire_handler/wet_stacks/get_examine_text(mob/examiner)
+	if(stacks <= WET_STACKS_DAMP)
+		return "[owner.p_They()] seem[owner.p_s()] damp."
+	else if(stacks >= WET_STACKS_SOAKED)
+		return "[owner.p_They()] look[owner.p_s()] completely soaked."
+	else
+		return "[owner.p_They()] appear[owner.p_s()] to be dripping wet."
+
+/datum/status_effect/fire_handler/wet_stacks/cache_stacks()
+	. = ..()
+	if(stacks > WET_STACKS_MINIMUM_VFX)
+		// BUBBER EDIT BEGIN - Moist skin quirk
+		if(!HAS_TRAIT(owner, TRAIT_MOIST_SKIN))
+			owner.add_shared_particles(/particles/droplets)
+		// BUBBER EDIT END
+	if(stacks <= WET_STACKS_MINIMUM_VFX)
+		// BUBBER EDIT BEGIN - Moist skin quirk
+		if(!HAS_TRAIT(owner, TRAIT_MOIST_SKIN))
+			owner.remove_shared_particles(/particles/droplets)
+		// BUBBER EDIT END
 
 /datum/status_effect/fire_handler/wet_stacks/tick(seconds_between_ticks)
 	var/decay = HAS_TRAIT(owner, TRAIT_WET_FOR_LONGER) ? -0.035 : -0.5
 	adjust_stacks(decay * seconds_between_ticks)
 	if(stacks <= 0)
 		qdel(src)
+		return
+
+	if(HAS_TRAIT(owner, TRAIT_RESISTCOLD))
+		return
+
+	if(owner.bodytemperature <= WATER_VAPOR_DEPOSITION_POINT)
+		owner.apply_status_effect(/datum/status_effect/freon, stacks SECONDS)
+		qdel(src)
 
 /datum/status_effect/fire_handler/wet_stacks/check_basic_mob_immunity(mob/living/basic/basic_owner)
 	return !(basic_owner.basic_mob_flags & IMMUNE_TO_GETTING_WET)
-/// BUBBER EDIT END
+
+#undef WET_STACKS_MINIMUM_VFX
+#undef WET_STACKS_DAMP
+#undef WET_STACKS_DRIPPING
+#undef WET_STACKS_SOAKED

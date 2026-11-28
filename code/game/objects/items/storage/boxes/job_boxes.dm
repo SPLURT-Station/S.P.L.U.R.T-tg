@@ -57,19 +57,22 @@
 	..() // we want the survival stuff too.
 	new /obj/item/radio/off(src)
 
-/obj/item/storage/box/survival/proc/wardrobe_removal()
-	if(!isplasmaman(loc) && !isvox(loc)) //We need to specially fill the box with plasmaman gear, since it's intended for one	//SKYRAT EDIT: && !isvox(loc)
+/obj/item/storage/box/survival/proc/apply_overrides()
+	if(!ishuman(loc) || QDELING(src))
 		return
-	var/obj/item/mask = locate(mask_type) in src
-	var/obj/item/internals = locate(internal_type) in src
-	//SKYRAT EDIT ADDITION START - VOX INTERNALS - Vox mimic the above and below behavior, removing the redundant mask/internals; they dont mimic the plasma breathing though
-	if(!isvox(loc))
-		new /obj/item/tank/internals/plasmaman/belt(src)
-	else
-		new /obj/item/tank/internals/nitrogen/belt/emergency(src)
-	//SKYRAT EDIT ADDITION END - VOX INTERNALS
-	qdel(mask) // Get rid of the items that shouldn't be
-	qdel(internals)
+	var/mob/living/carbon/human/owner = loc
+	if(!length(owner.dna.species.survival_box_overrides))
+		return
+	var/list/items_to_clear = list(
+		locate(mask_type) in src,
+		locate(internal_type) in src,
+		locate(medipen_type) in src,
+	)
+	QDEL_LIST(items_to_clear)
+	var/list/survival_box_overrides = owner.dna.species.survival_box_overrides.Copy()
+	for(var/survival_types in survival_box_overrides)
+		var/item_to_add = survival_box_overrides[survival_types]
+		new item_to_add(src)
 
 // Prisoners don't get an escape hook
 /obj/item/storage/box/survival/prisoner
@@ -198,9 +201,11 @@
 		return ITEM_INTERACT_BLOCKING
 	qdel(tool)
 	loc.balloon_alert(user, "wheels added, honk!")
-	var/obj/item/bot_assembly/honkbot/A = new
+	var/obj/item/bot_assembly/honkbot/assembly = new(drop_location())
+	var/held_index = user.is_holding(src)
 	qdel(src)
-	user.put_in_hands(A)
+	if (held_index)
+		user.put_in_hand(assembly, held_index)
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/storage/box/clown/suicide_act(mob/living/user)
@@ -325,4 +330,4 @@
 
 /obj/item/storage/box/contractor/fulton_extraction/PopulateContents()
 	new /obj/item/extraction_pack/syndicate(src)
-	new /obj/item/fulton_core(src)
+	new /obj/item/fulton_core/syndicate(src)

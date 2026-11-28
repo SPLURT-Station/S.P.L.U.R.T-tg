@@ -3,7 +3,12 @@
 	worn_icon = 'modular_skyrat/master_files/icons/mob/clothing/suits/chaplain.dmi'
 	desc = "Protect the weak and defenceless, live by honor and glory, and fight for the welfare of all!"
 	icon_state = "knight_hospitaller"
-	unique_reskin = null
+
+/obj/item/clothing/suit/chaplainsuit/armor/templar/hospitaller/Initialize(mapload)
+	. = ..()
+	var/list/reskin_components = GetComponents(/datum/component/reskinable_item)
+	for(var/datum/component/reskinable_item/reskin_component as anything in reskin_components)
+		qdel(reskin_component)
 
 /obj/item/clothing/suit/chaplainsuit/armor/templar/hospitaller/no_armor
 	armor_type = /datum/armor/none
@@ -40,39 +45,33 @@
 	name = "trencher coat replica"
 	desc = "A 90% replica of No Man's Land-type coat. Obviously won't protect you from the blastwave."
 	armor_type = /datum/armor/none
-	uses_advanced_reskins = TRUE // Since polychromic no longer available at least allow us to reskin it after GWTB armies colors.
-	unique_reskin = list(
-		"Default (Purple)" = list(
-			RESKIN_ICON = 'modular_zzplurt/icons/obj/clothing/suits.dmi',
-			RESKIN_ICON_STATE = "goner_suit",
-			RESKIN_WORN_ICON = 'modular_zzplurt/icons/mob/clothing/suit.dmi',
-			RESKIN_WORN_ICON_STATE = "goner_suit"
-		),
-		"Red" = list(
-			RESKIN_ICON = 'modular_zzplurt/icons/obj/clothing/suits.dmi',
-			RESKIN_ICON_STATE = "goner_suit_r",
-			RESKIN_WORN_ICON = 'modular_zzplurt/icons/mob/clothing/suit.dmi',
-			RESKIN_WORN_ICON_STATE = "goner_suit_r"
-		),
-		"Green" = list(
-			RESKIN_ICON = 'modular_zzplurt/icons/obj/clothing/suits.dmi',
-			RESKIN_ICON_STATE = "goner_suit_g",
-			RESKIN_WORN_ICON = 'modular_zzplurt/icons/mob/clothing/suit.dmi',
-			RESKIN_WORN_ICON_STATE = "goner_suit_g"
-		),
-		"Blue" = list(
-			RESKIN_ICON = 'modular_zzplurt/icons/obj/clothing/suits.dmi',
-			RESKIN_ICON_STATE = "goner_suit_b",
-			RESKIN_WORN_ICON = 'modular_zzplurt/icons/mob/clothing/suit.dmi',
-			RESKIN_WORN_ICON_STATE = "goner_suit_b"
-		),
-		"Yellow" = list(
-			RESKIN_ICON = 'modular_zzplurt/icons/obj/clothing/suits.dmi',
-			RESKIN_ICON_STATE = "goner_suit_y",
-			RESKIN_WORN_ICON = 'modular_zzplurt/icons/mob/clothing/suit.dmi',
-			RESKIN_WORN_ICON_STATE = "goner_suit_y"
-		)
-	)
+
+/obj/item/clothing/suit/goner/fake/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/reskinable_item, /datum/atom_skin/goner_trenchcoat)
+
+/datum/atom_skin/goner_trenchcoat
+	abstract_type = /datum/atom_skin/goner_trenchcoat
+
+/datum/atom_skin/goner_trenchcoat/default
+	preview_name = "Default (Purple)"
+	new_icon_state = "goner_suit"
+
+/datum/atom_skin/goner_trenchcoat/red
+	preview_name = "Red"
+	new_icon_state = "goner_suit_r"
+
+/datum/atom_skin/goner_trenchcoat/green
+	preview_name = "Green"
+	new_icon_state = "goner_suit_g"
+
+/datum/atom_skin/goner_trenchcoat/blue
+	preview_name = "Blue"
+	new_icon_state = "goner_suit_b"
+
+/datum/atom_skin/goner_trenchcoat/yellow
+	preview_name = "Yellow"
+	new_icon_state = "goner_suit_y"
 
 //
 /obj/item/clothing/suit/goner/red
@@ -104,6 +103,10 @@
 	worn_icon_state = "suit_harness"
 	inhand_icon_state = "armor"
 	body_parts_covered = NONE
+	custom_materials = list(
+		/datum/material/iron = SMALL_MATERIAL_AMOUNT * 1.5,
+		/datum/material/glass = SMALL_MATERIAL_AMOUNT * 1.5,
+	)
 
 /obj/item/clothing/suit/hooded/explorer/explorerharness
 	name = "explorer suit harness"
@@ -135,3 +138,39 @@
 	name = "press helmet"
 	desc = "A blue helmet used to distinguish <i>non-combatant</i> \"PRESS\" members, like if anyone cares."
 	armor_type = /datum/armor/none
+
+/obj/item/clothing/suit/armor/vest/mercenary
+	name = "mercenary web vest"
+	desc = "A high-quality armored vest made from a hard synthetic material. It's surprisingly flexible and light, despite formidable armor plating."
+	icon = 'modular_zzplurt/icons/obj/clothing/suits.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit.dmi'
+	icon_state = "mercenary_webvest"
+	worn_icon_state = "mercenary_webvest"
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+
+/obj/item/clothing/suit/armor/centcom_commander
+	name = "\improper CentCom commander's coat"
+	desc = "A prestigious command overcoat reserved for Nanotrasen Central Command Commanders. Its dark tailored \
+		design is adorned with golden shoulder stripes denoting supreme corporate authority, while a warm fur collar \
+		adds a distinguished touch. A finely embroidered golden Nanotrasen emblem decorates the back, ensuring its \
+		wearer is recognized wherever they walk."
+	icon = 'modular_zzplurt/icons/obj/clothing/suit/jacket.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit/jacket.dmi'
+	icon_state = "commander_coat"
+	inhand_icon_state = "centcom"
+	body_parts_covered = CHEST|GROIN|ARMS
+	armor_type = /datum/armor/armor_centcom_formal
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+
+/obj/item/clothing/suit/armor/centcom_jacket
+	name = "\improper CentCom formal jacket"
+	desc = "A refined black suit jacket worn by Nanotrasen Central Command officials. Sleek green command stripes \
+		adorn the shoulders, while a silver Nanotrasen insignia is embroidered across the back, signifying the wearer's \
+		loyalty to the corporation. Its clean, professional design is suited for both formal ceremonies and executive duty."
+	icon = 'modular_zzplurt/icons/obj/clothing/suit/jacket.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit/jacket.dmi'
+	icon_state = "cc_formal_jacket"
+	inhand_icon_state = "centcom"
+	body_parts_covered = CHEST|ARMS
+	armor_type = /datum/armor/armor_centcom_formal_nt_consultant
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON

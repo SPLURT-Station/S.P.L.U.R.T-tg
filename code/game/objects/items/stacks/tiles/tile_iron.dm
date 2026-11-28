@@ -22,6 +22,11 @@
 		/obj/item/stack/tile/iron/corner,
 		/obj/item/stack/tile/iron/large,
 		/obj/item/stack/tile/iron/small,
+		// BUBBER ADDITION BEGIN
+		/obj/item/stack/tile/iron/small_checker,
+		/obj/item/stack/tile/iron/small_corner,
+		/obj/item/stack/tile/iron/small_edge,
+		// BUBBER ADDITION END
 		/obj/item/stack/tile/iron/diagonal,
 		/obj/item/stack/tile/iron/herringbone,
 		/obj/item/stack/tile/iron/textured,
@@ -35,6 +40,11 @@
 		/obj/item/stack/tile/iron/dark/smooth_corner,
 		/obj/item/stack/tile/iron/dark/smooth_large,
 		/obj/item/stack/tile/iron/dark/small,
+		// BUBBER ADDITION BEGIN
+		/obj/item/stack/tile/iron/dark/small_checker,
+		/obj/item/stack/tile/iron/dark/small_corner,
+		/obj/item/stack/tile/iron/dark/small_edge,
+		// BUBBER ADDITION END
 		/obj/item/stack/tile/iron/dark/diagonal,
 		/obj/item/stack/tile/iron/dark/herringbone,
 		/obj/item/stack/tile/iron/dark_side,
@@ -51,6 +61,11 @@
 		/obj/item/stack/tile/iron/white/smooth_corner,
 		/obj/item/stack/tile/iron/white/smooth_large,
 		/obj/item/stack/tile/iron/white/small,
+		// BUBBER ADDITION BEGIN
+		/obj/item/stack/tile/iron/white/small_checker,
+		/obj/item/stack/tile/iron/white/small_corner,
+		/obj/item/stack/tile/iron/white/small_edge,
+		// BUBBER ADDITION END
 		/obj/item/stack/tile/iron/white/diagonal,
 		/obj/item/stack/tile/iron/white/herringbone,
 		/obj/item/stack/tile/iron/white_side,
@@ -62,6 +77,9 @@
 		/obj/item/stack/tile/iron/white/textured_corner,
 		/obj/item/stack/tile/iron/white/textured_large,
 		/obj/item/stack/tile/iron/recharge_floor,
+		/obj/item/stack/tile/iron/recharge_floor/white,
+		/obj/item/stack/tile/iron/recharge_floor/dark,
+		/obj/item/stack/tile/iron/recharge_floor/smooth,
 		/obj/item/stack/tile/iron/smooth,
 		/obj/item/stack/tile/iron/smooth_edge,
 		/obj/item/stack/tile/iron/smooth_half,
@@ -483,6 +501,27 @@
 	icon_state = "tile_recharge"
 	turf_type = /turf/open/floor/iron/recharge_floor
 	merge_type = /obj/item/stack/tile/iron/recharge_floor
+
+/obj/item/stack/tile/iron/recharge_floor/dark
+	name = "dark recharge floor tile"
+	singular_name = "dark recharge floor tile"
+	icon_state = "tile_dark_recharge"
+	turf_type = /turf/open/floor/iron/recharge_floor/dark
+	merge_type = /obj/item/stack/tile/iron/recharge_floor/dark
+
+/obj/item/stack/tile/iron/recharge_floor/white
+	name = "white recharge floor tile"
+	singular_name = "white recharge floor tile"
+	icon_state = "tile_white_recharge"
+	turf_type = /turf/open/floor/iron/recharge_floor/white
+	merge_type = /obj/item/stack/tile/iron/recharge_floor/white
+
+/obj/item/stack/tile/iron/recharge_floor/smooth
+	name = "smooth recharge floor tile"
+	singular_name = "smooth recharge floor tile"
+	icon_state = "tile_smooth_recharge"
+	turf_type = /turf/open/floor/iron/recharge_floor/smooth
+	merge_type = /obj/item/stack/tile/iron/recharge_floor/smooth
 
 /obj/item/stack/tile/iron/smooth
 	name = "smooth tile"

@@ -120,8 +120,7 @@
 
 	for (var/mob/living/candidate as anything in to_heal)
 		if (!current_alerts[candidate])
-			var/atom/movable/screen/alert/aura_healing/alert = candidate.throw_alert(alert_category, /atom/movable/screen/alert/aura_healing, new_master = parent)
-			alert.desc = "You are being healed by [parent]."
+			candidate.throw_alert(alert_category, /atom/movable/screen/alert/aura_healing, new_master = parent)
 			current_alerts[candidate] = TRUE
 
 		if (should_show_effect && candidate.health < candidate.maxHealth)
@@ -144,12 +143,8 @@
 			for(var/datum/wound/iter_wound as anything in carbidate.all_wounds)
 				iter_wound.adjust_blood_flow(-wound_clotting * seconds_per_tick)
 
-		else if (isanimal(candidate))
-			var/mob/living/simple_animal/animal_candidate = candidate
-			animal_candidate.adjustHealth(-simple_heal * seconds_per_tick, updating_health = FALSE)
-		else if (isbasicmob(candidate))
-			var/mob/living/basic/basic_candidate = candidate
-			basic_candidate.adjust_health(-simple_heal * seconds_per_tick, updating_health = FALSE)
+		else if(isanimal_or_basicmob(candidate))
+			candidate.adjust_brute_loss(-simple_heal * seconds_per_tick, updating_health = FALSE)
 
 		candidate.adjust_blood_volume(blood_heal * seconds_per_tick, maximum = BLOOD_VOLUME_NORMAL)
 
@@ -162,7 +157,12 @@
 /atom/movable/screen/alert/aura_healing
 	name = "Aura Healing"
 	icon_state = "template"
-	use_user_hud_icon = TRUE
+	use_user_hud_icon = USER_HUD_STYLE_INHERIT
 	clickable_glow = TRUE
+	click_master = FALSE
+
+/atom/movable/screen/alert/aura_healing/update_desc(updates)
+	. = ..()
+	desc = "You are being healed by [master_ref?.resolve()]."
 
 #undef HEAL_EFFECT_COOLDOWN

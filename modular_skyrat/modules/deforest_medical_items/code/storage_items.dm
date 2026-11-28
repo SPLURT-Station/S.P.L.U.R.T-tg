@@ -120,7 +120,7 @@
 		/obj/item/stack/medical/ointment = 1,
 		/obj/item/stack/medical/suture = 1,
 		/obj/item/stack/medical/suture/coagulant = 1,
-		/obj/item/stack/medical/gauze/sterilized = 1,
+		/obj/item/stack/medical/wrap/gauze/sterilized = 1,
 		/obj/item/storage/pill_bottle/painkiller = 1,
 	)
 	generate_items_inside(items_inside,src)
@@ -147,7 +147,7 @@
 		/obj/item/cautery = 1,
 		/obj/item/stack/medical/wound_recovery = 1,
 		/obj/item/stack/medical/wound_recovery/rapid_coagulant = 1,
-		/obj/item/stack/medical/gauze/sterilized = 1,
+		/obj/item/stack/medical/wrap/gauze/sterilized = 1,
 		/obj/item/healthanalyzer/simple = 1,
 	)
 	generate_items_inside(items_inside,src)
@@ -189,8 +189,8 @@
 		/obj/item/stack/medical/suture/coagulant = 1,
 		/obj/item/stack/medical/suture/bloody = 2,
 		/obj/item/stack/medical/mesh = 2,
-		/obj/item/stack/medical/gauze/sterilized = 1,
-		/obj/item/stack/medical/gauze = 1,
+		/obj/item/stack/medical/wrap/gauze/sterilized = 1,
+		/obj/item/stack/medical/wrap/gauze = 1,
 		/obj/item/stack/medical/ointment/red_sun = 1,
 		/obj/item/storage/pill_bottle/painkiller = 1,
 		/obj/item/healthanalyzer/simple = 1,
@@ -243,12 +243,13 @@
 		/obj/item/reagent_containers/syringe,
 		/obj/item/reflexhammer,
 		/obj/item/stack/medical,
-		/obj/item/stack/sticky_tape,
+		/obj/item/stack/medical/wrap/sticky_tape,
 		/obj/item/sensor_device,
 		/obj/item/storage/fancy/cigarettes,
 		/obj/item/storage/hypospraykit,
 		/obj/item/storage/pill_bottle,
 		/obj/item/tank/internals/emergency_oxygen,
+		/obj/item/tourniquet,
 		/obj/item/storage/box/bandages,
 		/obj/item/bodybag,
 	))
@@ -285,10 +286,10 @@
 		/obj/item/surgical_drapes = 1,
 		/obj/item/blood_filter = 1,
 		/obj/item/emergency_bed = 1,
-		/obj/item/stack/medical/gauze = 1,
-		/obj/item/stack/medical/gauze/sterilized = 1,
+		/obj/item/stack/medical/wrap/gauze = 1,
+		/obj/item/stack/medical/wrap/gauze/sterilized = 1,
 		/obj/item/reagent_containers/medigel/sterilizine = 1,
-		/obj/item/stack/sticky_tape/surgical = 1,
+		/obj/item/stack/medical/wrap/sticky_tape/surgical = 1,
 		/obj/item/storage/pill_bottle/painkiller = 1,
 	)
 	generate_items_inside(items_inside,src)
@@ -350,7 +351,7 @@
 		/obj/item/scalpel,
 		/obj/item/shears,
 		/obj/item/stack/medical,
-		/obj/item/stack/sticky_tape,
+		/obj/item/stack/medical/wrap/sticky_tape,
 		/obj/item/stamp,
 		/obj/item/sensor_device,
 		/obj/item/storage/fancy/cigarettes,
@@ -360,6 +361,7 @@
 		/obj/item/surgical_processor,
 		/obj/item/surgicaldrill,
 		/obj/item/tank/internals/emergency_oxygen,
+		/obj/item/tourniquet,
 		/obj/item/weaponcell/medical,
 		/obj/item/handheld_soulcatcher,
 		/obj/item/wrench/medical,
@@ -402,7 +404,7 @@
 		/obj/item/stack/medical/wound_recovery = 1,
 		/obj/item/stack/medical/mesh/advanced = 1,
 		/obj/item/stack/medical/suture/medicated = 1,
-		/obj/item/stack/medical/gauze/sterilized = 1,
+		/obj/item/stack/medical/wrap/gauze/sterilized = 1,
 		/obj/item/storage/pill_bottle/painkiller = 1,
 		/obj/item/storage/hypospraykit/paramedic = 1,
 	)
@@ -459,24 +461,25 @@
 		/obj/item/scalpel,
 		/obj/item/surgical_drapes,
 		/obj/item/stack/medical,
-		/obj/item/stack/sticky_tape,
+		/obj/item/stack/medical/wrap/sticky_tape,
 		/obj/item/sensor_device,
 		/obj/item/storage/fancy/cigarettes,
 		/obj/item/storage/hypospraykit,
 		/obj/item/storage/pill_bottle,
 		/obj/item/tank/internals/emergency_oxygen,
+		/obj/item/tourniquet,
 		/obj/item/storage/box/bandages,
 		/obj/item/bodybag,
 	))
 
 /datum/design/deforest_medical
 	name = "Satchel Medical Bag"
-	id = "satchel_medical"
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 6,
 		/datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT,
 	)
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 	build_path = /obj/item/storage/backpack/duffelbag/deforest_medkit
 	category = list(
 		RND_CATEGORY_INITIAL,
@@ -486,12 +489,12 @@
 
 /datum/design/deforest_technician
 	name = "Medical Technician Bag"
-	id = "satchel_tech"
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 6,
 		/datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT,
 	)
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 	build_path = /obj/item/storage/backpack/duffelbag/deforest_paramedic
 	category = list(
 		RND_CATEGORY_INITIAL,
@@ -501,12 +504,12 @@
 
 /datum/design/deforest_surgical
 	name = "First Responder Surgical Bag"
-	id = "satchel_surgical"
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 6,
 		/datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT,
 	)
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 	build_path = /obj/item/storage/backpack/duffelbag/deforest_surgical
 	category = list(
 		RND_CATEGORY_INITIAL,
@@ -515,9 +518,9 @@
 	departmental_flags = DEPARTMENT_BITFLAG_MEDICAL
 
 /datum/techweb_node/medbay_equip_adv/New()
-	design_ids += list(
-		"satchel_medical",
-		"satchel_tech",
-		"satchel_surgical",
+	unlocked_designs += list(
+		/datum/design/deforest_medical,
+		/datum/design/deforest_technician,
+		/datum/design/deforest_surgical,
 	)
 	return ..()

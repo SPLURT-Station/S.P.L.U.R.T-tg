@@ -29,7 +29,6 @@
 	var/change_sprite = TRUE
 	w_class = WEIGHT_CLASS_TINY
 	lewd_slot_flags = LEWD_SLOT_ANUS | LEWD_SLOT_VAGINA
-	clothing_flags = INEDIBLE_CLOTHING
 
 /// Create an assoc list of designs for the radial color/design menu
 /obj/item/clothing/sextoy/dildo/proc/populate_dildo_designs()
@@ -63,6 +62,9 @@
 	update_icon()
 	if(!length(dildo_designs))
 		populate_dildo_designs()
+
+/obj/item/clothing/sextoy/dildo/create_moth_snack()
+	return null
 
 /obj/item/clothing/sextoy/dildo/update_icon_state()
 	. = ..()
@@ -330,6 +332,8 @@ GLOBAL_LIST_INIT(dildo_colors, list(//mostly neon colors
 	desc = "You can feel one side inside you, time to share this feeling with someone..."
 
 /datum/action/item_action/take_dildo/Trigger(trigger_flags)
+	if(!..())
+		return FALSE
 	var/obj/item/clothing/sextoy/dildo/double_dildo/dildo = target
 	if(istype(dildo))
 		dildo.can_take_in_hand()

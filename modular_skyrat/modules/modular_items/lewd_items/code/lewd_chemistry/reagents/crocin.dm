@@ -1,6 +1,6 @@
 // Crocin. Basic aphrodisiac with no consequences
 /datum/reagent/drug/aphrodisiac/crocin
-	name = "crocin"
+	name = "Crocin"
 	description = "Naturally found in the crocus and gardenia flowers, this drug acts as a natural and safe aphrodisiac."
 	taste_description = "strawberries"
 	color = "#FFADFF"
@@ -48,6 +48,8 @@
 /datum/chemical_reaction/crocin
 	results = list(/datum/reagent/drug/aphrodisiac/crocin = 6)
 	required_reagents = list(/datum/reagent/carbon = 2, /datum/reagent/hydrogen = 2, /datum/reagent/oxygen = 2, /datum/reagent/water = 1)
-	required_temp = 400
+	required_temp = 280
+	is_cold_recipe = TRUE
 	mix_message = "The mixture boils off a pink vapor..."
 	erp_reaction = TRUE
+	reaction_tags = REACTION_TAG_CHEMICAL | REACTION_TAG_DRUG | REACTION_TAG_EASY

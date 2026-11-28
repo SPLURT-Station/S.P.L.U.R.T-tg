@@ -1,0 +1,214 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"e" = (
+/obj/effect/turf_decal/siding/dark/inner_corner{
+	dir = 1
+	},
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"h" = (
+/obj/effect/turf_decal/siding/dark/inner_corner{
+	dir = 8
+	},
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"m" = (
+/obj/structure/fans/tiny/invisible,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/door/poddoor/shutters/indestructible/preopen{
+	id = "sauna-entrance"
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"n" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
+/turf/open/floor/wood,
+/area/misc/survivalpod)
+"o" = (
+/obj/structure/table/wood,
+/obj/structure/towel_bin{
+	pixel_y = 8
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"p" = (
+/obj/machinery/button/door/directional/south{
+	id = "sauna-entrance"
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"q" = (
+/obj/machinery/airalarm/directional/south,
+/obj/effect/mapping_helpers/airalarm/unlocked,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"s" = (
+/obj/structure/wall_torch/spawns_lit/directional/west,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"u" = (
+/obj/effect/turf_decal/siding/dark{
+	pixel_y = 0;
+	dir = 8
+	},
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"w" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"A" = (
+/turf/closed/wall/tomb,
+/area/misc/survivalpod)
+"B" = (
+/obj/structure/medieval/bed_2x2{
+	dir = 8
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"C" = (
+/obj/effect/turf_decal/siding/dark{
+	pixel_y = 0;
+	dir = 4
+	},
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"D" = (
+/obj/structure/closet/cabinet,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/structure/wall_torch/spawns_lit/directional/west,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"E" = (
+/obj/machinery/light/floor,
+/obj/item/toy/plush/red_mut{
+	pixel_x = -4;
+	pixel_y = 8
+	},
+/obj/item/toy/plush/suspicious_protogen{
+	pixel_y = 3;
+	pixel_x = 5
+	},
+/obj/structure/table/wood,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"H" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"K" = (
+/obj/structure/chair/pew/left{
+	dir = 1
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"N" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 4
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"P" = (
+/obj/effect/turf_decal/siding/dark/inner_corner{
+	dir = 2
+	},
+/obj/structure/wall_torch/spawns_lit/directional/east,
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"R" = (
+/obj/structure/window/fulltile,
+/obj/structure/curtain/cloth/fancy,
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"V" = (
+/obj/structure/chair/pew/right{
+	dir = 1
+	},
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+"X" = (
+/obj/effect/turf_decal/siding/dark/inner_corner{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/dark/inner_corner{
+	dir = 4
+	},
+/obj/structure/wall_torch/spawns_lit/directional/east,
+/turf/open/water/hot_spring,
+/area/misc/survivalpod)
+"Z" = (
+/turf/open/floor/fakebasalt,
+/area/misc/survivalpod)
+
+(1,1,1) = {"
+A
+A
+R
+R
+A
+A
+"}
+(2,1,1) = {"
+R
+D
+Z
+B
+s
+A
+"}
+(3,1,1) = {"
+R
+Z
+N
+n
+q
+A
+"}
+(4,1,1) = {"
+R
+o
+K
+w
+H
+m
+"}
+(5,1,1) = {"
+R
+E
+V
+Z
+p
+A
+"}
+(6,1,1) = {"
+R
+e
+u
+u
+h
+R
+"}
+(7,1,1) = {"
+R
+X
+C
+C
+P
+R
+"}
+(8,1,1) = {"
+A
+A
+R
+R
+A
+A
+"}

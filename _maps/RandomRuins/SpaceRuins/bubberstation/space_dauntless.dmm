@@ -96,12 +96,6 @@
 	},
 /turf/open/floor/iron/dark/diagonal,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
-"aQ" = (
-/obj/machinery/atmospherics/components/unary/passive_vent/layer2{
-	dir = 4
-	},
-/turf/open/floor/plating,
-/area/space)
 "aR" = (
 /obj/machinery/power/rtg/advanced,
 /obj/effect/turf_decal/stripes/line{
@@ -372,6 +366,9 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering/dispolsals)
+"bZ" = (
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless/service/construct)
 "ca" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/south,
 /obj/structure/window/reinforced/survival_pod/spawner/directional/west,
@@ -474,6 +471,20 @@
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/bubbers/dauntless/command/bridge)
+"cA" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 5;
+	pixel_x = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/west{
+	network = list("dauntless");
+	pixel_y = -24
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "cB" = (
 /obj/structure/table/wood,
 /obj/machinery/chem_dispenser/drinks/beer/fullupgrade{
@@ -797,11 +808,21 @@
 	},
 /turf/open/floor/wood/tile,
 /area/ruin/space/has_grav/bubbers/dauntless/service/diner)
-"dZ" = (
+"dX" = (
 /obj/structure/lattice/catwalk,
-/obj/structure/railing/corner,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 4
+	},
+/obj/structure/railing/corner{
+	dir = 8;
+	pixel_y = 32
+	},
+/obj/structure/marker_beacon/burgundy,
+/turf/template_noop,
+/area/space/nearstation)
 "ea" = (
 /obj/effect/turf_decal/siding/dark_blue,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -1204,19 +1225,6 @@
 /obj/structure/disposalpipe/junction/yjunction,
 /turf/open/floor/iron/dark/diagonal,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
-"fM" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 9;
-	pixel_x = 20
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/east{
-	network = list("dauntless");
-	pixel_y = -31
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "fN" = (
 /obj/machinery/button/door/directional/south{
 	id = "turbine_shutters";
@@ -1461,6 +1469,15 @@
 "gU" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
 /area/ruin/space/has_grav/bubbers/dauntless/engineering/mining)
+"gV" = (
+/obj/effect/turf_decal/stripes/line,
+/obj/effect/turf_decal/vg_decals/numbers/five{
+	dir = 8
+	},
+/turf/open/floor/engine/hull{
+	initial_gas_mix = "LAVALAND_ATMOS"
+	},
+/area/space/nearstation)
 "hb" = (
 /obj/effect/turf_decal/siding/thinplating/dark/corner,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -1469,6 +1486,20 @@
 	},
 /turf/open/floor/stone,
 /area/ruin/space/has_grav/bubbers/dauntless_space/service/hydro)
+"hc" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 1;
+	pixel_y = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/south{
+	network = list("dauntless");
+	pixel_x = 31
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "hd" = (
 /obj/effect/turf_decal/tile/dark_red/half{
 	dir = 8
@@ -1575,6 +1606,16 @@
 /obj/machinery/light/cold/directional/west,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
+"hw" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 9;
+	pixel_x = 20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "hx" = (
 /obj/machinery/door/airlock/science/glass{
 	name = "Research Wing"
@@ -1659,7 +1700,7 @@
 /area/ruin/space/has_grav/bubbers/dauntless_space/service/hydro)
 "hN" = (
 /obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/computer_disk/ordnance,
+/obj/item/disk/computer/ordnance,
 /obj/item/modular_computer/laptop/preset/syndicate,
 /obj/item/transfer_valve,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
@@ -1803,19 +1844,25 @@
 	},
 /turf/open/floor/wood/tile,
 /area/ruin/space/has_grav/bubbers/dauntless/service)
-"iu" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/south{
-	network = list("dauntless")
-	},
-/turf/open/space/basic,
-/area/space)
 "iv" = (
 /obj/structure/cable,
 /obj/structure/closet/secure_closet/interdynefob/brig_officer_locker,
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/officer)
+"iw" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 5;
+	pixel_y = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/south{
+	network = list("dauntless");
+	pixel_x = -8
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "ix" = (
 /obj/structure/fans/tiny/forcefield{
 	dir = 4
@@ -2217,11 +2264,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
-"ke" = (
-/obj/structure/marker_beacon/burgundy,
-/obj/structure/lattice/catwalk,
-/turf/open/space/basic,
-/area/space)
 "kf" = (
 /obj/structure/table,
 /obj/effect/turf_decal/bot_white,
@@ -2320,14 +2362,6 @@
 /obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/cargo)
-"kF" = (
-/obj/effect/turf_decal/vg_decals/numbers/six{
-	dir = 8
-	},
-/turf/open/floor/engine/hull{
-	initial_gas_mix = "LAVALAND_ATMOS"
-	},
-/area/space)
 "kH" = (
 /obj/machinery/atmospherics/components/unary/portables_connector{
 	dir = 8
@@ -2532,20 +2566,6 @@
 /obj/item/crowbar/power/syndicate,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sec/armory)
-"lA" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 5;
-	pixel_x = -20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/west{
-	network = list("dauntless");
-	pixel_y = -24
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "lG" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -2758,6 +2778,20 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless/service)
+"mC" = (
+/obj/effect/turf_decal/trimline/dark_red/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/dark_red/line,
+/obj/structure/rack/shelf,
+/obj/item/ai_module/law/core/full/dauntless{
+	pixel_y = 3
+	},
+/obj/item/ai_module/law/supplied/freeform{
+	pixel_y = 11
+	},
+/turf/open/floor/iron/dark,
+/area/ruin/space/has_grav/bubbers/dauntless_space/sci/robotics)
 "mG" = (
 /obj/effect/turf_decal/siding/dark/corner{
 	dir = 8
@@ -2798,22 +2832,6 @@
 /obj/structure/table,
 /turf/open/floor/iron/white/textured_large,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"mM" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/railing{
-	dir = 10
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
-"mN" = (
-/obj/effect/turf_decal/stripes/line,
-/obj/effect/turf_decal/vg_decals/numbers/five{
-	dir = 8
-	},
-/turf/open/floor/engine/hull{
-	initial_gas_mix = "LAVALAND_ATMOS"
-	},
-/area/space)
 "mO" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 9
@@ -2963,6 +2981,14 @@
 "nz" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate,
 /area/ruin/space/has_grav/bubbers/dauntless/service/sauna)
+"nA" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/north{
+	network = list("dauntless")
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "nB" = (
 /obj/machinery/skill_station,
 /turf/open/floor/wood/tile,
@@ -3078,9 +3104,9 @@
 	},
 /obj/item/vending_refill/wardrobe/syndie_wardrobe,
 /obj/item/binoculars,
-/obj/item/computer_disk/syndicate/camera_app,
-/obj/item/computer_disk/syndicate/camera_app,
-/obj/item/computer_disk/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
+/obj/item/disk/computer/syndicate/camera_app,
 /obj/machinery/light/red/directional/east{
 	pixel_y = 16
 	},
@@ -3237,6 +3263,11 @@
 	},
 /turf/open/floor/plating/elevatorshaft,
 /area/ruin/space/has_grav/bubbers/dauntless_space/cargo)
+"oQ" = (
+/obj/structure/marker_beacon/burgundy,
+/obj/structure/lattice/catwalk,
+/turf/template_noop,
+/area/space/nearstation)
 "oS" = (
 /obj/machinery/door/window/survival_pod/left/directional/east{
 	name = "Subject B";
@@ -3352,11 +3383,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/carpet/purple,
 /area/ruin/space/has_grav/bubbers/dauntless/service/dorms)
-"pk" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/railing,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
 "pl" = (
 /obj/effect/turf_decal/siding/dark,
 /obj/structure/chair/stool/directional/south,
@@ -3449,9 +3475,6 @@
 /obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison/rec)
-"pE" = (
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/service/construct)
 "pG" = (
 /obj/structure/cable,
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
@@ -3502,14 +3525,6 @@
 	},
 /turf/open/floor/iron/dark/smooth_large,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/robotics)
-"pT" = (
-/obj/effect/turf_decal/vg_decals/numbers/one{
-	dir = 8
-	},
-/turf/open/floor/engine/hull{
-	initial_gas_mix = "LAVALAND_ATMOS"
-	},
-/area/space)
 "pW" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/south,
 /turf/open/floor/plating,
@@ -3825,6 +3840,9 @@
 /obj/effect/mapping_helpers/airlock/access/all/syndicate/general,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
+"rn" = (
+/turf/template_noop,
+/area/template_noop)
 "ro" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 4
@@ -3860,10 +3878,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/med)
-"rx" = (
-/obj/machinery/power/shuttle_engine/huge,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
 "rA" = (
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 1
@@ -3926,9 +3940,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/xenobio)
-"rQ" = (
-/turf/open/space/basic,
-/area/space)
 "rS" = (
 /obj/effect/turf_decal/trimline/dark_blue/corner{
 	dir = 1
@@ -4064,6 +4075,10 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/white,
 /area/ruin/space/has_grav/bubbers/dauntless_space/med/chem)
+"sE" = (
+/obj/machinery/power/shuttle_engine/huge,
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
 "sF" = (
 /obj/machinery/power/turbine/turbine_outlet{
 	dir = 8
@@ -4778,19 +4793,6 @@
 /obj/item/autopsy_scanner,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/med)
-"vw" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 9;
-	pixel_x = 20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/south{
-	network = list("dauntless")
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "vx" = (
 /obj/effect/turf_decal/siding/dark,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -4848,10 +4850,6 @@
 "vD" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate,
 /area/ruin/space/has_grav/bubbers/dauntless/service/gym)
-"vE" = (
-/obj/effect/decal/fakelattice,
-/turf/open/space/basic,
-/area/space)
 "vG" = (
 /obj/structure/frame/machine/secured,
 /obj/item/circuitboard/machine/module_duplicator,
@@ -5039,6 +5037,14 @@
 "wo" = (
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/xenobio)
+"wp" = (
+/obj/effect/turf_decal/vg_decals/numbers/six{
+	dir = 8
+	},
+/turf/open/floor/engine/hull{
+	initial_gas_mix = "LAVALAND_ATMOS"
+	},
+/area/space/nearstation)
 "wq" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
@@ -5065,17 +5071,6 @@
 /obj/effect/turf_decal/siding/dark,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"wt" = (
-/obj/structure/railing/corner/end{
-	dir = 1
-	},
-/obj/structure/railing/corner/end/flip{
-	dir = 1
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/chair,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
 "wv" = (
 /obj/machinery/door/airlock/wood{
 	name = "Dorm 1";
@@ -5125,17 +5120,6 @@
 /obj/structure/table,
 /turf/open/floor/iron/white/textured_large,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"wO" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/vg_decals/numbers/six{
-	dir = 8
-	},
-/turf/open/floor/engine/hull{
-	initial_gas_mix = "LAVALAND_ATMOS"
-	},
-/area/space)
 "wP" = (
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
@@ -5181,20 +5165,6 @@
 /obj/machinery/netpod,
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"wY" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 9;
-	pixel_x = 20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/east{
-	network = list("dauntless");
-	pixel_y = 8
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "wZ" = (
 /obj/structure/disposalpipe/segment{
 	dir = 4
@@ -5406,20 +5376,6 @@
 /obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"xN" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 5;
-	pixel_y = -20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/south{
-	network = list("dauntless");
-	pixel_x = -8
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "xO" = (
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 8
@@ -5427,6 +5383,20 @@
 /obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
+"xP" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 6;
+	pixel_x = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/west{
+	network = list("dauntless");
+	pixel_y = -22
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "xQ" = (
 /obj/structure/table/reinforced/plastitaniumglass,
 /obj/machinery/airalarm/directional/north,
@@ -5506,6 +5476,17 @@
 /obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/wood/large,
 /area/ruin/space/has_grav/bubbers/dauntless/service/sauna)
+"yl" = (
+/obj/structure/railing/corner/end{
+	dir = 1
+	},
+/obj/structure/railing/corner/end/flip{
+	dir = 1
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/chair,
+/turf/template_noop,
+/area/space/nearstation)
 "yn" = (
 /obj/effect/turf_decal/stripes/red/corner{
 	dir = 8
@@ -6091,10 +6072,6 @@
 "AI" = (
 /turf/open/floor/carpet/royalblack,
 /area/ruin/space/has_grav/bubbers/dauntless/command/maa)
-"AL" = (
-/obj/structure/lattice/catwalk,
-/turf/open/space/basic,
-/area/space)
 "AO" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 4
@@ -6104,6 +6081,20 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
+"AQ" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 1;
+	pixel_y = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/south{
+	network = list("dauntless");
+	pixel_x = -8
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "AS" = (
 /obj/machinery/door/airlock/external/glass{
 	name = "Hanger"
@@ -6155,6 +6146,20 @@
 	dir = 4
 	},
 /area/ruin/space/has_grav/bubbers/dauntless/service/kitchen)
+"Be" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 9;
+	pixel_x = 20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("dauntless");
+	pixel_y = 8
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Bg" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -6349,7 +6354,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 6
 	},
-/obj/item/stamp{
+/obj/item/stamp/granted{
 	pixel_x = 8;
 	pixel_y = 1
 	},
@@ -6409,6 +6414,13 @@
 	},
 /turf/open/floor/iron/dark/side,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/robotics)
+"Ch" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing{
+	dir = 6
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "Ci" = (
 /obj/effect/turf_decal/trimline/dark_red/end,
 /obj/machinery/door/airlock/command{
@@ -6522,6 +6534,12 @@
 	},
 /turf/open/floor/carpet/red,
 /area/ruin/space/has_grav/bubbers/dauntless/service/dorms)
+"CB" = (
+/obj/machinery/atmospherics/components/unary/passive_vent/layer2{
+	dir = 4
+	},
+/turf/open/floor/plating,
+/area/space/nearstation)
 "CF" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/siphon/on{
 	dir = 8
@@ -6753,7 +6771,7 @@
 	dir = 2
 	},
 /obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/mmi/posibrain,
+/obj/item/brain_processor/positronic,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
 	},
@@ -7109,6 +7127,11 @@
 	},
 /turf/open/floor/iron/dark/diagonal,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
+"EP" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing,
+/turf/template_noop,
+/area/space/nearstation)
 "ES" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/brig)
@@ -7195,16 +7218,6 @@
 /obj/item/card/emag,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
-"Fg" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 9;
-	pixel_x = 20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Fk" = (
 /obj/effect/turf_decal/trimline/dark_red/end{
 	dir = 8
@@ -7216,10 +7229,23 @@
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
 /obj/item/clothing/suit/toggle/labcoat/interdyne,
-/obj/item/computer_disk/ordnance,
-/obj/item/computer_disk/ordnance,
+/obj/item/disk/computer/ordnance,
+/obj/item/disk/computer/ordnance,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/rnd)
+"Fm" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 9;
+	pixel_x = 20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("dauntless")
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Fo" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -7282,6 +7308,17 @@
 	},
 /turf/open/floor/wood/tile,
 /area/ruin/space/has_grav/bubbers/dauntless/service/diner)
+"FB" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/vg_decals/numbers/six{
+	dir = 8
+	},
+/turf/open/floor/engine/hull{
+	initial_gas_mix = "LAVALAND_ATMOS"
+	},
+/area/space/nearstation)
 "FE" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
@@ -7297,20 +7334,6 @@
 /obj/structure/window/reinforced/survival_pod/spawner/directional/east,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/xenobio)
-"FJ" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 1;
-	pixel_y = -20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/south{
-	network = list("dauntless");
-	pixel_x = 31
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "FK" = (
 /obj/machinery/door/airlock/engineering{
 	name = "Waste Processing"
@@ -7418,14 +7441,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/iron/dark/diagonal,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
-"Gf" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/north{
-	network = list("dauntless")
-	},
-/turf/open/space/basic,
-/area/space)
 "Gg" = (
 /obj/machinery/computer/turbine_computer{
 	mapping_id = "dauntless_turbine";
@@ -7445,6 +7460,11 @@
 /obj/machinery/ecto_sniffer,
 /turf/open/floor/iron/dark/side,
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/robotics)
+"Gk" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing/corner,
+/turf/template_noop,
+/area/space/nearstation)
 "Gl" = (
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
@@ -7482,6 +7502,10 @@
 	},
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
+"Gv" = (
+/obj/effect/decal/fakelattice,
+/turf/template_noop,
+/area/space/nearstation)
 "Gw" = (
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -7597,6 +7621,14 @@
 	icon_state = "plastitanium"
 	},
 /area/ruin/space/has_grav/bubbers/dauntless/command/bridge)
+"GX" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/south{
+	network = list("dauntless")
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "GY" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -8160,6 +8192,9 @@
 	},
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/has_grav/bubbers/dauntless/service/diner)
+"Jd" = (
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
 "Je" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners{
 	dir = 8
@@ -8535,6 +8570,10 @@
 /obj/effect/turf_decal/siding,
 /turf/open/floor/iron/cafeteria,
 /area/ruin/space/has_grav/bubbers/dauntless/service/diner)
+"KE" = (
+/obj/structure/lattice/catwalk,
+/turf/template_noop,
+/area/space/nearstation)
 "KM" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 6
@@ -8782,19 +8821,6 @@
 	dir = 8
 	},
 /area/ruin/space/has_grav/bubbers/dauntless_space/sci/rnd)
-"LW" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 4;
-	pixel_x = -20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/west{
-	network = list("dauntless")
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "LY" = (
 /obj/structure/window/reinforced/survival_pod/spawner/directional/west,
 /obj/structure/window/reinforced/survival_pod/spawner/directional/south,
@@ -9255,21 +9281,6 @@
 /obj/machinery/rnd/server/interdyne,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
-"Ob" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/railing{
-	dir = 8
-	},
-/obj/structure/railing{
-	dir = 4
-	},
-/obj/structure/railing/corner{
-	dir = 8;
-	pixel_y = 32
-	},
-/obj/structure/marker_beacon/burgundy,
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
 "Oc" = (
 /obj/machinery/light/warm/directional/north,
 /obj/effect/turf_decal/siding/wood{
@@ -9314,7 +9325,7 @@
 	name = "Vault Bolt Control";
 	req_access = list("syndicate")
 	},
-/obj/structure/closet/crate/goldcrate,
+/obj/structure/closet/crate/goldcrate/stocked,
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Ot" = (
@@ -9423,20 +9434,6 @@
 	},
 /turf/open/floor/plating/elevatorshaft,
 /area/ruin/space/has_grav/bubbers/dauntless_space/cargo)
-"OW" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 6;
-	pixel_x = -20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/west{
-	network = list("dauntless");
-	pixel_y = -22
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "OZ" = (
 /obj/structure/chair/sofa/corp/right{
 	color = "#9D8AC9"
@@ -9454,19 +9451,18 @@
 "Pb" = (
 /turf/open/floor/iron/white/small,
 /area/ruin/space/has_grav/bubbers/dauntless_space/med)
-"Pc" = (
+"Pd" = (
 /obj/machinery/porta_turret/syndicate{
-	dir = 1;
-	pixel_y = -20;
+	dir = 9;
+	pixel_x = 20;
 	faction = list("Syndicate","neutral")
 	},
 /obj/structure/lattice/catwalk,
 /obj/structure/marker_beacon/burgundy,
 /obj/machinery/camera/autoname/directional/south{
-	network = list("dauntless");
-	pixel_x = -8
+	network = list("dauntless")
 	},
-/turf/open/space/basic,
+/turf/template_noop,
 /area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Pf" = (
 /obj/effect/turf_decal/tile/bar/opposingcorners{
@@ -9526,9 +9522,6 @@
 /obj/machinery/atmospherics/pipe/layer_manifold/green/visible,
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
-"Ps" = (
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
 "Px" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 1
@@ -9538,7 +9531,7 @@
 	dir = 10
 	},
 /obj/structure/cable,
-/obj/item/stack/sticky_tape,
+/obj/item/stack/medical/wrap/sticky_tape,
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering)
 "Py" = (
@@ -10116,6 +10109,19 @@
 /obj/structure/cable,
 /turf/open/floor/wood/stairs,
 /area/ruin/space/has_grav/bubbers/dauntless/service/sauna)
+"Sa" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 9;
+	pixel_x = 20
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/east{
+	network = list("dauntless");
+	pixel_y = -31
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Sd" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -10124,6 +10130,14 @@
 	dir = 4
 	},
 /area/ruin/space/has_grav/bubbers/dauntless/service/kitchen)
+"Se" = (
+/obj/effect/turf_decal/vg_decals/numbers/one{
+	dir = 8
+	},
+/turf/open/floor/engine/hull{
+	initial_gas_mix = "LAVALAND_ATMOS"
+	},
+/area/space/nearstation)
 "Sh" = (
 /obj/effect/turf_decal/skyrat_decals/syndicate/top/middle,
 /turf/open/floor/mineral/plastitanium/red,
@@ -10298,6 +10312,26 @@
 	},
 /turf/open/floor/engine,
 /area/ruin/space/has_grav/bubbers/dauntless_space/engineering/turbine)
+"SJ" = (
+/obj/machinery/porta_turret/syndicate{
+	dir = 4;
+	pixel_x = -20;
+	faction = list("Syndicate","neutral")
+	},
+/obj/structure/lattice/catwalk,
+/obj/structure/marker_beacon/burgundy,
+/obj/machinery/camera/autoname/directional/west{
+	network = list("dauntless")
+	},
+/turf/template_noop,
+/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
+"SL" = (
+/obj/structure/lattice/catwalk,
+/obj/structure/railing{
+	dir = 10
+	},
+/turf/template_noop,
+/area/space/nearstation)
 "SN" = (
 /obj/machinery/stasis{
 	dir = 8
@@ -10367,23 +10401,6 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/holding)
-"Tb" = (
-/obj/effect/turf_decal/trimline/dark_red/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/trimline/dark_red/line,
-/obj/structure/rack/shelf,
-/obj/item/ai_module/core/full/dauntless{
-	pixel_y = 3
-	},
-/obj/item/ai_module/supplied/freeform{
-	pixel_y = 11
-	},
-/obj/item/ai_module/reset/purge{
-	pixel_y = -4
-	},
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/bubbers/dauntless_space/sci/robotics)
 "Tc" = (
 /obj/machinery/door/airlock/bathroom{
 	name = "Prison Showers"
@@ -11265,19 +11282,6 @@
 	},
 /turf/open/floor/iron/white/small,
 /area/ruin/space/has_grav/bubbers/dauntless_space/med)
-"Wr" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 9;
-	pixel_x = 20;
-	faction = list("Syndicate","neutral")
-	},
-/obj/structure/lattice/catwalk,
-/obj/structure/marker_beacon/burgundy,
-/obj/machinery/camera/autoname/directional/east{
-	network = list("dauntless")
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless_space/command/vault)
 "Wu" = (
 /obj/structure/disposalpipe/segment,
 /turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
@@ -11929,13 +11933,6 @@
 "Zk" = (
 /turf/open/floor/iron/dark/small,
 /area/ruin/space/has_grav/bubbers/dauntless/sec/prison)
-"Zm" = (
-/obj/structure/lattice/catwalk,
-/obj/structure/railing{
-	dir = 6
-	},
-/turf/open/space/basic,
-/area/ruin/space/has_grav/bubbers/dauntless/sec/interrogation)
 "Zq" = (
 /obj/machinery/light/cold/directional/south,
 /turf/open/floor/plating,
@@ -12120,422 +12117,422 @@
 /area/ruin/space/has_grav/bubbers/dauntless/service)
 
 (1,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (2,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (3,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (4,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (5,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-vE
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Gv
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (6,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-Wr
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-iu
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Fm
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+GX
 Wm
-Gf
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-Fg
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+nA
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+hw
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 IY
-rQ
-rQ
-wY
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+Be
+rn
+rn
+rn
+rn
+rn
 "}
 (7,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 nz
 jq
 qO
 KO
 KO
 qO
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-vE
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-fM
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-aQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Gv
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Sa
+rn
+rn
+rn
+rn
+rn
+rn
+CB
 HK
-rQ
-rQ
+rn
+rn
 er
 fw
 fw
@@ -12547,17 +12544,17 @@ Zj
 yP
 yP
 yU
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 "}
 (8,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 nz
 jq
 GC
@@ -12572,21 +12569,21 @@ Qw
 Qw
 Qw
 Bh
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 PH
 lr
 pu
@@ -12609,17 +12606,17 @@ UY
 tE
 WR
 yP
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 "}
 (9,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 jq
 uf
 Kt
@@ -12638,17 +12635,17 @@ eo
 dQ
 dQ
 Bh
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 lr
 FS
 nU
@@ -12671,17 +12668,17 @@ BG
 nJ
 wZ
 yP
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 "}
 (10,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 GC
 bQ
 qv
@@ -12700,17 +12697,17 @@ df
 rt
 Jj
 dQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 lr
 KR
 dv
@@ -12733,17 +12730,17 @@ uL
 Fa
 Ty
 yP
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 "}
 (11,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 GC
 bQ
 qv
@@ -12762,17 +12759,17 @@ Jk
 Ry
 hX
 dQ
-AL
-AL
-AL
-ke
-wO
-pT
-kF
-mN
-ke
-AL
-AL
+KE
+KE
+KE
+oQ
+FB
+Se
+wp
+gV
+oQ
+KE
+KE
 EB
 Ai
 xz
@@ -12796,16 +12793,16 @@ FK
 yP
 yP
 yP
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 "}
 (12,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 GC
 bQ
 qv
@@ -12859,15 +12856,15 @@ fw
 bb
 HW
 cO
-rx
-rQ
-rQ
+sE
+rn
+rn
 "}
 (13,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 GC
 Zb
 qv
@@ -12921,15 +12918,15 @@ fw
 bb
 HW
 cO
-Ps
-rQ
-rQ
+Jd
+rn
+rn
 "}
 (14,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 jq
 nI
 qc
@@ -12983,15 +12980,15 @@ fw
 bb
 HW
 cO
-Ps
-rQ
-rQ
+Jd
+rn
+rn
 "}
 (15,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 jq
 jq
 jq
@@ -13045,15 +13042,15 @@ fw
 bb
 HW
 cO
-rx
-rQ
-rQ
+sE
+rn
+rn
 "}
 (16,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 AW
 lV
 sT
@@ -13107,15 +13104,15 @@ fw
 bb
 HW
 cO
-Ps
-rQ
-rQ
+Jd
+rn
+rn
 "}
 (17,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 AW
 OJ
 Xv
@@ -13169,15 +13166,15 @@ fw
 bb
 HW
 cO
-Ps
-rQ
-rQ
+Jd
+rn
+rn
 "}
 (18,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 Ne
 AW
 eu
@@ -13230,17 +13227,17 @@ hf
 fw
 fw
 fw
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 "}
 (19,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 AW
 Sx
 Qd
@@ -13293,16 +13290,16 @@ fw
 fw
 fw
 fw
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (20,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-FJ
+rn
+rn
+rn
+rn
+hc
 Ne
 xI
 Ad
@@ -13355,16 +13352,16 @@ Uj
 Ui
 DM
 VG
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (21,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 dL
 zF
 PZ
@@ -13417,16 +13414,16 @@ ih
 ih
 Ah
 VG
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (22,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 Aq
 AW
 AW
@@ -13479,15 +13476,15 @@ zT
 qo
 fz
 Rv
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (23,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 TI
 uZ
@@ -13542,14 +13539,14 @@ VG
 VG
 VG
 cH
-rQ
-rQ
+rn
+rn
 "}
 (24,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 An
 PN
@@ -13605,13 +13602,13 @@ oS
 Zz
 kq
 EG
-rQ
+rn
 "}
 (25,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 VV
 OG
@@ -13667,13 +13664,13 @@ DQ
 kq
 kq
 kq
-rQ
+rn
 "}
 (26,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 YT
 QU
@@ -13729,13 +13726,13 @@ lm
 Zz
 kq
 EG
-rQ
+rn
 "}
 (27,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 Te
 WB
@@ -13790,14 +13787,14 @@ dR
 ZF
 Vn
 cH
-rQ
-rQ
+rn
+rn
 "}
 (28,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 IH
 NI
@@ -13851,15 +13848,15 @@ sD
 hO
 Am
 WN
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (29,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 TI
 TI
 RK
@@ -13913,16 +13910,16 @@ Ij
 UX
 Am
 tv
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (30,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 TI
 vb
 JT
@@ -13974,17 +13971,17 @@ II
 cF
 rX
 Am
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 "}
 (31,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 TI
 Tm
 sh
@@ -14036,17 +14033,17 @@ ci
 hK
 cT
 Am
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 "}
 (32,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-Pc
+rn
+rn
+rn
+rn
+AQ
 UO
 Eb
 MC
@@ -14099,16 +14096,16 @@ gU
 gU
 gU
 cH
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (33,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 UO
 ug
 lT
@@ -14162,14 +14159,14 @@ eX
 Mw
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (34,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 La
 UO
 UO
@@ -14224,14 +14221,14 @@ SZ
 VH
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (35,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 kf
 wM
@@ -14286,14 +14283,14 @@ Zh
 Fs
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (36,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 ij
 lZ
@@ -14348,14 +14345,14 @@ KX
 Tp
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (37,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 PO
 lZ
@@ -14410,14 +14407,14 @@ uq
 jd
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (38,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 uu
 XO
@@ -14472,14 +14469,14 @@ dT
 Zq
 gU
 gU
-rQ
-rQ
+rn
+rn
 "}
 (39,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 sQ
 BZ
@@ -14534,14 +14531,14 @@ dT
 dT
 Wu
 gU
-rQ
-rQ
+rn
+rn
 "}
 (40,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 Za
 BZ
@@ -14595,15 +14592,15 @@ gU
 gU
 gU
 XF
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (41,1,1) = {"
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
 bc
 cv
 RE
@@ -14657,14 +14654,14 @@ oZ
 qk
 kt
 kt
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (42,1,1) = {"
-rQ
-rQ
-rQ
+rn
+rn
+rn
 Wz
 LM
 JM
@@ -14719,14 +14716,14 @@ oZ
 Nw
 kt
 dg
-pE
-rQ
-rQ
+bZ
+rn
+rn
 "}
 (43,1,1) = {"
-rQ
-rQ
-rQ
+rn
+rn
+rn
 LM
 hG
 Ev
@@ -14781,14 +14778,14 @@ oZ
 py
 kt
 pO
-pE
-rQ
-rQ
+bZ
+rn
+rn
 "}
 (44,1,1) = {"
-rQ
-rQ
-vw
+rn
+rn
+Pd
 LM
 PG
 VP
@@ -14821,7 +14818,7 @@ dz
 JD
 Cq
 WD
-Tb
+mC
 As
 cm
 Dn
@@ -14843,13 +14840,13 @@ oZ
 Cl
 kt
 kt
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (45,1,1) = {"
-rQ
-rQ
+rn
+rn
 uS
 LM
 LM
@@ -14905,13 +14902,13 @@ oZ
 hy
 kt
 dg
-pE
-rQ
-rQ
+bZ
+rn
+rn
 "}
 (46,1,1) = {"
-rQ
-rQ
+rn
+rn
 nV
 bF
 yh
@@ -14967,13 +14964,13 @@ oZ
 gM
 kt
 pO
-pE
-rQ
-rQ
+bZ
+rn
+rn
 "}
 (47,1,1) = {"
-rQ
-rQ
+rn
+rn
 nV
 eT
 pz
@@ -15029,13 +15026,13 @@ oZ
 Cl
 kt
 Qe
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (48,1,1) = {"
-rQ
-rQ
+rn
+rn
 nV
 Yq
 Gz
@@ -15091,13 +15088,13 @@ RW
 kQ
 kt
 kt
-rQ
-rQ
-rQ
+rn
+rn
+rn
 "}
 (49,1,1) = {"
-rQ
-rQ
+rn
+rn
 uS
 nV
 nV
@@ -15120,10 +15117,10 @@ rg
 AO
 qh
 hg
-mM
-rQ
-rQ
-rQ
+SL
+rn
+rn
+rn
 AT
 Ov
 Ov
@@ -15136,13 +15133,13 @@ fy
 fy
 WD
 JX
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-LW
+rn
+rn
+rn
+rn
+rn
+rn
+SJ
 kt
 kt
 kt
@@ -15151,18 +15148,18 @@ kt
 kt
 kt
 kt
-OW
-rQ
-rQ
-rQ
-rQ
+xP
+rn
+rn
+rn
+rn
 "}
 (50,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
 EH
 Cj
 jG
@@ -15182,50 +15179,50 @@ lc
 hr
 sV
 Gl
-pk
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-vE
-rQ
-rQ
-rQ
-rQ
-rQ
-lA
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+EP
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Gv
+rn
+rn
+rn
+rn
+rn
+cA
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (51,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
 Cj
 tW
 JA
@@ -15235,8 +15232,8 @@ eR
 NX
 Cj
 EH
-rQ
-rQ
+rn
+rn
 FT
 bi
 Gs
@@ -15244,50 +15241,50 @@ Vy
 hr
 XH
 FT
-dZ
-Ob
-wt
-rQ
-rQ
-rQ
-rQ
-rQ
-iu
+Gk
+dX
+yl
+rn
+rn
+rn
+rn
+rn
+GX
 AX
-Gf
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+nA
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (52,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-xN
+rn
+rn
+rn
+rn
+rn
+iw
 EH
 Cj
 sB
@@ -15296,9 +15293,9 @@ sB
 sB
 Cj
 EH
-rQ
-rQ
-rQ
+rn
+rn
+rn
 FT
 Ka
 qS
@@ -15306,61 +15303,61 @@ Ka
 Ss
 ru
 FT
-Zm
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-vE
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+Ch
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+Gv
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (53,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 WX
 FT
 FT
@@ -15368,226 +15365,226 @@ Gl
 FT
 FT
 WX
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (54,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (55,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}
 (56,1,1) = {"
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
-rQ
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
+rn
 "}

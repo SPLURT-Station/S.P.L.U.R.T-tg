@@ -1,4 +1,8 @@
-// #define DOOR_CLOSE_WAIT 60 ///Default wait until doors autoclose // SKYRAT EDIT REMOVAL - moved to code/__DEFINES/~skyrat_defines/airlock.dm
+///Default wait until doors autoclose
+#define DOOR_CLOSE_WAIT 60
+/// Trait for checking if a mob is currently activating an unrestricted airlock open and thus has pressure pushes blocked
+#define TRAIT_UNRESTRICTED_AIRLOCK_OPENING "trait_unrestricted_airlock_opening"
+
 /obj/machinery/door
 	name = "door"
 	desc = "It opens and closes."
@@ -23,6 +27,8 @@
 
 	idle_power_usage = BASE_MACHINE_IDLE_CONSUMPTION * 0.1
 	active_power_usage = BASE_MACHINE_ACTIVE_CONSUMPTION * 0.2
+
+	tacmap_color = TACMAP_DOOR
 
 	/// The animation we're currently playing, if any
 	var/animation
@@ -51,18 +57,15 @@
 	var/safe = TRUE
 	///whether the door is bolted or not.
 	var/locked = FALSE
-	var/datum/effect_system/spark_spread/spark_system
+	var/datum/effect_system/basic/spark_spread/spark_system
 	///ignore this, just use explosion_block
 	var/real_explosion_block
 	///if TRUE, this door will always open on red alert
 	var/red_alert_access = FALSE
-	/// Checks to see if this airlock has an unrestricted "sensor" within (will set to TRUE if present).
-	var/unres_sensor = FALSE
-	/// Unrestricted sides. A bitflag for which direction (if any) can open the door with no access
-	var/unres_sides = NONE
+
 	/// Whether or not the door can crush mobs.
 	var/can_crush = TRUE
-	/// Whether or not the door can be opened by hand (used for blast doors and shutters)
+	/// Whether or not the door can be opened by hand (used for blast doors, shutters & firelocks primarily)
 	var/can_open_with_hands = TRUE
 	/// Whether or not this door can be opened through a door remote, ever
 	var/opens_with_door_remote = FALSE
@@ -72,6 +75,19 @@
 	var/elevator_status
 	/// What specific lift ID do we link with?
 	var/transport_linked_id
+
+	/// Checks to see if this airlock has an unrestricted "latch" within (will set to TRUE if present).
+	var/unres_latch = FALSE
+	/// Unrestricted sides. A bitflag for which direction (if any) can open the door with no access
+	var/unres_sides = NONE
+	/// Delayed open for unrestricted users. If there is an unrestricted side, we want to know if the door opening should be delayed for a bit to add tension and what-not
+	var/delayed_unres_open = FALSE
+	/// Lower range for random time to open for unrestricted users
+	var/delayed_unres_time_lower = 2 SECONDS
+	/// Upper range for random time to open for unrestricted users
+	var/delayed_unres_time_upper = 3 SECONDS
+	/// Cooldown tracker to prevent message spam when resisting pressure while opening via unrestricted latch
+	COOLDOWN_DECLARE(pressure_push_cooldown)
 
 /datum/armor/machinery_door
 	melee = 30
@@ -97,7 +113,7 @@
 	if(multi_tile)
 		set_bounds()
 		set_filler()
-		update_overlays()
+		update_appearance(UPDATE_OVERLAYS)
 	air_update_turf(TRUE, TRUE)
 	register_context()
 	if(elevator_mode)
@@ -106,15 +122,14 @@
 			GLOB.elevator_doors += src
 		else
 			stack_trace("Elevator door [src] ([x],[y],[z]) has no linked elevator ID!")
-	spark_system = new /datum/effect_system/spark_spread
-	spark_system.set_up(2, 1, src)
+	spark_system = new(src, 2, TRUE)
 	if(density)
 		flags_1 |= PREVENT_CLICK_UNDER_1
 	else
 		flags_1 &= ~PREVENT_CLICK_UNDER_1
 
 	if(glass)
-		passwindow_on(src, INNATE_TRAIT)
+		pass_flags |= PASSWINDOW
 	//doors only block while dense though so we have to use the proc
 	real_explosion_block = explosion_block
 	update_explosive_block()
@@ -164,9 +179,7 @@
 /obj/machinery/door/Destroy()
 	if(elevator_mode)
 		GLOB.elevator_doors -= src
-	if(spark_system)
-		qdel(spark_system)
-		spark_system = null
+	QDEL_NULL(spark_system)
 	QDEL_NULL(filler)
 	air_update_turf(TRUE, FALSE)
 	return ..()
@@ -244,7 +257,7 @@
 		return
 	if(ismob(AM))
 		var/mob/B = AM
-		if((isdrone(B) || iscyborg(B)) && B.stat)
+		if((isdrone(B) || iscyborg(B)) && IS_UNCONSCIOUS_OR_CRIT(B))
 			return
 		if(isliving(AM))
 			var/mob/living/M = AM
@@ -267,6 +280,8 @@
 			return
 		if(requiresID() && check_access(I))
 			open()
+		else if(unrestricted_side(I) && !delayed_unres_open)
+			open()
 		else
 			run_animation(DOOR_DENY_ANIMATION)
 		return
@@ -286,19 +301,7 @@
 		return !opacity
 
 /obj/machinery/door/proc/bumpopen(mob/user)
-	if(operating || !can_open_with_hands)
-		return
-
-	add_fingerprint(user)
-	if(!density || (obj_flags & EMAGGED))
-		return
-
-	if(elevator_mode && elevator_status == LIFT_PLATFORM_UNLOCKED)
-		open()
-	else if(requiresID() && allowed(user))
-		open()
-	else
-		run_animation(DOOR_DENY_ANIMATION)
+	try_to_activate_door(user, access_bypass = FALSE, bumped = TRUE)
 
 /obj/machinery/door/attack_hand(mob/user, list/modifiers)
 	. = ..()
@@ -321,28 +324,100 @@
 		return
 	return ..()
 
-/obj/machinery/door/proc/try_to_activate_door(mob/living/user, access_bypass = FALSE)
+/obj/machinery/door/allowed(mob/accessor)
+	return ..() || emergency
+
+/// A mob is trying to open or close the door
+/obj/machinery/door/proc/try_to_activate_door(mob/user, access_bypass = FALSE, bumped = FALSE)
 	add_fingerprint(user)
-	if(operating || (obj_flags & EMAGGED) || !can_open_with_hands)
-		return
-	if(access_bypass || (requiresID() && allowed(user)))
+	if(operating || (obj_flags & EMAGGED))
+		return FALSE
+
+	if(!bumped && !can_open_with_hands)
+		return FALSE
+
+	if(elevator_mode && elevator_status != LIFT_PLATFORM_UNLOCKED)
+		return FALSE
+
+	// note: if the ID wire is cut no ID cards are checked at all! (This is intentional!)
+	if(access_bypass || (requiresID() && user_can_activate_door(user)))
 		if(density)
-			open()
+			open(opener = user)
 		else
 			close()
 		return TRUE
-	if(density)
+
+	if(!operating && density)
 		run_animation(DOOR_DENY_ANIMATION)
+	return FALSE
 
-/obj/machinery/door/allowed(mob/M)
-	if(emergency)
+/// Used in try_to_activate_door
+/obj/machinery/door/proc/user_can_activate_door(mob/user)
+	PRIVATE_PROC(TRUE)
+	if(allowed(user))
 		return TRUE
-	if(unrestricted_side(M))
-		return TRUE
-	return ..()
+	for(var/mob/living/human_backpack in user.buckled_mobs)
+		if(allowed(human_backpack))
+			return TRUE
+	if(unrestricted_side(user))
+		return !delayed_unres_open || attempt_delayed_unres_open(user)
+	return FALSE
 
-/obj/machinery/door/proc/unrestricted_side(mob/opener) //Allows for specific side of airlocks to be unrestrected (IE, can exit maint freely, but need access to enter)
+/// Allows for specific side of airlocks to be unrestricted (IE, can exit maint freely, but need access to enter)
+/obj/machinery/door/proc/unrestricted_side(mob/opener)
 	return get_dir(src, opener) & unres_sides
+
+/// Initiates a do_after to open the door after a delay for unrestricted openers
+/// Returns TRUE if we successfully finished the do_after, FALSE otherwise
+/obj/machinery/door/proc/attempt_delayed_unres_open(mob/opener)
+	if(opener.do_after_count() > 0) // not allowed to do this if you're doing something else. just wait lad.
+		return FALSE
+
+	stoplag(1) // allow the door to process any allow/deny responses first
+	var/do_after_time = rand(delayed_unres_time_lower, delayed_unres_time_upper)
+	ADD_TRAIT(opener, TRAIT_UNRESTRICTED_AIRLOCK_OPENING, REF(src))
+	RegisterSignal(opener, COMSIG_ATOM_PRE_PRESSURE_PUSH, PROC_REF(stop_pressure_during_unres_open), override = TRUE)
+	addtimer(CALLBACK(src, PROC_REF(deregister_pressure_push_signal), opener), do_after_time + 0.5 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE) // extra half-second to be safe, else this is just a guarantee we remove the signal.
+
+	SSblackbox.record_feedback("tally", "unrestricted_airlock_usage", 1, "open attempt ([type])") // statcollecting on how often people try to use this.
+	balloon_alert(opener, "activating unrestricted latch...")
+
+	if(istype(get_area(src), /area/station/maintenance))
+		playsound(get_turf(src), 'sound/machines/airlock/airlock_latch_hiss.ogg', 45, vary = TRUE, falloff_exponent = (SOUND_FALLOFF_EXPONENT * 2)) // sound travels further in maintenance muahaha
+	else
+		playsound(get_turf(src), 'sound/machines/airlock/airlock_latch_hiss.ogg', 30, vary = TRUE, extrarange = MEDIUM_RANGE_SOUND_EXTRARANGE, falloff_exponent = (SOUND_FALLOFF_EXPONENT * 1.5))
+
+	if(do_after(opener, do_after_time, target = src))
+		SSblackbox.record_feedback("tally", "unrestricted_airlock_usage", 1, "open success ([type])") // no need to tally failures as we can assume it as long as we have this + the total
+		return TRUE
+
+	deregister_pressure_push_signal(opener) // if you fail the do_after early then you lose your pressure immunity, womp.
+	return FALSE
+
+/// While activating the door, we are able to block pressure pushes since we're "grasping the override handle" or something similar to that.
+/// This basically exists to prevent the door's delay from being SUPREMELY annoying when you're trying to escape pressure-based damage during the unrestricted latch do_after.
+/obj/machinery/door/proc/stop_pressure_during_unres_open(mob/source)
+	SIGNAL_HANDLER
+	if(QDELETED(source))
+		return
+
+	if(!COOLDOWN_FINISHED(src, pressure_push_cooldown)) // avoid spam
+		return COMSIG_ATOM_BLOCKS_PRESSURE
+
+	// have both since this is a newer mechanic and i want it to be a bit more obvious why for the time being
+	balloon_alert(source, "resisting pressure!")
+	to_chat(source, span_warning("You're holding onto the unrestricted latch, preventing pressure from pushing you away!"))
+	COOLDOWN_START(src, pressure_push_cooldown, 5 SECONDS)
+	return COMSIG_ATOM_BLOCKS_PRESSURE
+
+/// Exists to ensure that we always deregister the pressure push blocking signal. Can be called multiple times safely as we check the trait.
+/obj/machinery/door/proc/deregister_pressure_push_signal(mob/opener)
+	if(!HAS_TRAIT_FROM(opener, TRAIT_UNRESTRICTED_AIRLOCK_OPENING, REF(src)))
+		return
+
+	UnregisterSignal(opener, COMSIG_ATOM_PRE_PRESSURE_PUSH)
+	REMOVE_TRAIT(opener, TRAIT_UNRESTRICTED_AIRLOCK_OPENING, REF(src))
+
 
 /obj/machinery/door/proc/try_to_weld(obj/item/weldingtool/W, mob/user)
 	return
@@ -364,9 +439,6 @@
 	return ITEM_INTERACT_SUCCESS
 
 /obj/machinery/door/crowbar_act(mob/living/user, obj/item/tool)
-	if(user.combat_mode)
-		return
-
 	var/forced_open = FALSE
 	if(istype(tool, /obj/item/crowbar))
 		var/obj/item/crowbar/crowbar = tool
@@ -374,20 +446,31 @@
 	try_to_crowbar(tool, user, forced_open)
 	return ITEM_INTERACT_SUCCESS
 
-/obj/machinery/door/attackby(obj/item/weapon, mob/living/user, list/modifiers, list/attack_modifiers)
-	if(istype(weapon, /obj/item/access_key))
-		var/obj/item/access_key/key = weapon
-		return key.attempt_open_door(user, src)
-	else if(!user.combat_mode && istype(weapon, /obj/item/fireaxe))
-		try_to_crowbar(weapon, user, FALSE)
-		return TRUE
-	else if(weapon.item_flags & NOBLUDGEON || user.combat_mode)
-		return ..()
-	else if(!user.combat_mode && istype(weapon, /obj/item/stack/sheet/mineral/wood))
-		return ..() // we need this so our can_barricade element can be called using COMSIG_ATOM_ATTACKBY
-	else if(try_to_activate_door(user))
-		return TRUE
-	return ..()
+/obj/machinery/door/try_to_crowbar_secondary(obj/item/acting_object, mob/user)
+	try_to_crowbar(null, user, FALSE)
+
+/obj/machinery/door/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(istype(tool, /obj/item/access_key))
+		var/obj/item/access_key/key = tool
+		if(!key.attempt_open_door(user, src))
+			return ITEM_INTERACT_BLOCKING
+
+		return ITEM_INTERACT_SUCCESS
+
+	if(!user.combat_mode && istype(tool, /obj/item/fireaxe))
+		try_to_crowbar(tool, user, FALSE)
+		return ITEM_INTERACT_SUCCESS
+
+	if(tool.item_flags & NOBLUDGEON || user.combat_mode)
+		return NONE
+
+	if(istype(tool, /obj/item/stack/sheet/mineral/wood))
+		return NONE // we need this so our can_barricade element can be called using COMSIG_ATOM_ATTACKBY
+
+	if(try_to_activate_door(user))
+		return ITEM_INTERACT_SUCCESS
+
+	return NONE
 
 /obj/machinery/door/item_interaction_secondary(mob/living/user, obj/item/tool, list/modifiers)
 	// allows you to crowbar doors while in combat mode
@@ -503,11 +586,15 @@
 
 /// Public proc that simply handles opening the door. Returns TRUE if the door was opened, FALSE otherwise.
 /// Use argument "forced" in conjunction with try_to_force_door_open if you want/need additional checks depending on how sorely you need the door opened.
-/obj/machinery/door/proc/open(forced = DEFAULT_DOOR_CHECKS)
+/obj/machinery/door/proc/open(forced = DEFAULT_DOOR_CHECKS, mob/living/opener)
 	if(!density)
 		return TRUE
 	if(operating)
 		return FALSE
+
+	if (opener)
+		SEND_SIGNAL(opener, COMSIG_MOB_OPENED_DOOR, forced)
+
 	operating = TRUE
 	use_energy(active_power_usage)
 	run_animation(DOOR_OPENING_ANIMATION)
@@ -592,12 +679,8 @@
 			if(isalien(future_pancake))  //For xenos
 				future_pancake.apply_damage(DOOR_CRUSH_DAMAGE * 1.5, BRUTE, BODY_ZONE_CHEST, wound_bonus = door_wounding, attacking_item = src) //Xenos go into crit after aproximately the same amount of crushes as humans.
 				future_pancake.emote("roar")
-			else if(ismonkey(future_pancake)) //For monkeys
-				future_pancake.emote("screech")
-				future_pancake.apply_damage(DOOR_CRUSH_DAMAGE, BRUTE, BODY_ZONE_CHEST, wound_bonus = door_wounding, attacking_item = src)
-				future_pancake.Paralyze(10 SECONDS)
 			else if(ishuman(future_pancake)) //For humans
-				future_pancake.emote("scream")
+				future_pancake.emote(HAS_TRAIT(future_pancake, TRAIT_SIMIAN) ? "screch" : "scream")
 				future_pancake.apply_damage(DOOR_CRUSH_DAMAGE, BRUTE, BODY_ZONE_CHEST, wound_bonus = door_wounding, attacking_item = src)
 				future_pancake.Paralyze(10 SECONDS)
 			else //for simple_animals & borgs
@@ -708,4 +791,5 @@
 		return ..()
 	return ..(0)
 
-// #undef DOOR_CLOSE_WAIT // SKYRAT EDIT REMOVAL - moved to code/__DEFINES/~skyrat_defines/airlock.dm
+#undef DOOR_CLOSE_WAIT
+#undef TRAIT_UNRESTRICTED_AIRLOCK_OPENING

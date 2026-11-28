@@ -74,6 +74,7 @@
 	icon = 'modular_zzplurt/icons/obj/clothing/suits.dmi'
 	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit.dmi'
 	hoodtype = /obj/item/clothing/head/hooded/oversized_hood
+	auto_deploy_hood_on_outfit_equip = FALSE
 	cold_protection = CHEST|GROIN|ARMS
 	body_parts_covered = CHEST|GROIN|ARMS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
@@ -86,6 +87,19 @@
 	icon = 'modular_zzplurt/icons/obj/clothing/head.dmi'
 	worn_icon = 'modular_zzplurt/icons/mob/clothing/head.dmi'
 	flags_inv = HIDEHAIR
+
+// Theoretically these are the only loadout hoodies that need to have the hood auto deploy disabled.
+/obj/item/clothing/suit/hooded/big_hoodie
+	auto_deploy_hood_on_outfit_equip = FALSE
+
+/obj/item/clothing/suit/hooded/twee_hoodie
+	auto_deploy_hood_on_outfit_equip = FALSE
+
+/obj/item/clothing/suit/hooded/colorblockhoodie
+	auto_deploy_hood_on_outfit_equip = FALSE
+
+/obj/item/clothing/suit/hooded/leather
+	auto_deploy_hood_on_outfit_equip = FALSE
 
 /obj/item/clothing/suit/urban/shoulder_sweater
 	name = "off shoulder sweater"
@@ -250,13 +264,9 @@
 	armor_type = /datum/armor/none
 	var/unbuttoned = FALSE
 
-/obj/item/clothing/suit/storage/fluff/fedcoat/verb/toggle()
-	set name = "Toggle coat buttons"
-	set category = "Object"
-	set src in usr
-
+GAME_VERB_SRC(/obj/item/clothing/suit/storage/fluff/fedcoat, toggle, usr, "Toggle coat buttons", "Object")
 	var/mob/living/L = usr
-	if(!istype(L) || L.stat != CONSCIOUS)
+	if(!istype(L) || L.stat != STABLE)
 		return FALSE
 
 	switch(unbuttoned)
@@ -317,3 +327,31 @@
 
 /obj/item/clothing/suit/storage/fluff/modernfedcoat/sec
 	icon_state = "fedmodernsec"
+
+/obj/item/clothing/suit/toggle/moffuchis
+	name = "moffuchi's pizzaria employee jacket"
+	desc = "A deep blue and white puffy jacket; made from synthetic fabric. Inspired by old Eastern European designs, has the employee's nametag on it along with Moffuchi's Pizzaria branding."
+	icon = 'modular_zzplurt/icons/obj/clothing/suits.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit.dmi'
+	icon_state = "moffuchis_jacket"
+	inhand_icon_state = null
+	blood_overlay_type = "coat"
+	armor_type = /datum/armor/toggle_chef
+	body_parts_covered = CHEST|GROIN|ARMS
+	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	allowed = list(
+		/obj/item/kitchen,
+		/obj/item/knife/kitchen,
+		/obj/item/storage/bag/tray,
+	)
+
+/obj/item/clothing/suit/hazardvest/centcom
+	name = "CentCom hazard vest"
+	desc = "A durable dark green hazard vest issued to Central Command inspection and engineering personnel. High-visibility \
+		reflective trim and reinforced construction provide safety without sacrificing mobility, while embroidered Nanotrasen \
+		markings denote official corporate authority during inspections, maintenance, and emergency response operations."
+	icon = 'modular_zzplurt/icons/obj/clothing/suit/utility.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/suit/utility.dmi'
+	icon_state = "cc_hazard_vest"
+	body_parts_covered = CHEST
+	armor_type = /datum/armor/armor_centcom_formal_nt_consultant

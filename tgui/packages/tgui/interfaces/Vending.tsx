@@ -39,6 +39,7 @@ type UserData = {
   job: string;
   department: string;
   species: string /* BUBBER EDIT */;
+  is_captain_card: boolean;
 };
 
 type Category = {
@@ -98,7 +99,7 @@ export const Vending = () => {
   }
 
   const filteredCategories = Object.fromEntries(
-    Object.entries(data.categories).filter(([categoryName]) => {
+    Object.entries(categories).filter(([categoryName]) => {
       return inventory.find((product) => {
         if ('category' in product) {
           return product.category === categoryName;
@@ -261,7 +262,9 @@ const Product = (props: ProductProps) => {
 
   const colorable = !!product.colorable;
   const free = all_products_free || productStock.free || product.price === 0;
-  const discount = !product.premium && department === user?.department;
+  const discount =
+    !product.premium &&
+    (user?.is_captain_card || department === user?.department);
   const remaining = productStock.amount;
   const redPrice = Math.round(product.price * jobDiscount);
   const disabled =
@@ -301,7 +304,7 @@ const Product = (props: ProductProps) => {
     onClick: () => {
       act('vend', {
         ref: product.ref,
-        discountless: !!product.premium,
+        premium: !!product.premium,
       });
     },
   };

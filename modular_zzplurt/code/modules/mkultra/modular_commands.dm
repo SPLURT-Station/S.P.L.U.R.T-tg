@@ -2380,14 +2380,14 @@ GLOBAL_LIST_INIT(mkultra_strip_slot_lookup, list(
 	var/list/mob/living/listeners = list()
 	var/list/mob/living/mk2_listeners = list() //SPLURT ADDITION
 	for(var/mob/living/enthrall_listener in get_hearers_in_view(8, user))
-		if(enthrall_listener.can_hear() && enthrall_listener.stat != DEAD)
+		if(!HAS_TRAIT(enthrall_listener, TRAIT_DEAF) && enthrall_listener.stat != DEAD)
 			if(enthrall_listener.has_status_effect(/datum/status_effect/chem/enthrall))//Check to see if they have the status
 				var/datum/status_effect/chem/enthrall/enthrall_chem = enthrall_listener.has_status_effect(/datum/status_effect/chem/enthrall)//Check to see if pet is on cooldown from last command and if the enthrall_mob is right
 				if(enthrall_chem.enthrall_mob != user)
 					continue
 				if(ishuman(enthrall_listener))
 					var/mob/living/carbon/human/humanoid = enthrall_listener
-					if(istype(humanoid.ears, /obj/item/clothing/ears/earmuffs))
+					if(istype(humanoid.ears, /obj/item/clothing/ears/earmuffs) || istype(humanoid.ears_extra, /obj/item/clothing/ears/earmuffs))
 						continue
 
 				if (enthrall_chem.cooldown > 0)//If they're on cooldown you can't give them more commands.

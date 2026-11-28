@@ -26,7 +26,7 @@
 	max_integrity = 50
 	drop_sound = 'sound/items/handling/paper_drop.ogg'
 	pickup_sound = 'sound/items/handling/paper_pickup.ogg'
-	grind_results = list(/datum/reagent/cellulose = 3)
+	custom_materials = list(/datum/material/paper = HALF_SHEET_MATERIAL_AMOUNT / 2)
 	color = COLOR_WHITE
 	item_flags = SKIP_FANTASY_ON_SPAWN
 	interaction_flags_click = NEED_DEXTERITY|NEED_HANDS|ALLOW_RESTING
@@ -65,6 +65,9 @@
 
 	///If this paper can be selected as a candidate for a future message in a bottle when spawned outside of mapload. Doesn't affect manually doing that.
 	var/can_become_message_in_bottle = TRUE
+
+	/// Assoc Lazylist of REF()s to mobs that are viewing the paper while holding a writing tool to what that tool's writing implement details are
+	VAR_FINAL/list/writers
 
 /obj/item/paper/Initialize(mapload)
 	. = ..()
@@ -230,9 +233,9 @@
 	if(is_signature)
 		field_text = signature_name
 	else if(is_date)
-		field_text = "[time2text(world.timeofday, "DD/MM", NO_TIMEZONE)]/[CURRENT_STATION_YEAR]"
+		field_text = "[server_timestamp("DD/MM/YYYY", ic_time = TRUE)]"
 	else if(is_time)
-		field_text = time2text(world.timeofday, "hh:mm", NO_TIMEZONE)
+		field_text = round_timestamp()
 
 	var/field_font = is_signature ? SIGNATURE_FONT : font
 
@@ -283,14 +286,30 @@
  * * stamp_icon_state - Icon state for the stamp as part of overlay rendering.
 * * stamp_icon_state - An alternate Icon file can be passed for the stamp as part of overlay rendering if desired
  */
-/obj/item/paper/proc/add_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_icon_state, stamp_icon = 'icons/obj/service/bureaucracy.dmi')
-	var/new_stamp_datum = new /datum/paper_stamp(stamp_class, stamp_x, stamp_y, rotation)
+
+//SPLURT EDIT START - Added stamp_color and stamp_scale arguments for more dynamic stamps
+/obj/item/paper/proc/add_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_icon_state, stamp_icon = 'icons/obj/service/bureaucracy.dmi', stamp_color = null, stamp_scale = 1)
+	var/new_stamp_datum = new /datum/paper_stamp(stamp_class, stamp_x, stamp_y, rotation, stamp_color, stamp_scale)
 	LAZYADD(raw_stamp_data, new_stamp_datum);
+
+	if(isnull(stamp_icon_state))
+		return
 
 	if(LAZYLEN(stamp_cache) > MAX_PAPER_STAMPS_OVERLAYS)
 		return
 
-	var/mutable_appearance/stamp_overlay = mutable_appearance(stamp_icon, "paper_[stamp_icon_state]", appearance_flags = KEEP_APART | RESET_COLOR)
+	var/mutable_appearance/stamp_overlay
+	if(isnull(stamp_icon_state))
+		stamp_overlay = mutable_appearance(stamp_icon, appearance_flags = KEEP_APART | RESET_COLOR)
+	else
+		stamp_overlay = mutable_appearance(stamp_icon, "paper_[stamp_icon_state]", appearance_flags = KEEP_APART | RESET_COLOR)
+	if(stamp_color)
+		stamp_overlay.color = stamp_color
+	if(stamp_scale != 1)
+		var/matrix/stamp_transform = matrix()
+		stamp_transform.Scale(stamp_scale, stamp_scale)
+		stamp_overlay.transform = stamp_transform
+//SPLURT EDIT END
 	stamp_overlay.pixel_w = rand(-2, 2)
 	stamp_overlay.pixel_z = rand(-3, 2)
 	add_overlay(stamp_overlay)
@@ -322,10 +341,7 @@
 		icon_state = initial(icon_state)
 	return ..()
 
-/obj/item/paper/verb/rename()
-	set name = "Rename paper"
-	set category = "Object"
-	set src in usr
+GAME_VERB_SRC(/obj/item/paper, rename, usr, "Rename paper", null)
 
 	if(!usr.can_read(src) || usr.is_blind() || INCAPACITATED_IGNORING(usr, INCAPABLE_RESTRAINTS|INCAPABLE_GRAB) || (isobserver(usr) && !isAdminGhostAI(usr)))
 		return
@@ -339,7 +355,7 @@
 	var/n_name = tgui_input_text(usr, "Enter a paper label", "Paper Labelling", max_length = MAX_NAME_LEN)
 	if(isnull(n_name) || n_name == "")
 		return
-	if(((loc == usr || istype(loc, /obj/item/clipboard)) && usr.stat == CONSCIOUS))
+	if(((loc == usr || istype(loc, /obj/item/clipboard)) && !IS_UNCONSCIOUS_OR_CRIT(usr)))
 		name = "paper[(n_name ? "- '[n_name]'" : null)]"
 	add_fingerprint(usr)
 	update_static_data()
@@ -381,12 +397,12 @@
 		return UI_CLOSE
 	if(!user.can_read(src))
 		return UI_CLOSE
-	if(in_contents_of(/obj/machinery/door/airlock) || in_contents_of(/obj/item/clipboard) || in_contents_of(/obj/item/folder))
+	if(ismovable(loc) && loc.IsContainedAtomAccessible(src, user))
 		return UI_INTERACTIVE
 	return ..()
 
 /obj/item/paper/can_interact(mob/user)
-	if(in_contents_of(/obj/machinery/door/airlock))
+	if(ismovable(loc) && loc.IsContainedAtomAccessible(src, user))
 		return TRUE
 	return ..()
 
@@ -415,44 +431,44 @@
 		user.put_in_hands(new_plane)
 	return new_plane
 
-/obj/item/paper/attackby(obj/item/attacking_item, mob/living/user, list/modifiers, list/attack_modifiers)
-	// Enable picking paper up by clicking on it with the clipboard or paper bin
-	if(istype(attacking_item, /obj/item/clipboard) || istype(attacking_item, /obj/item/paper_bin))
-		attacking_item.attackby(src, user)
-		return
+/obj/item/paper/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	// Enable picking paper up by clicking on it with a clipboard, paper bin, or folder
+	if(istype(tool, /obj/item/clipboard) || istype(tool, /obj/item/paper_bin) || istype(tool, /obj/item/folder))
+		tool.item_interaction(user, src)
+		return ITEM_INTERACT_SUCCESS
 
 	// Handle writing items.
-	var/writing_stats = attacking_item.get_writing_implement_details()
+	var/writing_stats = tool.get_writing_implement_details()
 
 	if(!writing_stats)
 		ui_interact(user)
-		return ..()
+		return NONE
 
 	if(writing_stats["interaction_mode"] == MODE_WRITING)
-		if(!user.can_write(attacking_item))
-			return
+		if(!user.can_write(tool))
+			return ITEM_INTERACT_BLOCKING
 		if(get_total_length() >= MAX_PAPER_LENGTH)
 			to_chat(user, span_warning("This sheet of paper is full!"))
-			return
+			return ITEM_INTERACT_BLOCKING
 
 		ui_interact(user)
-		return
+		return ITEM_INTERACT_SUCCESS
 
 	// Handle stamping items.
 	if(writing_stats["interaction_mode"] == MODE_STAMPING)
 		if(!user.can_read(src) || user.is_blind())
 			//The paper's stampable window area is assumed approx 300x400
-			add_stamp(writing_stats["stamp_class"], rand(0, 300), rand(0, 400), rand(0, 360), writing_stats["stamp_icon_state"], stamp_icon = writing_stats["stamp_icon"])
-			user.visible_message(span_notice("[user] blindly stamps [src] with \the [attacking_item]!"))
-			to_chat(user, span_notice("You stamp [src] with \the [attacking_item] the best you can!"))
+			add_stamp(writing_stats["stamp_class"], rand(0, 300), rand(0, 400), rand(0, 360), writing_stats["stamp_icon_state"], stamp_icon = writing_stats["stamp_icon"], stamp_color = writing_stats["stamp_color"], stamp_scale = writing_stats["stamp_scale"]) //SPLURT EDIT - Added stamp_color and stamp_scale arguments for more dynamic stamps
+			user.visible_message(span_notice("[user] blindly stamps [src] with \the [tool]!"))
+			to_chat(user, span_notice("You stamp [src] with \the [tool] the best you can!"))
 			playsound(src, 'sound/items/handling/standard_stamp.ogg', 50, vary = TRUE)
 		else
 			to_chat(user, span_notice("You ready your stamp over the paper! "))
 			ui_interact(user)
-		return
+		return ITEM_INTERACT_SUCCESS
 
 	ui_interact(user)
-	return ..()
+	return NONE
 
 /// Secondary right click interaction to quickly stamp things
 /obj/item/paper/item_interaction_secondary(mob/living/user, obj/item/tool, list/modifiers)
@@ -465,7 +481,7 @@
 	if(!user.can_read(src) || user.is_blind()) // Just leftclick instead
 		return NONE
 
-	add_stamp(writing_stats["stamp_class"], rand(1, 300), rand(1, 400), stamp_icon_state = writing_stats["stamp_icon_state"], stamp_icon = writing_stats["stamp_icon"])
+	add_stamp(writing_stats["stamp_class"], rand(1, 300), rand(1, 400), stamp_icon_state = writing_stats["stamp_icon_state"], stamp_icon = writing_stats["stamp_icon"], stamp_color = writing_stats["stamp_color"], stamp_scale = writing_stats["stamp_scale"]) //SPLURT EDIT - Added stamp_color and stamp_scale arguments for more dynamic stamps
 	user.visible_message(
 		span_notice("[user] quickly stamps [src] with [tool] without looking."),
 		span_notice("You quickly stamp [src] with [tool] without looking."),
@@ -504,16 +520,108 @@
 
 /obj/item/paper/ui_assets(mob/user)
 	return list(
-		get_asset_datum(/datum/asset/spritesheet/simple/paper),
+		get_asset_datum(/datum/asset/spritesheet/simple/stamps),
+		get_asset_datum(/datum/asset/simple/logos),
 	)
 
 /obj/item/paper/ui_interact(mob/user, datum/tgui/ui)
+	if(!user.client) //bro stop trying to open UI on AI man ur gonna drive me nuts man comeon man
+		return
 	if(resistance_flags & ON_FIRE)
 		return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
+		/**
+		 * these signals are for checking whether the ui viewer is holding a writing tool.
+		 * (whether they are holding a writing tool matters for the state of the ui)
+		 *
+		 * we have to do this rigamarole, rather than just checking on ui_data calls,
+		 * because if we set this ui to autoupdate, it causes weird rendering issues.
+		 * rather than figure out why those are happening, it was easier to just turn off autoupdate.
+		 */
+		RegisterSignals(user, list(
+			COMSIG_MOB_UNEQUIPPED_ITEM,
+			COMSIG_MOB_EQUIPPED_ITEM,
+			COMSIG_MOB_SWAP_HANDS,
+			COMSIG_MOB_TRANSFORMING_ITEM, // specifically for pens
+		), PROC_REF(viewer_writing_state_change))
+		var/list/writing_info = get_viewer_writing_implement_details(user)
+		if(writing_info)
+			add_writer(user, writing_info, update = FALSE)
+
 		ui = new(user, src, "PaperSheet", name)
 		ui.open()
+		// please see the above comment if you want to re-enable autoupdate
+		ui.set_autoupdate(FALSE)
+
+/obj/item/paper/ui_close(mob/user)
+	. = ..()
+	if(LAZYACCESS(writers, REF(user)))
+		remove_writer(user, update = FALSE)
+	UnregisterSignal(user, list(
+		COMSIG_MOB_UNEQUIPPED_ITEM,
+		COMSIG_MOB_EQUIPPED_ITEM,
+		COMSIG_MOB_SWAP_HANDS,
+		COMSIG_MOB_TRANSFORMING_ITEM,
+	))
+
+/// Generically check if we are holding a writing tool to update our writer status
+/obj/item/paper/proc/viewer_writing_state_change(mob/living/source)
+	SIGNAL_HANDLER
+
+	var/list/writing_info = get_viewer_writing_implement_details(source)
+	if(writing_info)
+		if(!LAZYACCESS(writers, REF(source)))
+			add_writer(source, writing_info)
+
+	else
+		if(LAZYACCESS(writers, REF(source)))
+			remove_writer(source)
+
+/// Add passed mob with passed writing info to the list of writers, then updates their ui
+/obj/item/paper/proc/add_writer(mob/living/user, list/writing_info, update = TRUE)
+	PRIVATE_PROC(TRUE)
+	set waitfor = FALSE
+
+	LAZYSET(writers, REF(user), writing_info)
+	if(update)
+		ui_interact(user)
+
+/// Remove passed mob from the list of writers, then updates their ui
+/obj/item/paper/proc/remove_writer(mob/living/user, update = TRUE)
+	PRIVATE_PROC(TRUE)
+	set waitfor = FALSE
+
+	LAZYREMOVE(writers, REF(user))
+	if(update)
+		ui_interact(user)
+
+/obj/item/paper/proc/get_viewer_writing_implement_details(mob/living/user)
+	if(istype(loc, /obj/structure/noticeboard))
+		var/obj/structure/noticeboard/noticeboard = loc
+		if(!noticeboard.allowed(user))
+			return null
+
+	var/obj/item/holding = user.get_active_held_item()
+	var/list/holding_details = holding?.get_writing_implement_details()
+
+	// Use a clipboard's pen, if applicable.
+	// Prefer held stamping implements (stamps, lipstick/paw marks) over the clipboard pen.
+	//SPLURT EDIT START - Lipstick and paw stamping
+	if(istype(loc, /obj/item/clipboard))
+		var/obj/item/clipboard/clipboard = loc
+		if((holding_details?["interaction_mode"] != MODE_STAMPING) && clipboard.pen)
+			return clipboard.pen.get_writing_implement_details()
+	//SPLURT EDIT END
+
+	return holding_details
+
+/obj/item/paper/ui_data(mob/user)
+	var/list/data = list()
+
+	data["held_item_details"] = LAZYACCESS(writers, REF(user))
+
+	return data
 
 /obj/item/paper/ui_static_data(mob/user)
 	var/list/static_data = list()
@@ -529,7 +637,7 @@
 	static_data["default_pen_color"] = COLOR_BLACK
 	static_data["signature_font"] = FOUNTAIN_PEN_FONT
 
-	return static_data;
+	return static_data
 
 /obj/item/paper/proc/convert_to_data()
 	var/list/data = list()
@@ -560,35 +668,13 @@
 		add_field_input(field[LIST_PAPER_FIELD_INDEX], input[LIST_PAPER_RAW_TEXT], input[LIST_PAPER_FONT], input[LIST_PAPER_FIELD_COLOR], input[LIST_PAPER_BOLD], field[LIST_PAPER_IS_SIGNATURE])
 
 	for(var/list/stamp as anything in data[LIST_PAPER_RAW_STAMP_INPUT])
-		add_stamp(stamp[LIST_PAPER_CLASS], stamp[LIST_PAPER_STAMP_X], stamp[LIST_PAPER_STAMP_Y], stamp[LIST_PAPER_ROTATION])
+		add_stamp(stamp[LIST_PAPER_CLASS], stamp[LIST_PAPER_STAMP_X], stamp[LIST_PAPER_STAMP_Y], stamp[LIST_PAPER_ROTATION], stamp_icon_state = null, stamp_color = stamp[LIST_PAPER_STAMP_COLOR], stamp_scale = stamp[LIST_PAPER_STAMP_SCALE]) //SPLURT EDIT - Added stamp_color and stamp_scale arguments for more dynamic stamps
 
 	var/new_color = data[LIST_PAPER_COLOR]
 	if(new_color != COLOR_WHITE)
 		add_atom_colour(new_color, FIXED_COLOUR_PRIORITY)
 
 	name = data[LIST_PAPER_NAME]
-
-/obj/item/paper/ui_data(mob/user)
-	var/list/data = list()
-
-	var/obj/item/holding = user.get_active_held_item()
-	// Use a clipboard's pen, if applicable
-	if(istype(loc, /obj/item/clipboard))
-		var/obj/item/clipboard/clipboard = loc
-		// This is just so you can still use a stamp if you're holding one. Otherwise, it'll
-		// use the clipboard's pen, if applicable.
-		if(!istype(holding, /obj/item/stamp) && clipboard.pen)
-			holding = clipboard.pen
-
-	data["held_item_details"] = holding?.get_writing_implement_details()
-
-	// If the paper is on an unwritable noticeboard, clear the held item details so it's read-only.
-	if(istype(loc, /obj/structure/noticeboard))
-		var/obj/structure/noticeboard/noticeboard = loc
-		if(!noticeboard.allowed(user))
-			data["held_item_details"] = null;
-
-	return data
 
 /obj/item/paper/ui_act(action, params, datum/tgui/ui)
 	. = ..()
@@ -619,16 +705,19 @@
 			var/stamp_rotation = text2num(params["rotation"])
 			var/stamp_icon_state = stamp_info["stamp_icon_state"]
 			var/stamp_icon = stamp_info["stamp_icon"]
+			var/stamp_color = stamp_info["stamp_color"] //SPLURT ADDITION
+			var/stamp_scale = stamp_info["stamp_scale"] //SPLURT ADDITION
 
 			if (LAZYLEN(raw_stamp_data) >= MAX_PAPER_STAMPS)
 				to_chat(usr, pick("You try to stamp but you miss!", "There is nowhere else you can stamp!"))
 				return TRUE
 
-			add_stamp(stamp_class, stamp_x, stamp_y, stamp_rotation, stamp_icon_state, stamp_icon)
+			add_stamp(stamp_class, stamp_x, stamp_y, stamp_rotation, stamp_icon_state, stamp_icon, stamp_color, stamp_scale) //SPLURT EDIT - Added stamp_color and stamp_scale arguments for more dynamic stamps
 			user.visible_message(span_notice("[user] stamps [src] with \the [holding.name]!"), span_notice("You stamp [src] with \the [holding.name]!"))
 			playsound(src, 'sound/items/handling/standard_stamp.ogg', 50, vary = TRUE)
 
 			update_appearance()
+			ui.close()
 			update_static_data_for_all_viewers()
 			return TRUE
 		if("add_text")
@@ -652,9 +741,12 @@
 				var/obj/item/clipboard/clipboard = loc
 				// This is just so you can still use a stamp if you're holding one. Otherwise, it'll
 				// use the clipboard's pen, if applicable.
-				if(!istype(holding, /obj/item/stamp) && clipboard.pen)
+				//SPLURT EDIT START - Lipstick and paw stamping
+				var/list/holding_details = holding?.get_writing_implement_details()
+				if((holding_details?["interaction_mode"] != MODE_STAMPING) && clipboard.pen)
 					holding = clipboard.pen
 
+				//SPLURT EDIT END
 			// As of the time of writing, can_write outputs a message to the user so we don't have to.
 			if(!user.can_write(holding))
 				return TRUE
@@ -694,9 +786,12 @@
 				var/obj/item/clipboard/clipboard = loc
 				// This is just so you can still use a stamp if you're holding one. Otherwise, it'll
 				// use the clipboard's pen, if applicable.
-				if(!istype(holding, /obj/item/stamp) && clipboard.pen)
+				//SPLURT EDIT START - Lipstick and paw stamping
+				var/list/holding_details = holding?.get_writing_implement_details()
+				if((holding_details?["interaction_mode"] != MODE_STAMPING) && clipboard.pen)
 					holding = clipboard.pen
 
+				//SPLURT EDIT END
 			// As of the time of writing, can_write outputs a message to the user so we don't have to.
 			if(!user.can_write(holding))
 				return TRUE
@@ -784,10 +879,8 @@
 /// Returns the raw contents of the input as html, with **ZERO SANITIZATION**
 /datum/paper_input/proc/to_raw_html()
 	var/final = raw_text
-	if(font)
-		final = "<font face='[font]'>[final]</font>"
-	if(colour)
-		final = "<font color='[colour]'>[final]</font>"
+	if(font || colour)
+		final = "<font[" color='[colour]'"][" face='[font]'"]>[final]</font>"
 	if(bold)
 		final = "<b>[final]</b>"
 	return final
@@ -802,15 +895,21 @@
 	var/stamp_y = 0
 	/// Rotation of stamp in degrees. 0 to 359.
 	var/rotation = 0
+	/// Optional tint to apply to stamp previews and overlays.
+	var/color = null //SPLURT ADDITION
+	/// Optional scale to apply to stamp previews and overlays.
+	var/scale = 1 //SPLURT ADDITION
 
-/datum/paper_stamp/New(_class, _stamp_x, _stamp_y, _rotation)
+/datum/paper_stamp/New(_class, _stamp_x, _stamp_y, _rotation, _color = null, _scale = 1) //SPLURT EDIT - Added _color and _scale arguments for more dynamic stamps
 	class = _class
 	stamp_x = _stamp_x
 	stamp_y = _stamp_y
 	rotation = _rotation
+	color = _color //SPLURT ADDITION
+	scale = _scale //SPLURT ADDITION
 
 /datum/paper_stamp/proc/make_copy()
-	return new /datum/paper_stamp(class, stamp_x, stamp_y, rotation)
+	return new /datum/paper_stamp(class, stamp_x, stamp_y, rotation, color, scale) //SPLURT EDIT - Added color and scale arguments for more dynamic stamps
 
 /datum/paper_stamp/proc/to_list()
 	return list(
@@ -818,6 +917,8 @@
 		LIST_PAPER_STAMP_X = stamp_x,
 		LIST_PAPER_STAMP_Y = stamp_y,
 		LIST_PAPER_ROTATION = rotation,
+		LIST_PAPER_STAMP_COLOR = color, //SPLURT ADDITION
+		LIST_PAPER_STAMP_SCALE = scale, //SPLURT ADDITION
 	)
 
 /// A reference to some data that replaces a modifiable input field at some given index in paper raw input parsing.

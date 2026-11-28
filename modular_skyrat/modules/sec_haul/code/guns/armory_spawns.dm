@@ -40,10 +40,17 @@
 
 /obj/effect/spawner/armory_spawn/shotguns
 	guns = list(
-		/obj/item/gun/ballistic/shotgun/riot/sol,
-		/obj/item/gun/ballistic/shotgun/riot/sol,
-		/obj/item/gun/ballistic/shotgun/riot/sol,
+		/obj/item/gun/ballistic/shotgun/riot,
+		/obj/item/gun/ballistic/shotgun/riot,
+		/obj/item/gun/ballistic/shotgun/riot,
+		/obj/item/gun/ballistic/shotgun/riot/sol/lesslethal,
+		/obj/item/gun/ballistic/shotgun/riot/sol/lesslethal,
+		/obj/item/gun/ballistic/bow/security,
 	)
+
+/obj/effect/spawner/armory_spawn/shotguns/Initialize(mapload)
+	. = ..()
+	new /obj/item/storage/bag/quiver/lesser/security/armory(loc)
 
 /obj/structure/closet/ammunitionlocker/useful/PopulateContents()
 	new /obj/item/storage/box/rubbershot(src)

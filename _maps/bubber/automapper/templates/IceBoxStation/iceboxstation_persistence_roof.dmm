@@ -26,6 +26,10 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+"aE" = (
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "aF" = (
 /obj/effect/turf_decal/siding/dark_red,
 /obj/effect/turf_decal/siding/dark_red{
@@ -100,10 +104,37 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+"aX" = (
+/obj/machinery/porta_turret/syndicate,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "bb" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
+"bi" = (
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/machinery/porta_turret/syndicate{
+	dir = 5
+	},
+/turf/open/floor/engine/hull/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "bm" = (
 /obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner,
@@ -154,10 +185,17 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "cn" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/turf/open/openspace/icemoon,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "cs" = (
 /obj/machinery/light/floor,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -183,11 +221,15 @@
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "cA" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = 32;
-	pixel_x = -32
+/obj/structure/cable,
+/obj/machinery/power/apc/auto_name/directional/north,
+/obj/effect/mapping_helpers/apc/full_charge,
+/obj/effect/mapping_helpers/apc/cut_AI_wire,
+/obj/effect/mapping_helpers/apc/syndicate_access,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
 	},
-/turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
+/turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "cE" = (
 /obj/structure/railing,
@@ -223,14 +265,11 @@
 /turf/open/openspace/icemoon,
 /area/icemoon/underground/explored)
 "dL" = (
-/obj/structure/railing/corner{
+/obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
-	},
-/turf/open/floor/engine/hull/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/turf/open/floor/mineral/plastitanium/red,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "dZ" = (
 /obj/structure/shipping_container/kahraman/alt{
 	pixel_y = -5
@@ -297,23 +336,28 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "ey" = (
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/turf/open/floor/engine/hull/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
+"eC" = (
+/obj/machinery/porta_turret/syndicate,
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 10
 	},
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
+	dir = 6
 	},
-/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 1
+	},
 /turf/open/floor/plating/reinforced/icebox{
 	icon_state = "darkfull"
 	},
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
-"eC" = (
-/obj/machinery/light/floor,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
-	},
-/turf/open/floor/iron/colony/texture/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "eF" = (
 /turf/open/floor/mineral/plastitanium/icebox,
@@ -338,13 +382,14 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "eL" = (
-/obj/structure/cable,
-/obj/machinery/light/floor,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 5
+/obj/effect/turf_decal/weather/snow/corner,
+/obj/machinery/porta_turret/syndicate{
+	dir = 1
 	},
-/turf/open/floor/iron/colony/texture/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "eT" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
@@ -394,17 +439,6 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
-"fP" = (
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
-	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 6
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/roof)
 "fU" = (
 /obj/item/toy/snowball,
 /obj/item/toy/snowball,
@@ -433,7 +467,7 @@
 /turf/open/floor/mineral/plastitanium/red/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "gn" = (
-/mob/living/simple_animal/bot/mulebot{
+/mob/living/basic/bot/mulebot{
 	faction = list("neutral","silicon","turret","syndicate")
 	},
 /turf/open/floor/iron/dark,
@@ -493,6 +527,7 @@
 /obj/effect/turf_decal/trimline/dark/line,
 /obj/structure/transport/linear/public,
 /obj/machinery/lift_indicator/directional/north,
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "hj" = (
@@ -596,18 +631,24 @@
 /turf/open/floor/iron/colony/bolts,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "jH" = (
+/obj/effect/turf_decal/weather/snow,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
 /obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = -32
+	dir = 8
 	},
-/obj/structure/emergency_shield/cult/weak{
-	name = "Energy Shield"
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
 	},
-/obj/structure/emergency_shield/cult/weak{
-	name = "Energy Shield"
-	},
-/turf/open/openspace/icemoon,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"jY" = (
+/obj/machinery/light/floor,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/turf/open/floor/iron/colony/texture/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "kk" = (
 /obj/structure/shipping_container/cybersun{
 	pixel_y = -5
@@ -627,19 +668,8 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "kD" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 5
-	},
-/obj/structure/rack,
 /obj/machinery/light/directional/west,
-/obj/item/storage/toolbox/syndicate,
-/obj/machinery/porta_turret/syndicate{
-	dir = 8;
-	faction = list("Syndicate","neutral");
-	pixel_x = -31;
-	density = 0
-	},
-/turf/open/floor/mineral/plastitanium,
+/turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "kH" = (
 /obj/structure/railing{
@@ -670,10 +700,6 @@
 	pixel_y = -5
 	},
 /turf/open/floor/plating/elevatorshaft/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
-"lB" = (
-/obj/machinery/light/directional/west,
-/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "lZ" = (
 /obj/structure/shipping_container/conarex{
@@ -746,8 +772,15 @@
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "nf" = (
 /obj/machinery/light/floor,
+/obj/machinery/button/door/directional/west{
+	id = "syndiroofcargo";
+	name = "Blast Doors";
+	req_access = list("syndicate");
+	pixel_y = 24;
+	pixel_x = 0
+	},
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 4
+	dir = 1
 	},
 /turf/open/floor/iron/colony/texture/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
@@ -766,6 +799,7 @@
 /obj/structure/railing/corner/end/flip{
 	dir = 8
 	},
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "nx" = (
@@ -825,6 +859,9 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"ok" = (
+/turf/open/openspace/icemoon,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "ol" = (
 /turf/open/floor/iron/colony/bolts,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
@@ -868,22 +905,20 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/shieldgen)
-"oO" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = 32
-	},
-/turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
 "oT" = (
 /obj/structure/fence,
 /turf/open/floor/iron/colony/texture/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "oY" = (
-/obj/effect/turf_decal/weather/snow/corner,
+/obj/machinery/light/directional/west,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/snow,
 /turf/open/floor/plating/reinforced/icebox{
 	icon_state = "darkfull"
 	},
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "pr" = (
 /obj/structure/railing{
 	dir = 6
@@ -913,6 +948,15 @@
 /obj/structure/fence/door,
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"pB" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/effect/turf_decal/weather/snow,
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "pM" = (
 /obj/structure/railing/corner,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -950,14 +994,11 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "qc" = (
-/obj/structure/emergency_shield/cult/weak{
-	name = "Energy Shield"
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
 	},
-/obj/structure/emergency_shield/cult/weak{
-	name = "Energy Shield"
-	},
-/turf/open/openspace/icemoon,
-/area/icemoon/underground/explored)
+/turf/open/floor/iron/smooth/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "qd" = (
 /obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -1062,10 +1103,11 @@
 /turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "ri" = (
-/obj/structure/railing,
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = 32;
-	pixel_x = 32
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 8
 	},
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
@@ -1126,6 +1168,7 @@
 /obj/effect/turf_decal/bot_red,
 /obj/effect/turf_decal/box/red,
 /obj/structure/transport/linear/public,
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "rN" = (
@@ -1250,6 +1293,12 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"ta" = (
+/obj/machinery/atmospherics/pipe/multiz/scrubbers/visible/layer4,
+/obj/machinery/atmospherics/pipe/multiz/supply/visible/layer2,
+/obj/structure/cable/multilayer/multiz,
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "tb" = (
 /obj/effect/turf_decal/siding/dark_red/end{
 	dir = 1
@@ -1294,10 +1343,12 @@
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "ue" = (
-/obj/effect/turf_decal/tile/dark_red/half/contrasted,
+/obj/machinery/light/directional/west,
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
 /obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = -32
+	dir = 4
 	},
 /turf/open/floor/plating/reinforced/icebox{
 	icon_state = "darkfull"
@@ -1314,6 +1365,12 @@
 	},
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
+"uv" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
+	},
+/turf/open/floor/iron/smooth/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "uI" = (
 /obj/structure/table/wood,
 /obj/item/binoculars,
@@ -1328,14 +1385,20 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "uK" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = -32
+/obj/machinery/light/directional/north,
+/obj/item/multitool,
+/obj/machinery/turretid{
+	ailock = 1;
+	control_area = "/area/ruin/space/has_grav/bubbers/persistance/roof";
+	dir = 1;
+	lethal = 1;
+	name = "Roof turret controls";
+	pixel_y = 30;
+	req_access = list("syndicate");
+	shoot_cyborgs = 1
 	},
-/obj/effect/turf_decal/weather/snow/corner,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/turf/open/floor/catwalk_floor/iron_dark/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "vj" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 5
@@ -1388,12 +1451,14 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "vG" = (
-/obj/structure/railing{
-	dir = 6
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
 	},
 /obj/machinery/porta_turret/syndicate{
-	pixel_y = 32;
-	pixel_x = -32
+	dir = 1
 	},
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
@@ -1410,14 +1475,10 @@
 /turf/open/floor/iron/dark,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "we" = (
-/obj/structure/railing/corner{
-	dir = 4
-	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 10
-	},
-/turf/open/floor/engine/hull/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/obj/structure/extinguisher_cabinet/directional/north,
+/obj/machinery/light/directional/east,
+/turf/open/floor/plating/reinforced,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "wn" = (
 /obj/effect/turf_decal/weather/snow/corner,
 /obj/effect/turf_decal/weather/snow/corner{
@@ -1601,6 +1662,9 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
+"yA" = (
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "yP" = (
 /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium,
 /turf/open/floor/plating/reinforced,
@@ -1645,15 +1709,9 @@
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "zy" = (
-/obj/structure/fence,
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = -32
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/obj/machinery/light/directional/north,
+/turf/open/floor/catwalk_floor/iron_dark/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "zA" = (
 /obj/machinery/modular_shield/module/node{
 	dir = 4
@@ -1673,19 +1731,6 @@
 	},
 /obj/structure/deployable_barricade/snow,
 /turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
-"zY" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = 32
-	},
-/obj/effect/turf_decal/weather/snow,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 9
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "zZ" = (
 /obj/effect/turf_decal/stripes/red/corner{
@@ -1707,16 +1752,14 @@
 /turf/open/floor/mineral/plastitanium/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Al" = (
-/obj/structure/cable,
-/obj/machinery/power/apc/auto_name/directional/north,
-/obj/effect/mapping_helpers/apc/full_charge,
-/obj/effect/mapping_helpers/apc/cut_AI_wire,
-/obj/effect/mapping_helpers/apc/syndicate_access,
+/obj/effect/turf_decal/weather/snow,
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 1
 	},
-/turf/open/floor/engine/hull/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "Am" = (
 /obj/structure/railing,
 /obj/machinery/light/directional/north,
@@ -1770,11 +1813,8 @@
 /turf/open/floor/iron/smooth/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Be" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/obj/structure/extinguisher_cabinet/directional/north,
-/turf/open/floor/mineral/plastitanium/red,
+/obj/structure/fans/tiny/invisible,
+/turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Bn" = (
 /obj/machinery/light/floor,
@@ -1788,14 +1828,11 @@
 /turf/open/floor/iron/smooth/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "BD" = (
-/obj/structure/fence/door,
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 8
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/turf/open/floor/catwalk_floor/iron_dark/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "BK" = (
 /obj/structure/shipping_container/gas{
 	pixel_y = -5
@@ -1848,23 +1885,18 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "CS" = (
+/obj/machinery/light/floor,
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 8
 	},
-/obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+/turf/open/floor/iron/colony/texture/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "CZ" = (
-/obj/machinery/light/directional/west,
+/obj/machinery/light/floor,
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 9
 	},
-/obj/effect/turf_decal/weather/snow,
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
+/turf/open/floor/iron/colony/texture/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Da" = (
 /obj/machinery/power/apc/auto_name/directional/west,
@@ -1979,18 +2011,11 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Fe" = (
-/obj/structure/railing{
-	dir = 8
+/obj/effect/turf_decal/weather/snow/corner,
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
 	},
-/obj/machinery/porta_turret/syndicate{
-	dir = 8;
-	faction = list("Syndicate","neutral");
-	pixel_y = 32;
-	density = 0;
-	pixel_x = 32
-	},
-/turf/open/floor/engine/hull/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "Fh" = (
 /obj/machinery/modular_shield/module/node{
 	dir = 8
@@ -2027,6 +2052,7 @@
 	preset_destination_names = list("2" = "Bridge Bottom", "3" = "Bridge Upper");
 	req_access = list("syndicate")
 	},
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "FM" = (
@@ -2041,14 +2067,10 @@
 /turf/open/floor/mineral/plastitanium/red/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "FU" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = 32;
-	pixel_x = 32
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/roof)
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
+/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Gb" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 8
@@ -2061,20 +2083,6 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
-"Gu" = (
-/obj/machinery/light/floor,
-/obj/machinery/button/door/directional/west{
-	id = "syndiroofcargo";
-	name = "Blast Doors";
-	req_access = list("syndicate");
-	pixel_y = 24;
-	pixel_x = 0
-	},
-/obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
-	},
-/turf/open/floor/iron/colony/texture/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Gv" = (
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 1
@@ -2156,11 +2164,7 @@
 /turf/open/floor/plating/elevatorshaft/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "IE" = (
-/obj/machinery/light/directional/west,
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = -32
-	},
+/obj/structure/fence/door,
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 8
 	},
@@ -2197,13 +2201,6 @@
 "Je" = (
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
-"Jh" = (
-/obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = 32
-	},
-/turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
 "Jj" = (
 /obj/machinery/modular_shield/module/well{
 	dir = 1
@@ -2257,6 +2254,15 @@
 /obj/machinery/light/floor,
 /turf/open/floor/iron/colony/bolts,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"JS" = (
+/obj/effect/turf_decal/weather/snow,
+/obj/machinery/porta_turret/syndicate{
+	dir = 4
+	},
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "JU" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
@@ -2305,11 +2311,16 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "KF" = (
-/obj/machinery/light/floor,
+/obj/structure/railing{
+	dir = 4
+	},
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 8
 	},
-/turf/open/floor/iron/colony/texture/icebox,
+/obj/machinery/porta_turret/syndicate{
+	dir = 4
+	},
+/turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "KG" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -2486,14 +2497,12 @@
 /turf/open/floor/plating/elevatorshaft/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "ME" = (
-/obj/structure/railing{
-	dir = 4
-	},
 /obj/machinery/porta_turret/syndicate{
-	pixel_y = 32;
-	pixel_x = -32
+	dir = 9
 	},
-/turf/open/floor/engine/hull/icebox,
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "MQ" = (
 /obj/structure/cable,
@@ -2517,6 +2526,15 @@
 	},
 /turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"Ng" = (
+/obj/effect/turf_decal/stripes/line{
+	dir = 5
+	},
+/obj/structure/rack,
+/obj/machinery/light/directional/west,
+/obj/item/storage/toolbox/syndicate,
+/turf/open/floor/mineral/plastitanium,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "NB" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 4
@@ -2527,8 +2545,10 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "NE" = (
-/obj/machinery/light/directional/west,
 /obj/effect/turf_decal/weather/snow/corner{
+	dir = 4
+	},
+/obj/machinery/porta_turret/syndicate{
 	dir = 8
 	},
 /turf/open/floor/plating/reinforced/icebox{
@@ -2541,18 +2561,6 @@
 	dir = 1
 	},
 /turf/open/floor/iron/colony/texture/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/roof)
-"NO" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 8;
-	faction = list("Syndicate","neutral");
-	pixel_y = -32;
-	density = 0;
-	pixel_x = 32
-	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "NU" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -2689,10 +2697,16 @@
 /turf/open/floor/plating/reinforced,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Pz" = (
-/obj/machinery/light/directional/north,
-/obj/item/multitool,
-/turf/open/floor/catwalk_floor/iron_dark/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 8
+	},
+/obj/machinery/porta_turret/syndicate{
+	dir = 8
+	},
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "PB" = (
 /obj/structure/shipping_container/gas/apda/hydrogen{
 	pixel_y = -5
@@ -2795,15 +2809,6 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
-"RT" = (
-/obj/machinery/porta_turret/syndicate{
-	dir = 8;
-	faction = list("Syndicate","neutral");
-	pixel_y = 32;
-	density = 0
-	},
-/turf/open/floor/iron/dark,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Sj" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 1
@@ -2854,18 +2859,9 @@
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "St" = (
-/obj/machinery/atmospherics/pipe/multiz/scrubbers/visible/layer4,
-/obj/machinery/atmospherics/pipe/multiz/supply/visible/layer2,
-/obj/structure/cable/multilayer/multiz,
-/obj/machinery/light/directional/north,
-/obj/machinery/porta_turret/syndicate{
-	dir = 8;
-	faction = list("Syndicate","neutral");
-	pixel_y = 32;
-	density = 0
-	},
-/turf/open/floor/catwalk_floor/iron_dark,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
+/obj/effect/turf_decal/weather/snow,
+/turf/open/misc/asteroid/snow/icemoon/do_not_chasm,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "SF" = (
 /obj/structure/railing{
 	dir = 9
@@ -2879,18 +2875,16 @@
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "SM" = (
-/obj/machinery/light/directional/north,
-/turf/open/floor/catwalk_floor/iron_dark/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+/turf/closed/mineral/random/snow,
+/area/icemoon/underground/explored)
 "SS" = (
-/obj/effect/turf_decal/weather/snow,
+/obj/structure/cable,
+/obj/machinery/light/floor,
 /obj/effect/turf_decal/weather/snow/corner{
-	dir = 1
+	dir = 5
 	},
-/turf/open/floor/plating/reinforced/icebox{
-	icon_state = "darkfull"
-	},
-/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
+/turf/open/floor/iron/colony/texture/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "SU" = (
 /obj/structure/cable,
 /turf/open/floor/catwalk_floor/iron_dark/icebox,
@@ -2942,6 +2936,18 @@
 	icon_state = "darkfull"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"TM" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 10
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/snow,
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
+/area/ruin/space/has_grav/bubbers/persistance/shieldgen)
 "TQ" = (
 /obj/effect/turf_decal/weather/snow/corner{
 	dir = 8
@@ -2955,6 +2961,17 @@
 /obj/machinery/light/floor,
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/iron/colony/texture/icebox,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
+"Uc" = (
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 9
+	},
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 6
+	},
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Ug" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -3027,6 +3044,7 @@
 /obj/structure/railing/corner/end{
 	dir = 4
 	},
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "UW" = (
@@ -3106,12 +3124,6 @@
 	},
 /turf/open/floor/engine/hull/icebox,
 /area/ruin/space/has_grav/bubbers/persistance/roof)
-"VR" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer2,
-/turf/open/floor/catwalk_floor/iron_dark/icebox,
-/area/ruin/space/has_grav/bubbers/persistance/controltower)
 "VX" = (
 /obj/effect/turf_decal/weather/snow/corner,
 /turf/open/floor/plating/reinforced/icebox{
@@ -3196,13 +3208,12 @@
 /obj/effect/landmark/transport/transport_id{
 	specific_transport_id = "PersistenceElevator"
 	},
+/obj/structure/fans/tiny/invisible,
 /turf/open/openspace,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Xq" = (
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/open/openspace,
+/obj/machinery/space_heater,
+/turf/open/floor/mineral/plastitanium/red,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Xz" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer4,
@@ -3253,6 +3264,12 @@
 	icon_state = "plastitanium"
 	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
+"Yi" = (
+/obj/structure/emergency_shield/cult/weak{
+	name = "Energy Shield"
+	},
+/turf/open/openspace/icemoon,
+/area/ruin/space/has_grav/bubbers/persistance/roof)
 "Yk" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4{
 	dir = 8
@@ -3271,14 +3288,16 @@
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/bubbers/persistance/controltower)
 "Yl" = (
-/obj/structure/railing{
-	dir = 4
+/obj/effect/turf_decal/weather/snow/corner{
+	dir = 5
 	},
+/obj/effect/turf_decal/weather/snow,
 /obj/machinery/porta_turret/syndicate{
-	pixel_y = -32;
-	pixel_x = -32
+	dir = 8
 	},
-/turf/open/floor/engine/hull/icebox,
+/turf/open/floor/plating/reinforced/icebox{
+	icon_state = "darkfull"
+	},
 /area/ruin/space/has_grav/bubbers/persistance/roof)
 "Ym" = (
 /obj/effect/turf_decal/weather/snow/corner{
@@ -3403,8 +3422,10 @@ dI
 dI
 dI
 dI
-dI
-dI
+SM
+SM
+SM
+SM
 "}
 (2,1,1) = {"
 dI
@@ -3429,6 +3450,40 @@ dI
 dI
 dI
 dI
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
 dI
 dI
 dI
@@ -3440,41 +3495,9 @@ dI
 dI
 dI
 dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
+SM
+SM
+SM
 "}
 (3,1,1) = {"
 dI
@@ -3485,66 +3508,68 @@ dI
 dI
 dI
 dI
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
 dI
 dI
 dI
 dI
 dI
+xl
+SF
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+kH
+kH
+kH
+kH
+kH
+kH
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+zx
+Vq
+xl
+xl
+cn
+xl
+xl
+xl
+xl
+xl
+xl
+cn
 dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
+SM
+SM
+SM
 "}
 (4,1,1) = {"
 dI
@@ -3554,165 +3579,97 @@ dI
 dI
 dI
 dI
+xl
+SF
+kH
+kH
+kH
+kH
+kH
+kH
+Vq
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+bv
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+kS
+sZ
+sE
+sE
+sE
+JM
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+ug
+Pe
+kH
+kH
+kH
+kH
+kH
+kH
+ri
+kH
+Vq
+xl
 dI
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
+SM
+SM
+SM
 "}
 (5,1,1) = {"
 dI
 dI
 dI
 dI
-dI
-dI
-dI
-dI
-xl
-SF
-kH
-kH
-kH
-kH
-kH
-Vq
-xl
-xl
-xl
-xl
-xl
-xl
-dI
-dI
-xl
-SF
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-kH
-kH
-kH
-kH
-kH
-kH
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-zx
-Vq
-xl
-xl
-xl
-qc
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-"}
-(6,1,1) = {"
-dI
-dI
-dI
-dI
-xl
 xl
 xl
 xl
 xl
 ZU
+sE
 sZ
 sZ
-NO
-gq
+sE
+jH
 Ui
 Eq
 zx
 zx
-Fe
+kH
 kH
 Vq
 xl
 xl
-xl
-xl
 bv
+ug
+ug
 ug
 ug
 ug
@@ -3742,22 +3699,23 @@ ug
 ug
 ug
 ug
-dL
-zx
-zx
-Vq
-xl
-xl
-xl
-xl
-xl
+Ux
+Ui
+Ui
+sE
+sE
+sE
+sE
+sE
+sE
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(7,1,1) = {"
-dI
+(6,1,1) = {"
 dI
 dI
 dI
@@ -3767,6 +3725,7 @@ kH
 kH
 kH
 zh
+sE
 sZ
 sE
 Gg
@@ -3780,10 +3739,10 @@ sZ
 nx
 kH
 zx
-zx
-zx
 wW
 Ho
+DH
+Pz
 DH
 pN
 ug
@@ -3815,25 +3774,27 @@ ug
 ug
 ug
 ug
-Pe
-kH
-kH
-kH
-kH
-Vq
+Qa
+sE
+sE
+sE
+sE
+sE
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(8,1,1) = {"
-dI
+(7,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
-NO
+sE
+ME
 Ui
 px
 Ui
@@ -3858,13 +3819,13 @@ sF
 sE
 fZ
 ug
-zY
-Ui
+eH
+NE
 pO
 Ui
 px
-Ui
-FU
+NE
+sE
 sE
 VX
 ug
@@ -3884,25 +3845,27 @@ ug
 ug
 ug
 ug
-Jh
-vj
+ug
+Yl
 eJ
 Ui
 eJ
-Ui
-ri
+NE
+sE
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(9,1,1) = {"
-dI
+(8,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 zg
 gP
 gP
@@ -3914,14 +3877,14 @@ yP
 cw
 Wk
 xZ
-yP
-wn
+dq
+dq
 dq
 dq
 dq
 dq
 Da
-kD
+Ng
 yk
 dq
 ev
@@ -3937,10 +3900,10 @@ gP
 sF
 oJ
 Rf
-CS
-oY
+pB
+Fe
 UL
-ey
+TM
 ug
 ug
 ug
@@ -3960,19 +3923,21 @@ gP
 Pt
 gP
 gP
-Am
+sF
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(10,1,1) = {"
-dI
+(9,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 VX
 gP
 SU
@@ -3984,10 +3949,10 @@ yP
 Yk
 cw
 Pd
-yP
-wn
 dq
-St
+kD
+yA
+ta
 MQ
 UX
 MQ
@@ -4030,19 +3995,21 @@ SU
 Ly
 SU
 gP
-cE
+Qa
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(11,1,1) = {"
-dI
+(10,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 VX
 gP
 SU
@@ -4055,8 +4022,8 @@ dq
 EA
 dq
 dq
-wn
-dq
+we
+dL
 Be
 Xq
 xK
@@ -4100,19 +4067,21 @@ SU
 gP
 SU
 gP
-cE
+Qa
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(12,1,1) = {"
-dI
+(11,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 VX
 gP
 SU
@@ -4121,11 +4090,11 @@ SU
 gP
 Cv
 ug
-eC
+CZ
 Li
-KF
-wX
-VX
+CS
+gP
+aE
 dq
 dq
 dq
@@ -4170,19 +4139,21 @@ SU
 gP
 SU
 gP
-cE
+Qa
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(13,1,1) = {"
-dI
+(12,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 VX
 gP
 SU
@@ -4240,19 +4211,21 @@ SU
 gP
 SU
 gP
-cE
+Qa
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(14,1,1) = {"
-dI
+(13,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 fy
 gP
 SU
@@ -4270,7 +4243,7 @@ Ui
 gq
 MS
 dq
-Al
+cA
 em
 nN
 dq
@@ -4310,19 +4283,21 @@ SU
 XE
 SU
 gP
-Am
+sF
+Ju
 xl
 dI
 dI
-dI
+SM
+SM
 "}
-(15,1,1) = {"
-dI
+(14,1,1) = {"
 dI
 dI
 xl
 SF
-zh
+sE
+sE
 sZ
 qn
 ff
@@ -4339,7 +4314,7 @@ Pt
 Pt
 Pt
 gP
-CZ
+oY
 iB
 Li
 iB
@@ -4375,23 +4350,25 @@ zk
 xI
 xI
 rC
-lB
+cW
 Wx
 At
 TV
-lB
-cE
+cW
+Qa
+Ju
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(16,1,1) = {"
-dI
+(15,1,1) = {"
 dI
 dI
 xl
 ZU
+sE
 sE
 CM
 ug
@@ -4450,18 +4427,20 @@ iB
 xp
 xg
 ug
-cE
+Qa
+Ju
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(17,1,1) = {"
-dI
+(16,1,1) = {"
 dI
 dI
 xl
 ZU
+sE
 CM
 ug
 ug
@@ -4520,18 +4499,20 @@ iB
 Li
 xg
 ug
-cE
+Ux
+Ju
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(18,1,1) = {"
-dI
+(17,1,1) = {"
 dI
 dI
 xl
-bv
+ZU
+VX
 ug
 ug
 ug
@@ -4588,20 +4569,22 @@ zk
 nR
 iB
 Li
-iB
-fZ
+xg
+ug
+ug
 cE
-xl
+Yi
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(19,1,1) = {"
-dI
+(18,1,1) = {"
 dI
 dI
 xl
-bv
+ZU
+VX
 ug
 ug
 ug
@@ -4658,20 +4641,22 @@ zk
 nR
 iB
 Li
-iB
-sE
-Ju
+xg
+ug
+ug
+cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(20,1,1) = {"
-dI
+(19,1,1) = {"
 dI
 dI
 xl
-bv
+ZU
+VX
 ug
 ug
 ug
@@ -4729,20 +4714,22 @@ nR
 iB
 Li
 iB
-sZ
+wX
+DH
 Ju
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(21,1,1) = {"
-dI
+(20,1,1) = {"
 dI
 dI
 xl
 VQ
-we
+SG
+fZ
 ug
 Mu
 iB
@@ -4800,19 +4787,21 @@ iB
 Li
 iB
 sE
+sE
 Ju
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(22,1,1) = {"
-dI
+(21,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 wX
 CM
 eT
@@ -4870,19 +4859,21 @@ ff
 Li
 ff
 gq
+sE
 Ju
 xl
-xl
 dI
-dI
+SM
+SM
+SM
 "}
-(23,1,1) = {"
-dI
+(22,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 bm
 ug
 Wx
@@ -4940,19 +4931,21 @@ iB
 Li
 xg
 ug
-dL
-Vq
+Ux
+Ju
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(24,1,1) = {"
-dI
+(23,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
+sE
 sE
 DH
 iB
@@ -5014,15 +5007,17 @@ ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(25,1,1) = {"
+(24,1,1) = {"
 dI
 dI
 dI
 xl
-SF
-zh
+ZU
+sE
 gq
 sE
 iB
@@ -5084,9 +5079,11 @@ ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(26,1,1) = {"
+(25,1,1) = {"
 dI
 dI
 dI
@@ -5149,14 +5146,16 @@ nR
 iB
 Li
 xg
-ug
+gP
 ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(27,1,1) = {"
+(26,1,1) = {"
 dI
 dI
 dI
@@ -5190,11 +5189,11 @@ Mu
 sZ
 bm
 Jn
-SM
+zy
 tA
 YK
 Jn
-SS
+Al
 rG
 LK
 bq
@@ -5220,13 +5219,15 @@ iB
 Li
 xg
 gP
-ug
+eC
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(28,1,1) = {"
+(27,1,1) = {"
 dI
 dI
 dI
@@ -5294,16 +5295,18 @@ ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(29,1,1) = {"
+(28,1,1) = {"
 dI
 dI
 dI
 xl
 ZU
 sE
-uK
+eL
 gP
 eT
 Wq
@@ -5359,18 +5362,20 @@ Li
 Li
 Wq
 xg
-gP
-oO
+ug
+ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(30,1,1) = {"
+(29,1,1) = {"
 dI
 dI
 dI
-qc
+xl
 ZU
 sZ
 VX
@@ -5434,9 +5439,11 @@ ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(31,1,1) = {"
+(30,1,1) = {"
 dI
 dI
 dI
@@ -5470,7 +5477,7 @@ Ss
 xO
 Kh
 Jn
-Pz
+uK
 tA
 YK
 Jn
@@ -5500,13 +5507,15 @@ iB
 Li
 xg
 gP
-ug
+aX
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(32,1,1) = {"
+(31,1,1) = {"
 dI
 dI
 dI
@@ -5539,7 +5548,7 @@ sE
 sE
 sE
 sE
-BD
+IE
 iB
 Li
 iB
@@ -5569,14 +5578,16 @@ nR
 iB
 Li
 xg
-ug
+gP
 ug
 cE
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(33,1,1) = {"
+(32,1,1) = {"
 dI
 dI
 dI
@@ -5640,13 +5651,15 @@ iB
 Li
 xg
 ug
-pM
-pr
+qc
+Ju
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(34,1,1) = {"
+(33,1,1) = {"
 dI
 dI
 dI
@@ -5710,17 +5723,19 @@ iB
 Li
 xg
 ug
-cE
-xl
+uv
+Ju
 xl
 dI
-dI
+SM
+SM
+SM
 "}
-(35,1,1) = {"
+(34,1,1) = {"
 dI
 dI
 dI
-xl
+ok
 xl
 ud
 sG
@@ -5780,13 +5795,15 @@ iB
 Li
 xg
 ug
+ug
 cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(36,1,1) = {"
+(35,1,1) = {"
 dI
 dI
 dI
@@ -5850,13 +5867,15 @@ ff
 Li
 TV
 ug
+ug
 cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(37,1,1) = {"
+(36,1,1) = {"
 dI
 dI
 dI
@@ -5920,13 +5939,15 @@ iB
 Li
 xg
 ug
+ug
 cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(38,1,1) = {"
+(37,1,1) = {"
 dI
 dI
 xl
@@ -5990,22 +6011,24 @@ iB
 Li
 xg
 ug
+ug
 cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(39,1,1) = {"
+(38,1,1) = {"
 dI
 dI
 xl
 dq
 dq
 dq
-cn
+FU
 dq
-Gu
+nf
 Li
 ff
 sG
@@ -6060,13 +6083,15 @@ iB
 Li
 xg
 ug
+ug
 cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(40,1,1) = {"
+(39,1,1) = {"
 dI
 dI
 xl
@@ -6128,15 +6153,17 @@ zk
 Bp
 iB
 Li
-iB
-DH
-Ju
+xg
+ug
+ug
+cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(41,1,1) = {"
+(40,1,1) = {"
 dI
 dI
 xl
@@ -6198,15 +6225,17 @@ zk
 nR
 ff
 Li
-ff
-sE
-Ju
+TV
+ug
+ug
+cE
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(42,1,1) = {"
+(41,1,1) = {"
 dI
 dI
 xl
@@ -6268,15 +6297,17 @@ zk
 nR
 iB
 Li
-iB
-sZ
-Ju
+xg
+St
+pM
+pr
 xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(43,1,1) = {"
+(42,1,1) = {"
 dI
 dI
 xl
@@ -6339,14 +6370,16 @@ Bp
 iB
 Li
 iB
-sE
+wX
 Ju
 xl
+xl
 dI
-dI
-dI
+SM
+SM
+SM
 "}
-(44,1,1) = {"
+(43,1,1) = {"
 dI
 dI
 xl
@@ -6414,12 +6447,14 @@ Ju
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(45,1,1) = {"
+(44,1,1) = {"
 dI
 dI
-xl
+ey
 dq
 vO
 Op
@@ -6484,14 +6519,16 @@ Ju
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(46,1,1) = {"
+(45,1,1) = {"
 dI
 dI
-xl
+vG
 dq
-RT
+Op
 Op
 XO
 gw
@@ -6554,12 +6591,14 @@ Ju
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(47,1,1) = {"
+(46,1,1) = {"
 dI
 dI
-xl
+ey
 dq
 tb
 Sp
@@ -6624,9 +6663,11 @@ Am
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(48,1,1) = {"
+(47,1,1) = {"
 dI
 dI
 xl
@@ -6694,9 +6735,11 @@ cE
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(49,1,1) = {"
+(48,1,1) = {"
 dI
 dI
 xl
@@ -6738,7 +6781,7 @@ VO
 DH
 Ug
 ug
-fP
+Uc
 ug
 ug
 ug
@@ -6746,9 +6789,9 @@ ug
 ug
 ug
 HH
-eL
-VR
-nf
+SS
+BD
+jY
 rm
 zk
 TL
@@ -6764,9 +6807,11 @@ cE
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(50,1,1) = {"
+(49,1,1) = {"
 dI
 dI
 xl
@@ -6834,9 +6879,11 @@ cE
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(51,1,1) = {"
+(50,1,1) = {"
 dI
 dI
 xl
@@ -6904,9 +6951,11 @@ cE
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(52,1,1) = {"
+(51,1,1) = {"
 dI
 dI
 xl
@@ -6974,9 +7023,11 @@ Am
 xl
 dI
 dI
-dI
+SM
+SM
+SM
 "}
-(53,1,1) = {"
+(52,1,1) = {"
 dI
 dI
 xl
@@ -6987,7 +7038,7 @@ gn
 dq
 cL
 DH
-IE
+ue
 fo
 xO
 xO
@@ -7008,13 +7059,13 @@ Ss
 Ss
 Ss
 Ss
-zy
+Ss
 UN
-NE
+ue
 DH
-NE
+ue
 fZ
-cA
+ug
 wn
 ug
 ug
@@ -7034,22 +7085,24 @@ ni
 TL
 sE
 TL
-ue
+zk
 Po
-NE
+ue
 wX
-NE
+ue
 Lc
-vG
+pr
 xl
 dI
-dI
-dI
+SM
+SM
+SM
+SM
 "}
-(54,1,1) = {"
+(53,1,1) = {"
 dI
 dI
-xl
+ey
 dq
 dq
 dq
@@ -7072,7 +7125,7 @@ wp
 SG
 sE
 sZ
-sZ
+JS
 sZ
 sE
 sE
@@ -7113,78 +7166,154 @@ pr
 xl
 xl
 dI
+SM
+SM
+SM
+SM
+"}
+(54,1,1) = {"
 dI
 dI
+bi
+ey
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+VQ
+wp
+wp
+wp
+wp
+wp
+wp
+pr
+xl
+xl
+xl
+xl
+xl
+xl
+VQ
+wp
+wp
+nW
+pr
+xl
+xl
+xl
+dI
+xl
+VQ
+wp
+nW
+nW
+KF
+nW
+nW
+wp
+wp
+wp
+wp
+wp
+pr
+xl
+xl
+xl
+xl
+xl
+dI
+dI
+SM
+SM
+SM
+SM
 "}
 (55,1,1) = {"
 dI
 dI
-jH
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-VQ
-wp
-wp
-wp
-wp
-wp
-wp
-pr
-xl
-xl
-xl
-xl
-xl
-xl
-VQ
-wp
-wp
-nW
-pr
-xl
-xl
-xl
-dI
-xl
-VQ
-Yl
-nW
-nW
-nW
-nW
-nW
-ME
-wp
-wp
-wp
-wp
-pr
-xl
-xl
-xl
-xl
-qc
 dI
 dI
 dI
 dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+dI
+dI
+dI
+dI
+dI
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+dI
+dI
+dI
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+xl
+dI
+dI
+dI
+dI
+dI
+dI
+SM
+SM
+SM
+SM
 "}
 (56,1,1) = {"
 dI
@@ -7208,45 +7337,6 @@ dI
 dI
 dI
 dI
-qc
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-dI
-dI
-dI
-dI
-dI
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-dI
-dI
-dI
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-xl
-qc
 dI
 dI
 dI
@@ -7255,6 +7345,47 @@ dI
 dI
 dI
 dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+dI
+SM
+SM
+SM
+SM
+SM
 "}
 (57,1,1) = {"
 dI
@@ -7263,136 +7394,140 @@ dI
 dI
 dI
 dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
 "}
 (58,1,1) = {"
 dI
 dI
 dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
-dI
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
+SM
 "}

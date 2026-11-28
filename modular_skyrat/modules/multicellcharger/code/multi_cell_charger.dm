@@ -53,6 +53,13 @@
 		. += span_notice("The status display reads: Charging power: <b>[display_power(charge_rate, convert = FALSE)]</b> per cell.")
 	. += span_notice("Alt click it to remove all the cells at once!")
 
+/obj/machinery/cell_charger_multi/screwdriver_act(mob/living/user, obj/item/tool)
+	. = ..()
+	if(length(charging_batteries))
+		to_chat(user, span_warning("[src] must have no cells inside!"))
+		return ITEM_INTERACT_BLOCKING
+	return default_deconstruction_screwdriver(user, tool)
+
 /obj/machinery/cell_charger_multi/attackby(obj/item/tool, mob/user, params)
 	if(istype(tool, /obj/item/stock_parts/power_store/cell) && !panel_open)
 		if(machine_stat & BROKEN)
@@ -82,8 +89,6 @@
 			user.visible_message(span_notice("[user] inserts a cell into [src]."), span_notice("You insert a cell into [src]."))
 			update_appearance()
 	else
-		if(!charging_batteries.len && default_deconstruction_screwdriver(user, icon_state, icon_state, tool))
-			return
 		if(default_deconstruction_crowbar(tool))
 			return
 		if(!charging_batteries.len && default_unfasten_wrench(user, tool))
@@ -201,7 +206,6 @@
 /datum/design/board/cell_charger_multi
 	name = "Machine Design (Multi-Cell Charger Board)"
 	desc = "The circuit board for a multi-cell charger."
-	id = "multi_cell_charger"
 	build_path = /obj/item/circuitboard/machine/cell_charger_multi
 	category = list(
 		RND_CATEGORY_MACHINE + RND_SUBCATEGORY_MACHINE_ENGINEERING

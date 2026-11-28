@@ -207,7 +207,7 @@
 /area/ruin/space/has_grav/powered)
 "gP" = (
 /obj/structure/table/wood,
-/obj/item/modular_computer/pda/cargo,
+/obj/item/modular_computer/pda/crew/cargo,
 /turf/open/floor/wood,
 /area/ruin/space/has_grav/powered)
 "gZ" = (
@@ -323,7 +323,7 @@
 "lC" = (
 /obj/structure/lattice/catwalk,
 /obj/structure/marker_beacon/burgundy,
-/turf/open/space/basic,
+/turf/template_noop,
 /area/ruin/space)
 "lV" = (
 /obj/machinery/power/smes/magical{
@@ -1341,7 +1341,7 @@
 /area/ruin/space/has_grav/powered)
 "UM" = (
 /obj/structure/lattice/catwalk,
-/turf/open/space/basic,
+/turf/template_noop,
 /area/ruin/space)
 "Vm" = (
 /obj/machinery/door/airlock/captain,

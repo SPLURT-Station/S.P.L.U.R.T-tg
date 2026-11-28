@@ -2,7 +2,7 @@
 
 // Hexacrocin. Advanced aphrodisiac that can cause brain traumas.
 /datum/reagent/drug/aphrodisiac/crocin/hexacrocin
-	name = "hexacrocin"
+	name = "Hexacrocin"
 	description = "Chemically condensed form of basic crocin. This aphrodisiac is extremely powerful and addictive for most animals.\
 					Addiction withdrawals can cause brain damage and shortness of breath. Overdose can lead to brain traumas."
 	taste_description = "liquid desire"
@@ -50,5 +50,6 @@
 	required_temp = 600
 	mix_message = "The mixture rapidly condenses and darkens in color..."
 	erp_reaction = TRUE
+	reaction_tags = REACTION_TAG_CHEMICAL | REACTION_TAG_DRUG | REACTION_TAG_EASY
 
 #undef OD_CHANCE_NO_TRAUMA

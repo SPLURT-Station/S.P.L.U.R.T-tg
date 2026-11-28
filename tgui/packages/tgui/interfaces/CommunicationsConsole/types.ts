@@ -7,6 +7,14 @@ export enum ShuttleState {
   MESSAGES = 'messages',
 }
 
+// SPLURT EDIT - Security cyborg management
+export type SecurityCyborg = {
+  name: string;
+  ref: string;
+  fired: boolean;
+};
+// SPLURT EDIT END
+
 export type Shuttle = {
   activation: string;
   activationTime: number;
@@ -24,6 +32,8 @@ export type Shuttle = {
   price: number;
   ref: string;
   refund: number;
+  department_locked: boolean;
+  department_name: string;
 };
 
 type Message = {
@@ -68,6 +78,11 @@ export type CommsConsoleData = {
   shuttleLastCalled: BooleanLike;
   shuttleRecallable: BooleanLike;
   syndicate: BooleanLike;
+
+  // SPLURT EDIT - Security cyborg management
+  canManageSecurityCyborgs: BooleanLike;
+  securityCyborgs: SecurityCyborg[];
+  // SPLURT EDIT END
 
   // static_data
   callShuttleReasonMinLength: number;

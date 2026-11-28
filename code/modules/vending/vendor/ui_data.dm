@@ -7,6 +7,11 @@
 	)
 
 /obj/machinery/vending/ui_interact(mob/user, datum/tgui/ui)
+	if(SEND_SIGNAL(src, COMSIG_VENDING_UI_INTERACT, user, ui) & VENDING_DENIED)
+		if(icon_deny)
+			flick(icon_deny, src)
+		return
+
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "Vending", name)
@@ -39,11 +44,22 @@
 		)
 
 		var/atom/printed = record.product_path
+		//BUBBER ADDITION START - Dynamic uniforms
+		var/component_preview_applied = FALSE
+		if(ispath(printed, /obj/item))
+			var/obj/item/printed_item = printed
+			if(initial(printed_item.greyscale_component_style_type))
+				static_record["image"] = get_component_style_vending_preview_image(printed_item)
+				component_preview_applied = TRUE
+		//BUBBER ADDITION END
 		// If it's not GAGS and has no innate colors we have to care about, we use DMIcon
-		if(ispath(printed, /atom) \
+		//BUBBER EDIT START - dynamic uniform
+		if(!component_preview_applied \
+			&& ispath(printed, /atom) \
 			&& (!initial(printed.greyscale_config) || !initial(printed.greyscale_colors)) \
 			&& !initial(printed.color) \
 		)
+		//BUBBER EDIT END
 			static_record["icon"] = initial(printed.icon)
 			static_record["icon_state"] = initial(printed.icon_state)
 
@@ -70,7 +86,7 @@
 	data["jobDiscount"] = DEPARTMENT_DISCOUNT
 	data["product_records"] = list()
 	data["displayed_currency_icon"] = displayed_currency_icon
-	data["displayed_currency_name"] = displayed_currency_name
+	data["displayed_currency_name"] = " [displayed_currency_name]"
 
 	var/list/categories = list()
 
@@ -109,6 +125,7 @@
 		user_data = list()
 		user_data["name"] = card_used.registered_account.account_holder
 		user_data["cash"] = fetch_balance_to_use(card_used) + held_cash
+		user_data["is_captain_card"] = istype(card_used.trim, big_boss_trim)
 		if(card_used.registered_account.account_job)
 			user_data["job"] = card_used.registered_account.account_job.title
 			user_data["department"] = card_used.registered_account.account_job.paycheck_department
@@ -142,6 +159,12 @@
 			if(!istype(product))
 				return FALSE
 			var/atom/fake_atom = product.product_path
+			//BUBBER ADDITION START - Dynamic uniforms
+			if(ispath(fake_atom, /obj/item))
+				var/obj/item/fake_item = fake_atom
+				if(initial(fake_item.greyscale_component_style_type))
+					return open_component_style_vending_menu(product, params, ui.user)
+			//BUBBER ADDITION END
 			var/config = initial(fake_atom.greyscale_config)
 			if(!config)
 				return FALSE

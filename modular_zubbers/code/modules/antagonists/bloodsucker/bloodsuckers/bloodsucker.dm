@@ -39,8 +39,8 @@
 	var/broke_masquerade = FALSE
 	///How many Masquerade Infractions do we have?
 	var/masquerade_infractions = 0
-	///If we are currently in a Frenzy
-	var/frenzied = FALSE
+	///Have we already gone through Final Death? Prevents FinalDeath() from running more than once.
+	var/final_death_triggered = FALSE
 	/// sired by a ventrue
 	var/ventrue_sired
 
@@ -163,10 +163,11 @@
 	handle_clown_mutation(current_mob, removing = FALSE)
 	if(current_mob.hud_used)
 		var/datum/hud/hud_used = current_mob.hud_used
-		hud_used.infodisplay -= blood_display
-		hud_used.infodisplay -= vamprank_display
-		QDEL_NULL(blood_display)
-		QDEL_NULL(vamprank_display)
+		hud_used.remove_screen_object(blood_display, update = FALSE)
+		hud_used.remove_screen_object(vamprank_display, update = FALSE)
+		hud_used.show_hud(hud_used.hud_version)
+		blood_display = null
+		vamprank_display = null
 
 	SSsunlight.remove_sun_sufferer(current_mob) //check if sunlight should end
 	if(iscarbon(current_mob))
@@ -181,10 +182,10 @@
 	var/datum/hud/bloodsucker_hud = owner.current.hud_used
 
 	blood_display = new(null, bloodsucker_hud)
-	bloodsucker_hud.infodisplay += blood_display
+	bloodsucker_hud.add_screen_object(blood_display, null, HUD_GROUP_INFO)
 
 	vamprank_display = new(null, bloodsucker_hud)
-	bloodsucker_hud.infodisplay += vamprank_display
+	bloodsucker_hud.add_screen_object(vamprank_display, null, HUD_GROUP_INFO)
 
 	bloodsucker_hud.show_hud(bloodsucker_hud.hud_version)
 	SSsunlight.add_sun_sufferer(owner.current)
@@ -246,8 +247,7 @@
 /datum/antagonist/bloodsucker/on_removal()
 	free_all_ghouls()
 	if(!owner?.current)
-		return
-	unregister_sol_signals()
+		return ..()
 	if(is_head(owner.current))
 		cleanup_talking_head()
 	if(ishuman(owner.current))
@@ -262,6 +262,7 @@
 	. = ..()
 	if(!old_body || !new_body)
 		CRASH("Bloodsucker on_body_transfer called with null bodies!")
+	final_death_triggered = FALSE
 	for(var/datum/action/cooldown/bloodsucker/all_powers as anything in powers)
 		if(old_body)
 			all_powers.Remove(old_body)
@@ -336,10 +337,10 @@
 
 /datum/antagonist/bloodsucker/get_preview_icon()
 
-	var/icon/outfit_icon = render_preview_outfit(preview_outfit)
-	var/icon/blood_icon = icon('icons/effects/blood.dmi', "uniformblood")
-	blood_icon.Blend(BLOOD_COLOR_RED, ICON_MULTIPLY)
-	outfit_icon.Blend(blood_icon, ICON_OVERLAY)
+	var/datum/universal_icon/outfit_icon = render_preview_outfit(preview_outfit)
+	var/datum/universal_icon/blood_icon = uni_icon('icons/effects/blood.dmi', "uniformblood")
+	blood_icon.blend_color(BLOOD_COLOR_RED, ICON_MULTIPLY)
+	outfit_icon.blend_icon(blood_icon, ICON_OVERLAY)
 
 	return finish_preview_icon(outfit_icon)
 
@@ -351,16 +352,12 @@
 	if(my_clan)
 		clan_data["clan_name"] = my_clan.name
 		clan_data["clan_description"] = my_clan.description
-		clan_data["clan_icon"] = my_clan.join_icon_state
+		clan_data["clan_icon"] = my_clan.join_icon
+		clan_data["clan_icon_state"] = my_clan.join_icon_state
 
 	data["clan"] += list(clan_data)
 
 	return data + ..()
-
-/datum/antagonist/bloodsucker/ui_assets(mob/user)
-	return list(
-		get_asset_datum(/datum/asset/simple/bloodsucker_icons),
-	)
 
 /datum/antagonist/bloodsucker/ui_act(action, params, datum/tgui/ui)
 	. = ..()
@@ -503,12 +500,12 @@
 	user.update_sight()
 
 /datum/antagonist/bloodsucker/proc/remove_invalid_quirks(mob/target)
-	var/datum/quirk/bad_quirk = owner.current.get_quirk(/datum/quirk/sol_weakness)
+	var/datum/quirk/bad_quirk = owner.current.get_quirk(/datum/quirk/hemophage)
 	if(!bad_quirk)
 		return
 	// silently remove the quirk if it's not valid
 	bad_quirk.remove_from_current_holder(TRUE)
-	owner.current.remove_quirk(/datum/quirk/sol_weakness)
+	owner.current.remove_quirk(/datum/quirk/hemophage)
 
 /// Name shown on antag list
 /datum/antagonist/bloodsucker/antag_listing_name()

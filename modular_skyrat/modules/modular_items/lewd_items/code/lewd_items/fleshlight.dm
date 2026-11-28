@@ -15,7 +15,6 @@
 	/// A list of toy designs for use in the radial color choice menu
 	var/static/list/fleshlight_designs
 	slot_flags = NONE
-	clothing_flags = INEDIBLE_CLOTHING
 
 /// Generates a list of toy colors (or designs) for use in the radial color choice menu
 /obj/item/clothing/sextoy/fleshlight/proc/populate_fleshlight_designs()
@@ -38,6 +37,9 @@
 	update_icon_state()
 	if(!length(fleshlight_designs))
 		populate_fleshlight_designs()
+
+/obj/item/clothing/sextoy/fleshlight/create_moth_snack()
+	return null
 
 /obj/item/clothing/sextoy/fleshlight/update_icon_state()
 	. = ..()
@@ -97,6 +99,7 @@
 	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
 	icon_state = "cescrewsplush"
 	base_icon_state = "cescrewsplush"
+	plappable = FALSE //SPLURT EDIT - Already can plap
 
 /obj/item/toy/plush/fleshlight/screws/examine(mob/user)
 	. = ..()
@@ -146,3 +149,23 @@
 						'modular_skyrat/modules/modular_items/lewd_items/sounds/bang5.ogg',
 						'modular_skyrat/modules/modular_items/lewd_items/sounds/bang6.ogg'), 70, 1, -1)
 
+
+/obj/item/clothing/sextoy/fleshlight/bluespace
+	name = "bluespace fleshlight"
+	color_changed = TRUE
+	current_color = "teal"
+	desc = "Internal design based on the captain's mother."
+	custom_premium_price = PAYCHECK_COMMAND * 10
+
+/obj/item/clothing/sextoy/fleshlight/bluespace/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/effect_remover, \
+		tip_text = "Capture rod", \
+		on_clear_callback = CALLBACK(src, PROC_REF(rod_johnson)), \
+		effects_we_clear = list(/obj/effect/immovablerod)\
+	)
+
+/obj/item/clothing/sextoy/fleshlight/bluespace/proc/rod_johnson(obj/effect/immovablerod/target, mob/living/user)
+	user.throw_at(get_step(user,target.dir),12,4)
+	playsound(target, 'sound/effects/cartoon_sfx/cartoon_pop.ogg', 75, TRUE)
+	target.audible_message(span_danger("You hear a POP!"))

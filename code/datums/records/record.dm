@@ -55,6 +55,18 @@
 	src.species = species
 	src.trim = trim
 
+/// Parses gender field into byond gender defines
+/datum/record/proc/get_byond_gender()
+	var/record_gender = LOWER_TEXT(gender)
+	// already slots nicely into a define
+	if(record_gender == MALE || record_gender == FEMALE || record_gender == NEUTER || record_gender == PLURAL)
+		return record_gender
+	// they/them if "unknown"
+	if(record_gender == "unknown")
+		return PLURAL
+	// it/its if "other"
+	return NEUTER
+
 /**
  * Crew record datum
  */
@@ -77,6 +89,8 @@
 	var/minor_disabilities_desc
 	/// Physical status of this person in medical records.
 	var/physical_status
+	/// If declared dead, this is set as the cause of death, wiped once declared alive again.
+	var/cause_of_death
 	/// Mental status of this person in medical records.
 	var/mental_status
 	/// Positive and neutral quirk strings
@@ -111,6 +125,7 @@
 	physical_status = PHYSICAL_ACTIVE,
 	mental_status = MENTAL_STABLE,
 	quirk_notes,
+	security_note, // BUBBER EDIT
 	// SKYRAT EDIT START - RP Records
 	past_general_records = "",
 	past_medical_records = "",
@@ -127,6 +142,7 @@
 	src.mental_status = mental_status
 	src.quirk_notes = quirk_notes
 	// SKYRAT EDIT START - RP Records
+	src.security_note = security_note
 	src.past_general_records = past_general_records
 	src.past_medical_records = past_medical_records
 	src.past_security_records = past_security_records
@@ -157,7 +173,7 @@
 	character_appearance,
 	dna_string = "Unknown",
 	fingerprint = "?????",
-	gender = "Other",
+	gender = "neuter",
 	initial_rank = "Unassigned",
 	name = "Unknown",
 	rank = "Unassigned",
@@ -168,6 +184,7 @@
 	datum/mind/mind_ref,
 	// BUBBER EDIT BEGIN - Records
 	exploitable_information = "",
+	background_information = "",
 )
 	. = ..()
 	src.locked_dna = locked_dna
@@ -176,7 +193,8 @@
 
 	GLOB.manifest.locked += src
 
-	// BUBBER EDIT BEGIN - Records
+	// BUBBER EDIT BEGIn - Records
+	src.background_information = background_information
 	src.exploitable_information = exploitable_information
 	// BUBBER EDIT END
 
