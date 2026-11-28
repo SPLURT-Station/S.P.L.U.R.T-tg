@@ -83,7 +83,9 @@
 
 /// Shouts for help and puts the attacker on nearby allies' retaliate lists
 /datum/bt_node/ai_behavior/npc_call_for_help
-	time_between_perform = 8 SECONDS
+	// Throttled by hand, a leaf waiting on time_between_perform claims the active slot and breaks ABORT_SELF elsewhere
+	var/cooldown_time = 8 SECONDS
+	VAR_PRIVATE/next_check = 0
 	var/target_key = BB_CURRENT_TARGET
 	var/list/call_for_faction = list(FACTION_POLICE)
 	var/list/trusted_factions = list(FACTION_POLICE)
@@ -92,10 +94,13 @@
 	var/list/speak_help = list("Help!", "I was attacked!")
 
 /datum/bt_node/ai_behavior/npc_call_for_help/perform(seconds_per_tick, datum/ai_controller/controller)
+	if(world.time < next_check)
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
+	next_check = world.time + cooldown_time
 	var/mob/living/attacker = controller.blackboard[target_key]
 	var/mob/living/pawn = controller.pawn
 	if(!isliving(attacker) || QDELETED(attacker) || attacker == pawn || is_ally(attacker))
-		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 	if(length(speak_help) && prob(70))
 		INVOKE_ASYNC(pawn, TYPE_PROC_REF(/atom/movable, say), pick(speak_help), forced = "AI Controller")
@@ -106,7 +111,7 @@
 		if(!is_ally(saver))
 			continue
 		saver.ai_controller.set_blackboard_key_assoc_lazylist(BB_BASIC_MOB_RETALIATE_LIST, attacker, world.time)
-	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 /datum/bt_node/ai_behavior/npc_call_for_help/proc/is_ally(mob/living/target)
 	if(length(trusted_factions) && faction_check(target.faction, trusted_factions))
@@ -118,32 +123,37 @@
 
 /// Says the pawn's speech_phrases or emotes, see /mob/living/basic/npc
 /datum/bt_node/ai_behavior/npc_random_speech
-	time_between_perform = 1 SECONDS
+	// Throttled by hand, a leaf waiting on time_between_perform claims the active slot and breaks ABORT_SELF elsewhere
+	var/cooldown_time = 1 SECONDS
+	VAR_PRIVATE/next_check = 0
 
 /datum/bt_node/ai_behavior/npc_random_speech/perform(seconds_per_tick, datum/ai_controller/controller)
+	if(world.time < next_check)
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
+	next_check = world.time + cooldown_time
 	var/mob/living/basic/npc/pawn = controller.pawn
 	if(!istype(pawn) || !SPT_PROB(pawn.speech_chance, 1))
-		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 	var/list/emote_hear = pawn.speech_emote_hear
 	var/list/emote_see = pawn.speech_emote_see
 	var/list/speak = pawn.speech_phrases
 	var/total = length(emote_hear) + length(emote_see) + length(speak)
 	if(!total)
-		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 	var/choice = rand(1, total)
 	if(choice <= length(emote_hear) + length(emote_see))
 		var/list/emotes = choice <= length(emote_hear) ? emote_hear : emote_see
 		pawn.manual_emote(replace_text(pick(emotes), pawn))
-		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 	// Only talk when a conscious player can hear it
 	for(var/mob/living/carbon/human/listener in view(5, pawn))
 		if(!IS_UNCONSCIOUS_OR_CRIT(listener) && listener.alpha != 0 && listener.client)
 			INVOKE_ASYNC(pawn, TYPE_PROC_REF(/atom/movable, say), replace_text(pick(speak), pawn, listener), forced = "AI Controller")
 			break
-	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 /datum/bt_node/ai_behavior/npc_random_speech/proc/replace_text(phrase, mob/living/pawn, mob/living/target)
 	if(!istext(phrase))

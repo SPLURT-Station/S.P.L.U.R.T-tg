@@ -35,6 +35,8 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 		)
 	seethrough = AddComponent(__IMPLIED_TYPE__, SNEAK_POD_SEE_THROUGH_MAP)
 	GLOB.sneak_pod_list += src
+	var/static/list/loc_connections = list(COMSIG_ATOM_ENTERED = PROC_REF(on_entered))
+	AddElement(/datum/element/connect_loc, loc_connections)
 
 /obj/structure/sneak_pod/Destroy()
 	GLOB.sneak_pod_list -= src
@@ -43,17 +45,37 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	return ..()
 
 /obj/structure/sneak_pod/mouse_drop_receive(mob/living/M, mob/user, params)
-	if(M != user)
+	if(M != user || !M.Adjacent(src))
 		return
-	if(!can_crawl_into(M, src))
+	if(!M.resting)
+		M.set_resting(TRUE)
+	if(can_crawl_into(M, src))
+		M.Move(loc, get_dir(M, src))
+
+/obj/structure/sneak_pod/CanAllowThrough(atom/movable/mover, border_dir)
+	. = ..()
+	if(. || !isliving(mover))
 		return
-	if(!do_after(user, 5 SECONDS, src))
-		user.balloon_alert(user, "Couldn't squeeze through!")
-		return
-	begin_crawl(M)
+	return can_crawl_into(mover, src, silent = TRUE)
+
+/obj/structure/sneak_pod/proc/on_entered(datum/source, atom/movable/arrived)
+	SIGNAL_HANDLER
+	// Crevice to crevice moves are handed over in on_crawler_moved
+	if(isliving(arrived) && !HAS_TRAIT(arrived, TRAIT_CREVICE_CRAWLER))
+		begin_crawl(arrived)
+
+/obj/structure/sneak_pod/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(tool.tool_behaviour != TOOL_MINING)
+		return ..()
+	balloon_alert(user, "digging out...")
+	if(!tool.use_tool(src, user, 25 SECONDS, volume = 50))
+		return ITEM_INTERACT_BLOCKING
+	user.visible_message(span_notice("[user] widens [src] into a passage."), span_notice("You dig [src] out into a proper passage."))
+	playsound(src, 'sound/effects/break_stone.ogg', 50, TRUE)
+	qdel(src)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/structure/sneak_pod/proc/register_to_crawler(mob/living/crawler)
-	RegisterSignal(crawler, COMSIG_MOVABLE_ATTEMPTED_MOVE, PROC_REF(on_crawler_pre_move))
 	RegisterSignal(crawler, COMSIG_MOVABLE_MOVED, PROC_REF(on_crawler_moved))
 	RegisterSignal(crawler, COMSIG_QDELETING, PROC_REF(on_crawler_qdel))
 	RegisterSignal(crawler, COMSIG_LIVING_DEATH, PROC_REF(on_crawler_death))
@@ -64,7 +86,6 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 
 /obj/structure/sneak_pod/proc/unregister_from_crawler(mob/living/crawler)
 	UnregisterSignal(crawler, list(
-		COMSIG_MOVABLE_ATTEMPTED_MOVE,
 		COMSIG_MOVABLE_MOVED,
 		COMSIG_QDELETING,
 		COMSIG_LIVING_DEATH,
@@ -77,9 +98,9 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	if(crawler in crawlers)
 		return
 	crawlers += crawler
-	crawler.forceMove(loc)
 	crawler.pass_flags |= PASSMOB | PASSTABLE
 	crawler.add_traits(list(TRAIT_FLOORED, TRAIT_CREVICE_CRAWLER), REF(src))
+	crawler.add_movespeed_modifier(/datum/movespeed_modifier/crevice_crawl)
 	register_to_crawler(crawler)
 	if(!silent)
 		balloon_alert(crawler, "You squeeze into the crevice, crawling forward...")
@@ -92,38 +113,17 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	unregister_from_crawler(crawler)
 	crawler.pass_flags &= ~(PASSMOB | PASSTABLE)
 	crawler.remove_traits(list(TRAIT_FLOORED, TRAIT_CREVICE_CRAWLER), REF(src))
+	crawler.remove_movespeed_modifier(/datum/movespeed_modifier/crevice_crawl)
 	if(!forced)
 		balloon_alert(crawler, "You climb out of the crevice.")
 
 
 /obj/structure/sneak_pod/Bumped(atom/movable/bumped_atom)
 	. = ..()
-	if(!isliving(bumped_atom))
-		return
-	var/mob/living/M = bumped_atom
-	if(HAS_TRAIT(M, TRAIT_CREVICE_CRAWLER))
-		return
-	if(!can_crawl_into(M, src))
-		return
-	if(!do_after(M, 5 SECONDS, src))
-		M.balloon_alert(M, "Couldn't squeeze through!")
-		return
-	begin_crawl(M)
+	if(isliving(bumped_atom) && !HAS_TRAIT(bumped_atom, TRAIT_CREVICE_CRAWLER))
+		can_crawl_into(bumped_atom, src) // only here for the feedback balloon
 
-
-/obj/structure/sneak_pod/proc/on_crawler_pre_move(datum/source, atom/newloc, direction)
-	SIGNAL_HANDLER
-	var/mob/living/C = source
-	if(!(C in crawlers))
-		return
-	if(can_crawl_into(C, newloc))
-		addtimer(CALLBACK(src, PROC_REF(attempt_move), C, newloc), 0)
-	else
-		end_crawl(C)
-	return
-
-
-/obj/structure/sneak_pod/proc/can_crawl_into(mob/living/C, atom/newloc)
+/obj/structure/sneak_pod/proc/can_crawl_into(mob/living/C, atom/newloc, silent = FALSE)
 	var/obj/structure/sneak_pod/next_pod
 	if(!istype(newloc, /obj/structure/sneak_pod))
 		next_pod = locate() in newloc
@@ -135,7 +135,8 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	if(IS_UNCONSCIOUS_OR_CRIT(C))
 		return
 	if(HAS_TRAIT(C, TRAIT_GIANT))
-		C.balloon_alert(C, "I'm too big!")
+		if(!silent)
+			C.balloon_alert(C, "I'm too big!")
 		return
 	var/body_size = 1
 	if(ishuman(C))
@@ -147,38 +148,19 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 			if(ishuman(other))
 				var/mob/living/carbon/human/OH = other
 				other_size = OH.dna.features["body_size"] || 1
-			if(other_size >= 1)
-				balloon_alert(C, "The next crevice is too crowded!")
+			if(other_size >= 1 && other != C)
+				if(!silent)
+					balloon_alert(C, "The next crevice is too crowded!")
 				return FALSE
-	if(length(next_pod.crawlers) >= next_pod.max_crawlers)
-		balloon_alert(C, "The crevice is full!")
+	if(length(next_pod.crawlers) >= next_pod.max_crawlers && !(C in next_pod.crawlers))
+		if(!silent)
+			balloon_alert(C, "The crevice is full!")
 		return FALSE
 	if(!C.resting)
-		balloon_alert(C, "You need to lie down!")
+		if(!silent)
+			balloon_alert(C, "You need to lie down!")
 		return FALSE
 	return TRUE
-
-/obj/structure/sneak_pod/proc/attempt_move(mob/living/C, atom/newloc)
-	if(!(C in crawlers) || IS_UNCONSCIOUS_OR_CRIT(C) || !C.resting)
-		balloon_alert(C, "Movement interrupted!")
-		return
-	if(!can_crawl_into(C, newloc))
-		balloon_alert(C, "Path is blocked!")
-		return
-	if(!do_after(C, 1 SECONDS, src, IGNORE_USER_LOC_CHANGE | IGNORE_HELD_ITEM, max_interact_count = 1))
-		balloon_alert(C, "Movement interrupted!")
-		return
-	var/obj/structure/sneak_pod/next_pod = locate() in newloc
-	if(isclosedturf(newloc))
-		balloon_alert(C, "Path is sealed off!")
-		return
-	if(next_pod)
-		C.forceMove(newloc)
-		end_crawl(C, TRUE)
-		next_pod.begin_crawl(C, TRUE)
-	else
-		C.forceMove(newloc)
-		end_crawl(C)
 
 /obj/structure/sneak_pod/proc/on_crawler_moved(datum/source, atom/oldloc, dir, forced)
 	SIGNAL_HANDLER
@@ -186,9 +168,10 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	if(!(C in crawlers))
 		return
 	var/obj/structure/sneak_pod/next_pod = locate() in C.loc
-	if(next_pod && next_pod != src)
-		end_crawl(C, TRUE)
-		next_pod.begin_crawl(C, TRUE)
+	if(next_pod == src)
+		return
+	end_crawl(C, !!next_pod)
+	next_pod?.begin_crawl(C, TRUE)
 
 /obj/structure/sneak_pod/proc/on_crawler_qdel(datum/source)
 	SIGNAL_HANDLER
@@ -209,6 +192,11 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	return (C in crawlers && C.resting)
 
 #undef TRAIT_CREVICE_CRAWLER
+
+/// On top of the normal crawling slowdown
+/datum/movespeed_modifier/crevice_crawl
+	multiplicative_slowdown = 3
+	flags = IGNORE_NOSLOW
 
 /obj/structure/sneak_pod/iced
 	name = "iced-over crevice"

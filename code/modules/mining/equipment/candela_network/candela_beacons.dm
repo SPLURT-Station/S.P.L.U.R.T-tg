@@ -11,6 +11,8 @@
 	novariants = TRUE
 	/// Candela network handler we use for our connection behavior
 	var/datum/candela_item_handler/handler = null
+	/// SPLURT EDIT ADDITION - Structure placed by this stack
+	var/deployable_type = /obj/structure/candela_beacon
 
 /obj/item/stack/candela_beacon/Initialize(mapload, new_amount, merge, list/mat_override, mat_amt)
 	. = ..()
@@ -60,7 +62,7 @@
 		to_chat(user, span_notice("You activate and anchor [amount ? "a":"the"] [singular_name] in place."))
 
 	playsound(user, 'sound/machines/click.ogg', 50, TRUE)
-	var/obj/structure/candela_beacon/beacon = new(loc_override || user.loc, our_network, used_handler)
+	var/obj/structure/candela_beacon/beacon = new deployable_type(loc_override || user.loc, our_network, used_handler) // SPLURT EDIT CHANGE - ORIGINAL: var/obj/structure/candela_beacon/beacon = new(loc_override || user.loc, our_network, used_handler)
 	transfer_fingerprints_to(beacon)
 	return TRUE
 
@@ -111,6 +113,8 @@
 	light_color = LIGHT_COLOR_MINING
 	armor_type = /datum/armor/structure_candela_beacon
 	max_integrity = 90
+	/// SPLURT EDIT ADDITION - Stack we turn back into when picked up
+	var/obj/item/stack/candela_beacon/stack_type = /obj/item/stack/candela_beacon
 
 /datum/armor/structure_candela_beacon
 	melee = 25
@@ -156,7 +160,7 @@
 	if (!do_after(user, 2 SECONDS, src))
 		return
 
-	var/obj/item/stack/candela_beacon/beacon = new(loc)
+	var/obj/item/stack/candela_beacon/beacon = new stack_type(loc) // SPLURT EDIT CHANGE - ORIGINAL: var/obj/item/stack/candela_beacon/beacon = new(loc)
 	transfer_fingerprints_to(beacon)
 	if (user.put_in_hands(beacon, del_on_fail = TRUE))
 		playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
@@ -167,6 +171,10 @@
 		return NONE
 
 	var/obj/item/stack/candela_beacon/collection = tool
+	// SPLURT EDIT ADDITION - Only collect into a matching stack
+	if(collection.merge_type != initial(stack_type.merge_type))
+		return NONE
+	// SPLURT EDIT ADDITION END
 	if(collection.amount >= collection.max_amount)
 		balloon_alert(user, "stack full!")
 		return ITEM_INTERACT_BLOCKING

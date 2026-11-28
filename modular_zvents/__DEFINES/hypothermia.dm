@@ -56,3 +56,64 @@ GLOBAL_LIST_INIT(hear_sources, list())
 
 #undef CHAT_ALERT_COLORED_SPAN
 #undef ANNOUNCEMENT_HEADER
+
+// Arctic mutant / corrupted boss AI
+
+/// Turf the mutant spawned on, it guards this area and returns to it
+#define BB_ARCTIC_HOME "bb_arctic_home"
+/// Assoc list of mob -> world.time when they hurt a packmate nearby
+#define BB_ARCTIC_PACK_THREATS "bb_arctic_pack_threats"
+/// Ally or turf to fall back to after giving up a chase
+#define BB_ARCTIC_REGROUP "bb_arctic_regroup"
+/// Who we fled from, the pack gets pointed at them once we regroup
+#define BB_ARCTIC_RALLY_TARGET "bb_arctic_rally_target"
+/// Assoc list of targets we gave up on, skipped by targeting until we regroup
+#define BB_ARCTIC_IGNORED "bb_arctic_ignored"
+/// Assoc list of target -> world.time we first got scared of their fire
+#define BB_ARCTIC_FEAR_START "bb_arctic_fear_start"
+/// world.time until which we hug cover after being shot
+#define BB_ARCTIC_COVER_UNTIL "bb_arctic_cover_until"
+/// world.time until which we push and ignore incoming fire
+#define BB_ARCTIC_PUSH_UNTIL "bb_arctic_push_until"
+/// How long being hurt by someone keeps them a priority threat
+#define ARCTIC_THREAT_MEMORY (20 SECONDS)
+/// Range we check for packmates fighting the same target
+#define ARCTIC_FOCUS_RANGE 9
+/// How much better a new target must score before we swap
+#define ARCTIC_SWAP_MARGIN 3
+/// How far from home a mutant chases alone
+#define ARCTIC_LEASH_RANGE 10
+/// How far from home a mutant chases at all
+#define ARCTIC_MAX_CHASE 30
+/// Packmates this close count as backup
+#define ARCTIC_ALLY_RANGE 6
+/// Range heads are counted in for the outnumbered check
+#define ARCTIC_ODDS_RANGE 7
+/// arctic_stalk modes
+#define ARCTIC_STALK_FRONT "front"
+#define ARCTIC_STALK_FIRE "fire"
+/// How long mutants take cover after getting shot
+#define ARCTIC_COVER_TIME (4 SECONDS)
+/// How long they then push regardless of fire
+#define ARCTIC_PUSH_TIME (6 SECONDS)
+/// Items that scare mutants when held lit
+#define BB_ARCTIC_FEARED_ITEMS "bb_arctic_feared_items"
+/// Distance band mutants keep while stalking (fire, waiting for the front line)
+#define BB_ARCTIC_STALK_MIN "bb_arctic_stalk_min"
+#define BB_ARCTIC_STALK_MAX "bb_arctic_stalk_max"
+/// Cooldown key for the scout's pack call
+#define BB_ARCTIC_CALL_COOLDOWN "bb_arctic_call_cd"
+/// Shared cooldown between boss abilities
+#define BB_MUTANT_BOSS_ABILITY_COOLDOWN "bb_boss_ability_cd"
+
+#define MUTANT_ABILITY_CHARGE "bb_boss_charge"
+#define MUTANT_ABILITY_TENTACLE "bb_boss_tentacle"
+#define MUTANT_ABILITY_LEAP "bb_boss_leap"
+#define MUTANT_ABILITY_BONE "bb_boss_bone"
+#define MUTANT_ABILITY_BONE_WAVE "bb_boss_bone_wave"
+#define MUTANT_ABILITY_CRUSH_CHARGE "bb_boss_crush_charge"
+#define MUTANT_ABILITY_CRUSH_WAVE "bb_boss_crush_wave"
+/// Test arena dummies count as hostile players for the outnumbered check
+#define TRAIT_ARCTIC_TEST_ENEMY "arctic_test_enemy"
+/// Thermal candela beacons needed in one network before their burners light
+#define ARCTIC_HEAT_CHAIN 4

@@ -213,9 +213,30 @@
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
 	AddElement(/datum/element/prevent_attacking_of_types, GLOB.typecache_general_bad_hostile_attack_targets, "this tastes awful!")
 	AddComponent(/datum/component/health_scaling_effects, min_health_slowdown = 1.5)
+	AddElement(/datum/element/ai_retaliate)
+	RegisterSignal(src, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_attacked))
+	RegisterSignal(src, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_shot))
+	ai_controller?.set_blackboard_key(BB_ARCTIC_HOME, get_turf(src))
 
 	breath_loop = new(src, TRUE)
 
+
+/mob/living/basic/arctic_mutant/proc/on_attacked(datum/source, atom/attacker, attack_flags)
+	SIGNAL_HANDLER
+	arctic_alert_pack(src, attacker)
+
+/mob/living/basic/arctic_mutant/proc/on_shot(datum/source, obj/projectile/proj)
+	SIGNAL_HANDLER
+	arctic_start_cover(src)
+	// Shooters can be past our sight range, so turn on them unless our current target is hurting us too
+	var/mob/living/shooter = proj.firer
+	if(!isliving(shooter) || !ai_controller || faction_check_atom(shooter))
+		return
+	var/atom/current_target = ai_controller.blackboard[BB_CURRENT_TARGET]
+	var/list/attackers = ai_controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST]
+	if(current_target == shooter || (current_target && attackers?[current_target] > world.time - 5 SECONDS))
+		return
+	ai_controller.set_blackboard_key(BB_CURRENT_TARGET, shooter)
 
 /mob/living/basic/arctic_mutant/death(gibbed)
 	breath_loop.stop()
@@ -261,6 +282,7 @@
 	outfit = /datum/outfit/arctic_survivor
 	r_hand = /obj/item/knife/combat/bone
 	l_hand = /obj/item/flashlight/lantern/on
+	ai_controller = /datum/ai_controller/basic_controller/arctic_mutant/scout
 
 	light_power = 2
 	light_on = TRUE
@@ -282,6 +304,7 @@
 	maxHealth = 200
 	health = 200
 	speed = 2
+	ai_controller = /datum/ai_controller/basic_controller/arctic_mutant/tank
 	r_hand = /obj/item/fireaxe/boneaxe
 	l_hand = null
 
@@ -289,6 +312,7 @@
 	name = "Spear Arctic Mutant"
 	desc = "A mutant armed with a crude spear, hunting in the shadows."
 	outfit = /datum/outfit/arctic_spear
+	ai_controller = /datum/ai_controller/basic_controller/arctic_mutant/spear
 	melee_damage_lower = 25
 	melee_damage_upper = 15
 	r_hand = /obj/item/spear/bonespear
@@ -310,14 +334,6 @@
 	name = "Spear Arctic Mutant"
 	head = /obj/item/clothing/head/helmet/skull
 	gloves = /obj/item/clothing/gloves/bracer
-
-#define BB_TEMP_TARGET "bb_temp_target"
-#define BB_GROUP_LEADER "bb_formation_leader"
-
-#undef BB_TEMP_TARGET
-#undef BB_GROUP_LEADER
-
-/datum/ai_controller/basic_controller/arctic_mutant
 
 /obj/effect/mob_spawn/ghost_role/human/arctic_mutant
 	name = "arctic mutant pod"
@@ -376,10 +392,6 @@
 #define MUTANT_BOSS_LEAP_COOLDOWN (8 SECONDS)
 #define MUTANT_BOSS_PASSIVE_HEAL 3
 
-#define MUTANT_ABILITY_CHARGE "bb_boss_charge"
-#define MUTANT_ABILITY_TENTACLE "bb_boss_tentacle"
-#define MUTANT_ABILITY_LEAP "bb_boss_leap"
-#define MUTANT_ABILITY_BONE "bb_boss_bone"
 
 /obj/effect/temp_visual/telegraphing/boss_hit
 	duration = 5
@@ -418,7 +430,7 @@
 	var/playstyle_string = span_infoplain("<b><font size=3 color='red'>We are the Corrupted Mutant Boss!</font> We are extremely powerful with multiple abilities: charge, tentacles, bone shards, and leap. Use them wisely via action buttons. We regenerate health over time but watch our health!</b>")
 	var/projectile_evade_cooldown = 3.5 SECONDS
 	var/evade_steps = 3
-	var/can_chance_stage = FALSE
+	var/can_chance_stage = TRUE
 	var/evade_chance = 50
 	var/stage = 1
 	var/drop
@@ -426,7 +438,7 @@
 		/datum/action/cooldown/mob_cooldown/boss_charge = MUTANT_ABILITY_CHARGE,
 		/datum/action/cooldown/mob_cooldown/boss_tentacle = MUTANT_ABILITY_TENTACLE,
 		/datum/action/cooldown/mob_cooldown/boss_bone_shard = MUTANT_ABILITY_BONE,
-		/datum/action/cooldown/mob_cooldown/boss_leap = MUTANT_ABILITY_BONE,
+		/datum/action/cooldown/mob_cooldown/boss_leap = MUTANT_ABILITY_LEAP,
 	)
 
 	ai_controller = /datum/ai_controller/basic_controller/corrupted_mutant_boss
@@ -437,6 +449,7 @@
 /mob/living/basic/corrupted_mutant_boss/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/regenerator, regeneration_delay = 10 SECONDS, brute_per_second = MUTANT_BOSS_PASSIVE_HEAL)
+	AddElement(/datum/element/ai_retaliate)
 	if(length(innate_actions))
 		grant_actions_by_list(innate_actions)
 	add_traits(list(TRAIT_NO_TELEPORT, TRAIT_MARTIAL_ARTS_IMMUNE, TRAIT_LAVA_IMMUNE,TRAIT_ASHSTORM_IMMUNE, TRAIT_NO_FLOATING_ANIM), MEGAFAUNA_TRAIT)
@@ -514,14 +527,14 @@
 /mob/living/basic/corrupted_mutant_boss/proc/update_stage(new_stage)
 	switch(new_stage)
 		if(2)
-			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/boss_bone_shard_wave = null))
+			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/boss_bone_shard_wave = MUTANT_ABILITY_BONE_WAVE))
 			visible_message(span_userdanger("[src] lets out a frenzied shriek - it is enraged!"))
 			playsound(src, 'modular_zvents/sounds/mobs/mutant_boss_death.ogg', 60, TRUE)
 			Shake()
 		if(3)
 			heal_overall_damage(300)
 			visible_message(span_userdanger("[src] lets out a frenzied shriek - it is enraged!"))
-			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/crushing_charge = null))
+			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/crushing_charge = MUTANT_ABILITY_CRUSH_CHARGE))
 			speed = speed - 0.3
 			playsound(src, 'modular_zvents/sounds/mobs/mutant_boss_death.ogg', 80, TRUE)
 			projectile_evade_cooldown *= 0.7
@@ -530,7 +543,7 @@
 		if(4)
 			heal_overall_damage(300)
 			visible_message(span_userdanger("[src] lets out a frenzied shriek - it screams in rage!"))
-			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/crush_wave = null))
+			grant_actions_by_list(list(/datum/action/cooldown/mob_cooldown/crush_wave = MUTANT_ABILITY_CRUSH_WAVE))
 			speed = speed - 0.7
 			animate(src, color = COLOR_BUBBLEGUM_RED, time = 3 SECONDS)
 			playsound(src, 'modular_zvents/sounds/mobs/mutant_boss_death.ogg', 100, TRUE)
@@ -548,6 +561,21 @@
 				action.cooldown_time = initial(action.cooldown_time)
 
 	stage = new_stage
+	if(new_stage > 1)
+		rally_pack()
+
+/// Stage screech: every mutant in earshot joins the fight on our target
+/mob/living/basic/corrupted_mutant_boss/proc/rally_pack()
+	var/atom/target = ai_controller?.blackboard[BB_CURRENT_TARGET]
+	if(!isliving(target))
+		return
+	for(var/mob/living/basic/arctic_mutant/mutant in get_hearers_in_view(15, src))
+		if(mutant.stat == DEAD || mutant.key || !mutant.ai_controller)
+			continue
+		mutant.ai_controller.set_blackboard_key_assoc_lazylist(BB_BASIC_MOB_RETALIATE_LIST, target, world.time)
+		mutant.ai_controller.clear_blackboard_key(BB_ARCTIC_IGNORED)
+		mutant.ai_controller.clear_blackboard_key(BB_ARCTIC_REGROUP)
+		mutant.ai_controller.set_blackboard_key(BB_CURRENT_TARGET, target)
 
 /mob/living/basic/corrupted_mutant_boss/real
 	drop = list(/obj/item/keycard/important/hypothermia/ship_control_key, /obj/item/storage/belt/utility/chief/full)
@@ -559,10 +587,10 @@
 		/datum/action/cooldown/mob_cooldown/boss_charge = MUTANT_ABILITY_CHARGE,
 		/datum/action/cooldown/mob_cooldown/boss_tentacle = MUTANT_ABILITY_TENTACLE,
 		/datum/action/cooldown/mob_cooldown/boss_bone_shard = MUTANT_ABILITY_BONE,
-		/datum/action/cooldown/mob_cooldown/boss_leap = MUTANT_ABILITY_BONE,
-		/datum/action/cooldown/mob_cooldown/boss_bone_shard_wave = null,
-		/datum/action/cooldown/mob_cooldown/crush_wave = null,
-		/datum/action/cooldown/mob_cooldown/crushing_charge = null,
+		/datum/action/cooldown/mob_cooldown/boss_leap = MUTANT_ABILITY_LEAP,
+		/datum/action/cooldown/mob_cooldown/boss_bone_shard_wave = MUTANT_ABILITY_BONE_WAVE,
+		/datum/action/cooldown/mob_cooldown/crush_wave = MUTANT_ABILITY_CRUSH_WAVE,
+		/datum/action/cooldown/mob_cooldown/crushing_charge = MUTANT_ABILITY_CRUSH_CHARGE,
 	)
 
 /mob/living/basic/corrupted_mutant_boss/real/death()
@@ -1138,18 +1166,6 @@
 			AM.throw_at(throw_target, 5, 1.8, src, spin = FALSE)
 
 	playsound(owner, 'sound/effects/blob/blobattack.ogg', 100, TRUE)
-
-
-#define MIN_TIME_TO_ABILITY (1 SECONDS)
-
-/datum/ai_controller/basic_controller/corrupted_mutant_boss
-	blackboard = list(
-		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
-		BB_TARGET_MINIMUM_STAT = HARD_CRIT,
-		BB_ALWAYS_IGNORE_FACTION = TRUE,
-		BB_AGGRO_RANGE = 20,
-	)
-	ai_movement = /datum/ai_movement/basic_avoidance
 
 
 #undef MUTANT_BOSS_CHARGE_COOLDOWN
