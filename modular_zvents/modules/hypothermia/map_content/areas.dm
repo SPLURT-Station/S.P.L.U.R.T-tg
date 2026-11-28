@@ -312,10 +312,20 @@
 	feature_spawn_chance = 0
 	mob_spawn_chance = 0
 
-	initial_closed_chance = 30
-	smoothing_iterations = 40
 	birth_limit = 4
-	death_limit = 3
+
+	// Upstream replaced plain cellular noise with BSP rooms, these keep the old generation
+	/// Percent of tiles that start as walls
+	var/initial_closed_chance = 30
+	/// Cellular automata passes
+	var/smoothing_iterations = 40
+	/// A wall dies if it has fewer wall neighbours than this
+	var/death_limit = 3
+
+/datum/map_generator/cave_generator/hypothermia/generate_cave(area/generate_in)
+	var/noise = rustg_cnoise_generate("[initial_closed_chance]", "[smoothing_iterations]", "[birth_limit]", "[death_limit]", "[world.maxx]", "[world.maxy]")
+	// cnoise uses 1 for walls, the new generator expects 1 for open tiles
+	return replacetext(replacetext(replacetext(noise, "1", "x"), "0", "1"), "x", "0")
 
 
 // Plato

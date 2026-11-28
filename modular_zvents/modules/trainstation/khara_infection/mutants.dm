@@ -71,8 +71,8 @@
 	desc = "A vile, bloody abomination..."
 	mob_biotypes = MOB_ORGANIC|MOB_BUG|MOB_SPECIAL
 	speak_emote = list("roars")
-	damage_coeff = list(BRUTE = 1.5, BURN = 0.5, TOX = 0, STAMINA = 1, OXY = 0)
-	basic_mob_flags = FLAMMABLE_MOB|IMMUNE_TO_FISTS|REMAIN_DENSE_WHILE_DEAD
+	physiology = list(BRUTE = 1.5, BURN = 0.5, TOX = 0, OXY = 0)
+	basic_mob_flags = FLAMMABLE_MOB|REMAIN_DENSE_WHILE_DEAD
 	status_flags = CANSTUN
 	speed = 1
 	maxHealth = 250
@@ -158,8 +158,7 @@
 	R.my_atom = src
 	R.add_reagent(/datum/reagent/toxin/khara, spread_miasma_amount)
 
-	var/datum/effect_system/fluid_spread/smoke/chem/S = new()
-	S.set_up(1.4, holder = src, location = get_turf(src), carry = R)
+	var/datum/effect_system/fluid_spread/smoke/chem/S = new(get_turf(src), 1.4, holder = src, carry = R)
 	S.start()
 
 /mob/living/basic/khara_mutant/death(gibbed)

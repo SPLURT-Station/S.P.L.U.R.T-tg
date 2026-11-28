@@ -237,7 +237,7 @@
 
 	var/mob/living/carbon/human/raider = owner.current
 	ADD_TRAIT(raider, TRAIT_NOFEAR_HOLDUPS, INNATE_TRAIT)
-	ADD_TRAIT(raider, TRAIT_DESENSITIZED, INNATE_TRAIT)
+	owner.desensitized_level = DESENSITIZED_MINIMUM
 
 	if(!outfit)
 		return

@@ -201,8 +201,7 @@
 	R.my_atom = affected_mob
 	R.add_reagent(/datum/reagent/toxin/khara, 12)
 
-	var/datum/effect_system/fluid_spread/smoke/chem/S = new()
-	S.set_up(1.4, holder = affected_mob, location = get_turf(affected_mob), carry = R)
+	var/datum/effect_system/fluid_spread/smoke/chem/S = new(get_turf(affected_mob), 1.4, holder = affected_mob, carry = R)
 	S.start()
 
 	affected_mob.emote("cough")

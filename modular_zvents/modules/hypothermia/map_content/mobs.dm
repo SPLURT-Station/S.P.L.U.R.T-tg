@@ -203,6 +203,8 @@
 	var/l_hand = null
 
 	var/datum/looping_sound/mutant_breath/breath_loop
+	/// Set once a player takes over and the evolved buffs are applied
+	var/evolved = FALSE
 
 /mob/living/basic/arctic_mutant/Initialize(mapload)
 	. = ..()
@@ -224,12 +226,19 @@
 	qdel(breath_loop)
 
 
-/mob/living/basic/arctic_mutant/take_control(mob/user)
+// Buffs apply on any player takeover: ghost click, offer control, admin possession
+/mob/living/basic/arctic_mutant/Login()
 	. = ..()
-	if(!.)
+	if(!. || evolved)
 		return
+	become_evolved()
+
+/mob/living/basic/arctic_mutant/proc/become_evolved()
+	evolved = TRUE
 	color = COLOR_RED
 	maxHealth = 250
+	health = maxHealth
+	updatehealth()
 	name = "Evolved [name]"
 	AddElement(/datum/element/dextrous)
 	AddComponent(/datum/component/regenerator, regeneration_delay = 15 SECONDS, brute_per_second = 3)
@@ -239,11 +248,11 @@
 	lighting_cutoff_blue = 5
 	ADD_TRAIT(src, TRAIT_NIGHT_VISION, INNATE_TRAIT)
 	update_sight()
-	transform.Scale(1.3, 1.3)
+	transform = transform.Scale(1.3, 1.3)
 	add_movespeed_modifier(/datum/movespeed_modifier/arctic_mutant_player, TRUE)
 
 /datum/movespeed_modifier/arctic_mutant_player
-	multiplicative_slowdown = -0.5
+	multiplicative_slowdown = 0.5
 
 
 /mob/living/basic/arctic_mutant/light

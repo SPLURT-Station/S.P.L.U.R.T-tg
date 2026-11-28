@@ -165,8 +165,8 @@
 	base_icon_state = "icerock_wall"
 	baseturfs = /turf/open/misc/icy_planet/snow
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
-	mineralChance = 5
-	proximity_based = FALSE
+	mineral_chance = 5
+	exposure_based = FALSE
 
 /turf/closed/mineral/random/icy_planet/mineral_chances()
 	return list(

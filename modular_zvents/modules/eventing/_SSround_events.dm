@@ -94,7 +94,7 @@ SUBSYSTEM_DEF(round_events)
 
 /datum/controller/subsystem/round_events/fire(resumed)
 	if(!active_event)
-		flags |= SS_NO_FIRE
+		ss_flags |= SS_NO_FIRE
 	active_event.event_process(resumed)
 
 

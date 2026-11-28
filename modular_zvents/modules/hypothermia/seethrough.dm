@@ -21,7 +21,7 @@
 	if(isnull(watched_turfs))
 		watched_turfs = list()
 
-	for(var/list/coordinates as anything in relative_turf_coords)
+	for(var/list/coordinates as anything in GLOB.see_through_maps[see_through_map])
 		var/turf/target = TURF_FROM_COORDS_LIST(list(parent.x + coordinates[1], parent.y + coordinates[2], parent.z + coordinates[3]))
 
 		if(isnull(target))

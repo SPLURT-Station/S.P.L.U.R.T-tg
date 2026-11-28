@@ -235,7 +235,7 @@
 		return
 
 	var/datum/gas_mixture/compressor_gas = compressor.machine_gasmix
-	var/available_steam = compressor_gas.gases[/datum/gas/water_vapor]?[MOLES] || 0
+	var/available_steam = compressor_gas.moles[/datum/gas/water_vapor] || 0
 
 	if(available_steam < 0.05)
 		rpm = max(rpm - 500 * seconds_per_tick, 0)
@@ -245,8 +245,7 @@
 	var/max_flow = steam_consumption_rate * compressor.intake_regulator * 10
 	var/steam_consumed = min(available_steam, (max_flow * seconds_per_tick * target_flow_multiplier) * steam_consumption_rate)
 
-	compressor_gas.gases[/datum/gas/water_vapor][MOLES] -= steam_consumed
-	compressor_gas.garbage_collect()
+	compressor_gas.adjust_gas(/datum/gas/water_vapor, -steam_consumed)
 
 	var/base_power = 0
 
@@ -684,8 +683,7 @@
 	if(reagents.has_reagent(/datum/reagent/water, 10) && temperature >= WATER_BOIL_TEMP)
 		var/water_boiled = min(reagents.get_reagent_amount(/datum/reagent/water), 10 * seconds_per_tick)
 		reagents.remove_reagent(/datum/reagent/water, water_boiled)
-		ADD_GAS(/datum/gas/water_vapor, internal_gasmix.gases)
-		internal_gasmix.gases[/datum/gas/water_vapor][MOLES] += water_boiled * 10
+		internal_gasmix.adjust_gas(/datum/gas/water_vapor, water_boiled * 10)
 		temperature += energy_generated / (reagents.heat_capacity() + internal_gasmix.heat_capacity()) * seconds_per_tick
 
 		internal_gasmix.temperature = temperature

@@ -72,9 +72,13 @@ SUBSYSTEM_DEF(daylight)
 	// Daylight cycle in minutes
 	var/daylight_cycle = 60
 	COOLDOWN_DECLARE(daylight_update_cd)
+	/// IC clock speed vs real time, upstream removed this from SSticker
+	var/station_time_rate_multiplier = 2
+	/// IC clock value at roundstart
+	var/gametime_offset = 12 HOURS
 
 /datum/controller/subsystem/daylight/Initialize()
-	SSticker.station_time_rate_multiplier = 1440 / daylight_cycle
+	station_time_rate_multiplier = 1440 / daylight_cycle
 
 	current_rgb = hex2rgb(current_color)
 	var/initial_progress = station_time() / (24 HOURS)
@@ -401,3 +405,10 @@ ADMIN_VERB(flash_daylight, R_ADMIN, "Flash Daylight", "Temporarily flash areas w
 	SIGNAL_HANDLER
 	overlay.alpha = round(intensity * 255, 1)
 	overlay.color = color
+
+/// IC station time in world.time units, local replacement for the removed upstream proc
+/proc/station_time(wtime = world.time)
+	return (((wtime - SSticker.round_start_time) * SSdaylight.station_time_rate_multiplier) + SSdaylight.gametime_offset) % (24 HOURS)
+
+/proc/station_time_timestamp(format = "hh:mm:ss", wtime)
+	return time2text(station_time(wtime), format, NO_TIMEZONE)

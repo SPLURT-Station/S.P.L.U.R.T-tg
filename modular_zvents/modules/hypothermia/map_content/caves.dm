@@ -1,3 +1,5 @@
+#define SNEAK_POD_SEE_THROUGH_MAP "sneak_pod_3x3"
+
 GLOBAL_LIST_EMPTY(sneak_pod_list)
 #define TRAIT_CREVICE_CRAWLER "crevice_crawler"
 
@@ -24,14 +26,14 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 
 /obj/structure/sneak_pod/Initialize(mapload)
 	. = ..()
-	var/list/map = list(
-		list(-1, 1, 0), list(0, 1, 0), list(1, 1, 0),
-		list(-1, 0, 0), list(0, 0, 0), list(1, 0, 0),
-		list(-1, -1, 0), list(0, -1, 0), list(1, -1, 0)
-	)
-	seethrough = AddComponent(__IMPLIED_TYPE__)
-	seethrough.relative_turf_coords = map
-	seethrough.dismantle_perimeter()
+	// Seethrough now takes a map key, so register our 3x3 centred shape once
+	if(!GLOB.see_through_maps[SNEAK_POD_SEE_THROUGH_MAP])
+		GLOB.see_through_maps[SNEAK_POD_SEE_THROUGH_MAP] = list(
+			list(-1, 1, 0), list(0, 1, 0), list(1, 1, 0),
+			list(-1, 0, 0), list(0, 0, 0), list(1, 0, 0),
+			list(-1, -1, 0), list(0, -1, 0), list(1, -1, 0)
+		)
+	seethrough = AddComponent(__IMPLIED_TYPE__, SNEAK_POD_SEE_THROUGH_MAP)
 	GLOB.sneak_pod_list += src
 
 /obj/structure/sneak_pod/Destroy()
@@ -130,7 +132,7 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 
 	if(!next_pod)
 		return FALSE
-	if(C.stat != CONSCIOUS)
+	if(IS_UNCONSCIOUS_OR_CRIT(C))
 		return
 	if(HAS_TRAIT(C, TRAIT_GIANT))
 		C.balloon_alert(C, "I'm too big!")
@@ -157,7 +159,7 @@ GLOBAL_LIST_EMPTY(sneak_pod_list)
 	return TRUE
 
 /obj/structure/sneak_pod/proc/attempt_move(mob/living/C, atom/newloc)
-	if(!(C in crawlers) || C.stat != CONSCIOUS || !C.resting)
+	if(!(C in crawlers) || IS_UNCONSCIOUS_OR_CRIT(C) || !C.resting)
 		balloon_alert(C, "Movement interrupted!")
 		return
 	if(!can_crawl_into(C, newloc))
@@ -230,3 +232,5 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sneak_pod/iced/enterence, 27)
 	icon_state = "rock_enterence"
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sneak_pod/rock/enterence, 27)
+
+#undef SNEAK_POD_SEE_THROUGH_MAP

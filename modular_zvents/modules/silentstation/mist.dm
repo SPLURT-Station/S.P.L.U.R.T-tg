@@ -69,9 +69,10 @@
 
 	var/list/gen_overlay_cache = list()
 	for(var/offset in 0 to SSmapping.max_plane_offset)
-		var/mutable_appearance/new_weather_overlay = mutable_appearance('modular_zvents/icons/area/weather_overlays.dmi', weather_state, overlay_layer, plane = overlay_plane, offset_const = offset)
-		new_weather_overlay.color = weather_color
-		gen_overlay_cache += new_weather_overlay
+		for(var/overlay_plane in overlay_planes)
+			var/mutable_appearance/new_weather_overlay = mutable_appearance('modular_zvents/icons/area/weather_overlays.dmi', weather_state, overlay_layer, plane = overlay_plane, offset_const = offset)
+			new_weather_overlay.color = weather_color
+			gen_overlay_cache += new_weather_overlay
 	return gen_overlay_cache
 
 
