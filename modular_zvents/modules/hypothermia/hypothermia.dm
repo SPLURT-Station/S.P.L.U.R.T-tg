@@ -74,10 +74,17 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	intro_sequence(victim)
 
 /datum/full_round_event/hypothermia/proc/intro_sequence(mob/living/victim)
-	victim.move_to_error_room()
+	// Wait out the intro tucked away over their own landing spot, 80 mobs on one tile lags every client
+	var/turf/landing = pick_landing(victim)
+	var/obj/effect/abstract/holder
+	if(landing)
+		holder = new(landing)
+		victim.forceMove(holder)
+	else
+		victim.move_to_error_room()
 	victim.overlay_fullscreen("crash_blackout", /atom/movable/screen/fullscreen/flash/black)
 	victim.AddComponent(/datum/component/hypothermia)
-	victim.Stun(50 SECONDS)
+	victim.Stun(38 SECONDS)
 	// Until they hit the ground: no talking, emoting, moving or using anything
 	victim.add_traits(HYPOTHERMIA_INTRO_LOCK, HYPOTHERMIA_INTRO_TRAIT)
 	RegisterSignal(victim, COMSIG_MOB_PRE_EMOTED, PROC_REF(block_intro_emote))
@@ -90,7 +97,7 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "10 SECONDS... BRACE! BRACE! BRACE!", 'sound/effects/alert.ogg', 70, 1), 28 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, null, 'sound/effects/explosion/explosion_distant.ogg'), 31 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "5 SECONDS...", 'sound/effects/explosion/explosion_distant.ogg', 80), 34 SECONDS)
-	addtimer(CALLBACK(src, PROC_REF(teleport_to_crashsite), victim), 34 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(teleport_to_crashsite), victim, holder), 34 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "Impact confirmed. All primary systems offline. External temperature: -15°C and dropping fast.", 'sound/effects/explosion/explosion_distant.ogg', 85), 43 SECONDS)
 
 /// TRAIT_EMOTEMUTE doesn't stop emotes on this codebase, the pre-emote signal does
@@ -108,20 +115,48 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	if(rumble)
 		shake_camera(victim, 10, rumble)
 
-/datum/full_round_event/hypothermia/proc/teleport_to_crashsite(mob/living/victim)
-	if(QDELETED(victim))
-		return
-	var/job_spawn_title = victim.mind?.assigned_role?.title
-	var/list/available = GLOB.start_landmarks_list.Copy()
-	var/list/valid_spawnpoints = list()
-	for(var/obj/effect/landmark/start/spawn_point as anything in available)
-		if(spawn_point.name == job_spawn_title)
-			valid_spawnpoints += spawn_point
+/// Landing turf around the least used start landmark, so a full server gets spread over the crash sites
+/datum/full_round_event/hypothermia/proc/pick_landing(mob/living/victim)
+	// Start landmarks are deleted after roundstart, so remember where they were for late arrivals
+	var/list/counts = blackboard["landings"]
+	var/list/jobs = blackboard["landing_jobs"]
+	if(!counts)
+		counts = blackboard["landings"] = list()
+		jobs = blackboard["landing_jobs"] = list()
+		for(var/obj/effect/landmark/start/site as anything in GLOB.start_landmarks_list)
+			var/turf/site_turf = get_turf(site)
+			if(!site_turf)
+				continue
+			counts[site_turf] = 0
+			jobs[site_turf] = site.name
+		// Nobody readied up and the landmarks are already gone, use the arrival points
+		if(!length(counts))
+			for(var/atom/tracker as anything in SSjob.latejoin_trackers)
+				counts[get_turf(tracker)] = 0
+	var/job = victim.mind?.assigned_role?.title
+	var/turf/best
+	for(var/turf/option as anything in shuffle(counts))
+		// Emptiest site first, their own job's site when there's a tie
+		if(!best || counts[option] < counts[best] || (counts[option] == counts[best] && jobs[option] == job && jobs[best] != job))
+			best = option
+	if(!best)
+		blackboard -= "landings"
+		return null
+	counts[best]++
+	var/list/spots = list()
+	for(var/turf/open/spot in RANGE_TURFS(HYPOTHERMIA_LANDING_SPREAD, best))
+		if(spot.loc == best.loc && !ischasm(spot) && !spot.is_blocked_turf(exclude_mobs = TRUE))
+			spots += spot
+	return length(spots) ? pick(spots) : best
 
-	var/obj/effect/landmark/start/spawnpoint = length(valid_spawnpoints) ? pick(valid_spawnpoints) : (locate(/obj/effect/landmark/start) in available)
-	if(!spawnpoint && length(available))
-		spawnpoint = pick(available)
+/datum/full_round_event/hypothermia/proc/teleport_to_crashsite(mob/living/victim, obj/effect/abstract/holder)
+	if(QDELETED(victim))
+		qdel(holder)
+		return
+	// Anyone who isn't in their holder any more gets the failure path, the holder is empty then
+	var/turf/spawnpoint = (holder && victim.loc == holder) ? get_turf(holder) : null
 	if(!spawnpoint)
+		qdel(holder)
 		message_admins("[victim] could not find a job based spawn point, please help [ADMIN_FLW(victim)]")
 		to_chat(victim, span_userdanger("ERROR: No valid spawn point found for you, something really fucked up. Contact an admin."))
 		victim.clear_fullscreen("crash_blackout", animated = 1 SECONDS)
@@ -137,7 +172,8 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 		)
 		return
 	var/landing_offset_y = victim.pixel_y
-	victim.forceMove(get_turf(spawnpoint))
+	victim.forceMove(spawnpoint)
+	qdel(holder)
 	victim.Knockdown(4 SECONDS)
 	// Hang above the crash site while the blackout lifts, then drop, so the whole fall is on screen
 	victim.pixel_y = landing_offset_y + 200
@@ -165,8 +201,8 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 
 /datum/full_round_event/hypothermia/proc/cause_crash_injury(mob/living/victim)
 	set waitfor = FALSE
-	victim.Knockdown(25 SECONDS)
-	victim.Stun(20 SECONDS)
+	victim.Knockdown(10 SECONDS)
+	victim.Stun(5 SECONDS)
 	to_chat(victim, span_userdanger("IMPACT! THE SHIP SLAMS INTO THE ICE! YOU ARE VIOLENTLY THROWN THROUGH THE WRECKAGE!"))
 	var/injured = FALSE
 

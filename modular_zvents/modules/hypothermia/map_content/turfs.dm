@@ -66,7 +66,7 @@
 	if(limb && prob(CREVASSE_FRACTURE_CHANCE - victim.getarmor(limb.body_zone, MELEE) * CREVASSE_ARMOR_FACTOR))
 		victim.cause_wound_of_type_and_severity(WOUND_BLUNT, limb, WOUND_SEVERITY_SEVERE, wound_source = "fall into a crevasse")
 	to_chat(fallen, span_userdanger("You slam into an ice ledge partway down the crevasse!"))
-	to_chat(fallen, span_notice("Try to move to climb out. Without a pickaxe or climbing gear on you it will take a very long time. Anyone at the edge can reach in to pull you up."))
+	to_chat(fallen, span_notice("Try to move to climb out. It is a long climb, and far longer without a pickaxe or climbing gear on you. Anyone at the edge can reach in to pull you up."))
 	return TRUE
 
 /// Pickaxes and climbing hooks anywhere on the mob count
@@ -92,10 +92,8 @@
 /// climber leaves the crevasse, on their own or hauled up by helper
 /turf/open/chasm/icy_planet/proc/climb_out(mob/living/climber, mob/living/helper)
 	var/alone = (climber == helper)
-	var/geared = has_climbing_gear(helper)
-	var/delay = alone ? CREVASSE_CLIMB_TIME : CREVASSE_RESCUE_TIME
-	if(geared)
-		delay = alone ? CREVASSE_GEAR_CLIMB_TIME : (delay / 2)
+	var/geared = alone && has_climbing_gear(climber)
+	var/delay = alone ? (geared ? CREVASSE_GEAR_CLIMB_TIME : CREVASSE_CLIMB_TIME) : CREVASSE_RESCUE_TIME
 	if(alone)
 		to_chat(climber, geared ? span_notice("You dig your gear into the ice and start climbing.") : span_warning("You start clawing your way up the ice bare-handed. This will take a long while."))
 	else
@@ -140,6 +138,17 @@
 	. = ..()
 	if(isliving(arrived))
 		show_fallen()
+		// Admin jumps and other abstract moves skip Exited, so watch the mob itself
+		RegisterSignal(arrived, COMSIG_MOVABLE_MOVED, PROC_REF(fallen_moved), override = TRUE)
+
+/// Cleans up after a mob that left by any means, including ones that never call Exited
+/obj/effect/abstract/chasm_storage/proc/fallen_moved(mob/living/source)
+	SIGNAL_HANDLER
+	if(source.loc == src)
+		return
+	UnregisterSignal(source, list(COMSIG_MOVABLE_MOVED, COMSIG_LIVING_REVIVE))
+	LAZYREMOVE(GLOB.chasm_fallen_mobs[get_chasm_category(loc)], source)
+	show_fallen(source)
 
 /obj/effect/abstract/chasm_storage/Exited(atom/movable/gone)
 	. = ..()
@@ -174,8 +183,6 @@
 	clawfootstep = FOOTSTEP_SAND
 	heavyfootstep = FOOTSTEP_SAND
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
-
-	var/deep_snow_chance = 20
 
 /turf/open/misc/icy_planet/snow/Initialize(mapload)
 	. = ..()
