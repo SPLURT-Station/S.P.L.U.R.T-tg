@@ -187,7 +187,7 @@
 	attack_sound = 'modular_zvents/sounds/mobs/mutant_spoke_3.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	combat_mode = TRUE
-	speed = 1
+	speed = 0 // same pace as a running human
 	status_flags = CANPUSH | CANSTUN
 	death_message = "collapses into frozen remains!"
 	unsuitable_atmos_damage = 0
@@ -270,10 +270,10 @@
 	ADD_TRAIT(src, TRAIT_NIGHT_VISION, INNATE_TRAIT)
 	update_sight()
 	transform = transform.Scale(1.3, 1.3)
-	add_movespeed_modifier(/datum/movespeed_modifier/arctic_mutant_player, TRUE)
+	// add_movespeed_modifier(/datum/movespeed_modifier/arctic_mutant_player, TRUE)
 
-/datum/movespeed_modifier/arctic_mutant_player
-	multiplicative_slowdown = 0.5
+// /datum/movespeed_modifier/arctic_mutant_player
+	// multiplicative_slowdown = 0.5
 
 
 /mob/living/basic/arctic_mutant/light
@@ -303,7 +303,7 @@
 	outfit = /datum/outfit/arctic_armored
 	maxHealth = 200
 	health = 200
-	speed = 2
+	speed = 1 // armor weighs it down, about 60% of human pace
 	ai_controller = /datum/ai_controller/basic_controller/arctic_mutant/tank
 	r_hand = /obj/item/fireaxe/boneaxe
 	l_hand = null

@@ -66,6 +66,9 @@
 	icon_state = "stalagmite[rand(1, 5)]"
 
 
+/obj/structure/bonfire
+	density = TRUE
+
 /obj/structure/bonfire/start_burning()
 	. = ..()
 	AddComponent(/datum/component/heat_source, \

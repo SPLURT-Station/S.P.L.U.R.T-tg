@@ -9,7 +9,7 @@
 /obj/machinery/door/manual_airlock
 	name = "manual airlock"
 	desc = "An old-fashioned airlock with a manual valve that needs to be turned several times to unlock. \
-			RMB — start turning the valve, LMB — open the door after a full turn. RMB — close."
+			RMB — spin the valve open and pull the door. LMB to close it."
 	icon = 'modular_zvents/icons/doors/manual_airlock.dmi'
 	icon_state = "door_closed"
 	base_icon_state = "door"
@@ -45,10 +45,10 @@
 		turns = max_turns
 	AddElement( \
 		/datum/element/contextual_screentip_bare_hands, \
-		lmb_text = "Open/close door", \
-		rmb_text = "Turn the valve", \
+		lmb_text = "Close / lock", \
+		rmb_text = "Unlock and open", \
 	)
-	update_overlays()
+	update_appearance()
 
 /obj/machinery/door/manual_airlock/update_overlays()
 	. = ..()
@@ -69,110 +69,41 @@
 /obj/machinery/door/manual_airlock/attack_hand(mob/user, list/modifiers)
 	if(operating || welded || locked)
 		return
+	// Clicking again while the valve is spinning stops it
+	if(auto_turning)
+		auto_turning = FALSE
+		return
+	var/opening = !!LAZYACCESS(modifiers, RIGHT_CLICK)
 	if(!density)
-		close()
+		if(opening)
+			balloon_alert(user, "already open!")
+		else
+			close()
 		return
-
-	var/right_click = modifiers[RIGHT_CLICK]
-
-	if(right_click)
-		if(valve_blocked)
-			to_chat(user, span_warning("The valve is jammed and won't turn!"))
-			return
-		if(auto_turning)
-			stop_turning(user)
-			return
-
-		var/open = TRUE
-		// Determine what we're going to do
-		if(turns != max_turns && turns != 0)
-			var/list/radial_options = list()
-			radial_options["Lock"] = image(icon = 'icons/hud/radial.dmi', icon_state = "radial_lock")
-			radial_options["Unlock"] = image(icon = 'icons/hud/radial.dmi', icon_state = "radial_unlock")
-
-			var/choice = show_radial_menu(user, src, radial_options, radius = 38, require_near = TRUE)
-			if(!choice || get_dist(src, user) > 1)
-				return
-			if(choice == "Lock")
-				open = FALSE
-
-		if(turns == 0)
-			open = FALSE
-
-		start_turning(user, open)
+	if(valve_blocked)
+		balloon_alert(user, "valve is jammed!")
 		return
-	else
-		if(turns != 0)
-			balloon_alert(user, "Locked!")
-			return
-		open()
+	if(!opening && turns >= max_turns)
+		balloon_alert(user, "already locked!")
 		return
+	start_turning(user, opening)
 
-
+/// Spins the valve one turn at a time until it's fully open or locked. Opening swings the door once unlocked.
 /obj/machinery/door/manual_airlock/proc/start_turning(mob/user, opening = TRUE)
 	if(auto_turning || valve_blocked)
 		return
-	if(!user.Adjacent(src) || IS_UNCONSCIOUS_OR_CRIT(user))
-		return
-
-	if((turns == max_turns && !opening) || (turns == 0 && opening))
-		stop_turning(user)
-		return
-
-	if(!do_after(user, turn_delay, src))
-		stop_turning(user)
-		return
-
-	if(opening)
-		turns--
-	else
-		turns++
-
-	playsound(src, 'modular_zvents/sounds/gatedoor_valve.ogg', 50, TRUE)  // Custom sound
-	balloon_alert(user, "Turn the valve ([turns]/[max_turns])")
-	update_icon()
-	update_overlays()
-
-	if(turns >= max_turns)
-		to_chat(user, span_notice("The valve is fully turned!"))
-		return
-
 	auto_turning = TRUE
-	addtimer(CALLBACK(src, PROC_REF(continue_turning), user, opening), turn_delay)
-
-
-/obj/machinery/door/manual_airlock/proc/stop_turning(mob/user)
+	update_appearance()
+	while(opening ? turns > 0 : turns < max_turns)
+		if(!do_after(user, turn_delay, src, extra_checks = CALLBACK(src, PROC_REF(can_continue_turning), user)))
+			break
+		turns += opening ? -1 : 1
+		playsound(src, 'modular_zvents/sounds/gatedoor_valve.ogg', 50, TRUE)
+		balloon_alert(user, opening ? "unlocking ([max_turns - turns]/[max_turns])" : "locking ([turns]/[max_turns])")
 	auto_turning = FALSE
-
-	playsound(src, 'modular_zvents/sounds/gatedoor_valve.ogg', 50, TRUE)
-	balloon_alert(user, "Turning stopped!")
-	update_icon()
-	update_overlays()
-
-/obj/machinery/door/manual_airlock/proc/continue_turning(mob/user, opening = FALSE)
-	if(!auto_turning || valve_blocked || turns >= max_turns || !user.Adjacent(src) || IS_UNCONSCIOUS_OR_CRIT(user))
-		stop_turning(user)
-		return
-
-	if(turns == max_turns || turns == 0)
-		stop_turning(user)
-		return
-
-	if(!do_after(user, turn_delay, src, extra_checks = CALLBACK(src, PROC_REF(can_continue_turning), user)))
-		stop_turning(user)
-		return
-
-	if(opening)
-		turns--
-	else
-		turns++
-
-	playsound(src, 'modular_zvents/sounds/gatedoor_valve.ogg', 50, TRUE)
-	balloon_alert(user, "Turn the valve ([turns]/[max_turns])")
-	update_icon()
-
-	// Continue automatic turning
-	addtimer(CALLBACK(src, PROC_REF(continue_turning), user, opening), turn_delay)
+	update_appearance()
+	if(opening && !turns)
+		open()
 
 /obj/machinery/door/manual_airlock/proc/can_continue_turning(mob/user)
 	return user.Adjacent(src) && !IS_UNCONSCIOUS_OR_CRIT(user) && !valve_blocked && auto_turning
@@ -188,8 +119,7 @@
 			valve_blocked = TRUE
 			// playsound(src, 'sound/effects/metal_jam.ogg', 50, TRUE)
 			to_chat(user, span_notice("You jam the valve with [I]!"))
-			update_icon()
-			update_overlays()
+			update_appearance()
 			return
 	if(valve_blocked && istype(I, /obj/item/crowbar))
 		if(!do_after(user, 3 SECONDS, src))
@@ -198,8 +128,7 @@
 		valve_blocked = FALSE
 		// playsound(src, 'sound/effects/metal_unjam.ogg', 50, TRUE)
 		to_chat(user, span_notice("You pry out the jam, unblocking the valve."))
-		update_icon()
-		update_overlays()
+		update_appearance()
 		return
 
 

@@ -8,7 +8,7 @@
 	telegraph_sound = 'sound/ambience/weather/snowstorm/snow_start.ogg'
 	telegraph_sound_vol = /datum/looping_sound/snowstorm::volume + 10
 
-	weather_message = span_userdanger("<i>Harsh winds pick up as dense snow begins to fall from the sky! Seek shelter!</i>")
+	weather_message = span_userdanger("<i>Harsh winds pick up as dense snow begins to fall from the sky! Out in the open you lose body heat much faster. Seek shelter!</i>")
 	weather_overlay = "light_snow"
 	weather_duration_lower = 15 MINUTES
 	weather_duration_upper = 20 MINUTES
@@ -96,6 +96,8 @@
 	for(var/mob/living/carbon/human/crew in GLOB.alive_player_list)
 		if(!is_station_level(crew.z))
 			continue
+		if(HAS_TRAIT_FROM(crew, TRAIT_IMMOBILIZED, HYPOTHERMIA_INTRO_TRAIT))
+			continue
 		var/area/A = get_area(crew)
 		if(A && (A in impacted_areas) && A.outdoors)
 			if(!(crew in fov_affected_mobs))
@@ -114,12 +116,14 @@
 	fov_affected_mobs.Cut()
 
 /datum/weather/snow_storm/snow_blizzard/heavy
+	weather_message = span_userdanger("<i>The blizzard thickens and the temperature outside plunges to -40°C! You will freeze far faster in the open now. Get under cover!</i>")
 	weather_temperature_indoor = TM15C
 	weather_temperature = TM40C
 	area_cooling_multiplier = 5
 	fov_restriction = FOV_270_DEGREES
 
 /datum/weather/snow_storm/snow_blizzard/insane
+	weather_message = span_userdanger("<i>The storm turns savage, -70°C outside! Even indoors the cold is creeping in, and the open will kill you quickly. Stay near heat!</i>")
 	weather_temperature_indoor = TM15C
 	weather_temperature = TM70C
 	weather_overlay = "snow_storm"
@@ -127,6 +131,7 @@
 	fov_restriction = FOV_270_DEGREES
 
 /datum/weather/snow_storm/snow_blizzard/extreme
+	weather_message = span_userdanger("<i>The air itself burns, -90°C outside! Unheated rooms won't save you for long, and stepping out is close to suicide.</i>")
 	weather_temperature_indoor = TM70C
 	weather_temperature = TM90C
 	weather_overlay = "snow_storm"

@@ -90,16 +90,28 @@
 		stored_bodytemperature = living_parent.bodytemperature
 
 	RegisterSignal(living_parent, COMSIG_MOB_HEAT_SOURCE_ACT, PROC_REF(on_heat_source_act), TRUE)
+	RegisterSignal(living_parent, COMSIG_LIVING_HEALTHSCAN, PROC_REF(on_healthscan), TRUE)
 	RegisterSignal(living_parent, COMSIG_LIVING_REVIVE, PROC_REF(on_revive), TRUE)
 	START_PROCESSING(SSobj, src)
 
 /datum/component/hypothermia/UnregisterFromParent()
 	var/mob/living/living_parent = parent
 	living_parent.remove_traits(list(TRAIT_WEATHER_IMMUNE, TRAIT_RESISTCOLD), REF(src))
-	UnregisterSignal(living_parent, list(COMSIG_MOB_HEAT_SOURCE_ACT, COMSIG_LIVING_REVIVE))
+	UnregisterSignal(living_parent, list(COMSIG_MOB_HEAT_SOURCE_ACT, COMSIG_LIVING_REVIVE, COMSIG_LIVING_HEALTHSCAN))
 	cleanup_effects()
 	STOP_PROCESSING(SSobj, src)
 
+
+/// Health analyzers read out the hypothermia stage, the body temperature we track and where the next stage starts
+/datum/component/hypothermia/proc/on_healthscan(datum/source, list/render_list, scanpower, mob/user, mode, tochat)
+	SIGNAL_HANDLER
+	var/message = "Hypothermia: [list("none", "mild", "moderate", "severe", "lethal")[coldlevel + 1]], body at [round(stored_bodytemperature - T0C, 0.1)] &deg;C"
+	for(var/list/data in thresholds)
+		if(data["level"] == coldlevel + 1)
+			message += ", worsens below [round(data["temp"] - T0C, 0.1)] &deg;C"
+	render_list += "<span class='[coldlevel ? "alert" : "info"] ml-1'>"
+	render_list += conditional_tooltip(message, "Warm them at a fire, a heater or lit thermal beacons, and get them out of the wind.", tochat)
+	render_list += "</span><br>"
 
 /datum/component/hypothermia/proc/on_revive(mob/living/revived)
 	stored_bodytemperature = normal_body_temp
@@ -564,3 +576,19 @@
 /atom/movable/screen/fullscreen/cold_effect
 	icon = 'modular_zvents/icons/fullscreen/fullscreen_effects.dmi'
 	icon_state = "hypothermiaoverlay"
+
+/// How much of the hypothermia body heat loss this clothing cancels, shown on examine during the event
+/obj/item/clothing/examine(mob/user)
+	. = ..()
+	if(!cold_protection || !min_cold_protection_temperature || !istype(SSround_events.active_event, /datum/full_round_event/hypothermia))
+		return
+	// Same body part weights as human get_cold_protection(), no new var names: the build is at BYOND's var ID cap
+	var/amount = 0.3 * !!(cold_protection & HEAD)
+	amount += 0.15 * (!!(cold_protection & CHEST) + !!(cold_protection & GROIN))
+	amount += 0.075 * (!!(cold_protection & LEG_LEFT) + !!(cold_protection & LEG_RIGHT) + !!(cold_protection & ARM_LEFT) + !!(cold_protection & ARM_RIGHT))
+	amount += 0.025 * (!!(cold_protection & FOOT_LEFT) + !!(cold_protection & FOOT_RIGHT) + !!(cold_protection & HAND_LEFT) + !!(cold_protection & HAND_RIGHT))
+	// 0.85 matches /datum/component/hypothermia/proc/adjust_scaled_temp()
+	. += span_notice("Hypothermia: cuts body heat loss by [round(min(amount, 1) * 85)]%, rated down to [round(min_cold_protection_temperature - T0C)]°C.")
+	var/area/hypothermia/hypo_area = get_area(user)
+	if(istype(hypo_area) && hypo_area.area_temperature < min_cold_protection_temperature)
+		. += span_warning("It's too cold here for this to help at all.")

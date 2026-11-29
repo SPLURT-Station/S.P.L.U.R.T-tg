@@ -12,6 +12,10 @@
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	baseturfs = /turf/open/misc/dirt/icy_planet
 
+/turf/open/misc/dirt/icy_planet/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/diggable, /obj/item/stack/ore/glass, 2, 0)
+
 /turf/open/misc/icy_planet
 	planetary_atmos = TRUE
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
@@ -35,7 +39,119 @@
 	return src
 
 /turf/open/chasm/icy_planet/attackby(obj/item/C, mob/user, list/modifiers, list/attack_modifiers)
-	return
+	rescue(user)
+
+/turf/open/chasm/icy_planet/attack_hand(mob/user, list/modifiers)
+	. = ..()
+	if(!.)
+		return rescue(user)
+
+/turf/open/chasm/icy_planet/examine(mob/user)
+	. = ..()
+	. += span_notice("A fall won't kill outright. Reach in to haul up anyone stuck down there.")
+
+/// Whether a mob that fell in lives to climb back out
+/turf/open/chasm/proc/survive_fall(mob/living/fallen)
+	return FALSE
+
+/turf/open/chasm/icy_planet/survive_fall(mob/living/fallen)
+	if(!ishuman(fallen) || fallen.stat == DEAD)
+		return FALSE
+	fallen.SetStun(0, ignore_canstun = TRUE)
+	fallen.Paralyze(4 SECONDS)
+	fallen.adjust_brute_loss(20)
+	// Landing on a limb usually breaks it, padding on that limb is what saves it
+	var/mob/living/carbon/human/victim = fallen
+	var/obj/item/bodypart/limb = victim.get_bodypart(pick(GLOB.limb_zones))
+	if(limb && prob(CREVASSE_FRACTURE_CHANCE - victim.getarmor(limb.body_zone, MELEE) * CREVASSE_ARMOR_FACTOR))
+		victim.cause_wound_of_type_and_severity(WOUND_BLUNT, limb, WOUND_SEVERITY_SEVERE, wound_source = "fall into a crevasse")
+	to_chat(fallen, span_userdanger("You slam into an ice ledge partway down the crevasse!"))
+	to_chat(fallen, span_notice("Try to move to climb out. Without a pickaxe or climbing gear on you it will take a very long time. Anyone at the edge can reach in to pull you up."))
+	return TRUE
+
+/// Pickaxes and climbing hooks anywhere on the mob count
+/turf/open/chasm/icy_planet/proc/has_climbing_gear(mob/living/climber)
+	for(var/obj/item/thing in climber.get_all_contents())
+		if(thing.tool_behaviour == TOOL_MINING || istype(thing, /obj/item/climbing_hook))
+			return TRUE
+	return FALSE
+
+/// Clicking the crevasse hauls up the nearest mob stuck in it, bodies included
+/turf/open/chasm/icy_planet/proc/rescue(mob/living/user)
+	if(!isliving(user) || DOING_INTERACTION_WITH_TARGET(user, src))
+		return FALSE
+	for(var/mob/living/fallen as anything in GLOB.chasm_fallen_mobs[get_chasm_category(src)])
+		var/turf/open/chasm/icy_planet/depths = get_turf(fallen)
+		if(fallen == user || !istype(depths) || get_dist(src, depths) > CREVASSE_RESCUE_RANGE)
+			continue
+		INVOKE_ASYNC(src, PROC_REF(climb_out), fallen, user)
+		return TRUE
+	balloon_alert(user, "nobody down there!")
+	return FALSE
+
+/// climber leaves the crevasse, on their own or hauled up by helper
+/turf/open/chasm/icy_planet/proc/climb_out(mob/living/climber, mob/living/helper)
+	var/alone = (climber == helper)
+	var/geared = has_climbing_gear(helper)
+	var/delay = alone ? CREVASSE_CLIMB_TIME : CREVASSE_RESCUE_TIME
+	if(geared)
+		delay = alone ? CREVASSE_GEAR_CLIMB_TIME : (delay / 2)
+	if(alone)
+		to_chat(climber, geared ? span_notice("You dig your gear into the ice and start climbing.") : span_warning("You start clawing your way up the ice bare-handed. This will take a long while."))
+	else
+		helper.visible_message(span_notice("[helper] reaches down into [src]."), span_notice("You start hauling [climber] up."))
+		to_chat(climber, span_notice("[helper] is hauling you up!"))
+	if(!do_after(helper, delay, src) || QDELETED(climber) || !istype(climber.loc, /obj/effect/abstract/chasm_storage))
+		return
+	var/turf/exit = alone ? null : get_turf(helper)
+	if(alone)
+		for(var/turf/open/option in RANGE_TURFS(CREVASSE_EXIT_RANGE, src))
+			if(ischasm(option) || option.is_blocked_turf())
+				continue
+			if(!exit || get_dist(src, option) < get_dist(src, exit))
+				exit = option
+	if(!exit || ischasm(exit))
+		to_chat(climber, span_warning("There's no solid edge within reach."))
+		return
+	climber.forceMove(exit)
+	climber.Knockdown(2 SECONDS)
+	climber.visible_message(span_notice("[climber] is dragged out of [src]."), span_notice("You make it out of the crevasse."))
+
+/// Shows whoever is stuck in a crevasse as small, dimmed figures down in it
+/obj/effect/abstract/chasm_storage/proc/show_fallen(mob/living/leaving)
+	cut_overlays()
+	if(!istype(loc, /turf/open/chasm/icy_planet))
+		return
+	var/count = 0
+	for(var/mob/living/fallen in src)
+		if(fallen == leaving)
+			continue
+		var/mutable_appearance/figure = new(fallen)
+		figure.transform = matrix().Scale(0.5)
+		figure.color = "#8a8a99"
+		figure.pixel_x = (count % 3 - 1) * 8
+		figure.pixel_y = -4
+		figure.pixel_w = 0
+		figure.pixel_z = 0
+		add_overlay(figure)
+		count++
+
+/obj/effect/abstract/chasm_storage/Entered(atom/movable/arrived)
+	. = ..()
+	if(isliving(arrived))
+		show_fallen()
+
+/obj/effect/abstract/chasm_storage/Exited(atom/movable/gone)
+	. = ..()
+	if(isliving(gone))
+		show_fallen(gone)
+
+/// Moving while stuck in a crevasse starts the climb
+/obj/effect/abstract/chasm_storage/relaymove(mob/living/user, direction)
+	var/turf/open/chasm/icy_planet/crevasse = loc
+	if(!istype(crevasse) || DOING_INTERACTION_WITH_TARGET(user, crevasse))
+		return ..()
+	INVOKE_ASYNC(crevasse, TYPE_PROC_REF(/turf/open/chasm/icy_planet, climb_out), user, user)
 
 /turf/open/chasm/icy_planet/build_with_rods(obj/item/stack/rods/used_rods, mob/user)
 	return
@@ -185,6 +301,18 @@
 	smoothing_flags = SMOOTH_BITMASK | SMOOTH_BORDER
 	canSmoothWith = SMOOTH_GROUP_CLOSED_TURFS
 
+
+/turf/closed/mineral/random/icy_planet/iron_rich
+	mineral_chance = 75
+
+/turf/closed/mineral/random/icy_planet/iron_rich/mineral_chances()
+	return list(/obj/item/stack/ore/iron = 1)
+
+/turf/closed/mineral/random/icy_planet/snow/iron_rich
+	mineral_chance = 75
+
+/turf/closed/mineral/random/icy_planet/snow/iron_rich/mineral_chances()
+	return list(/obj/item/stack/ore/iron = 1)
 
 /turf/closed/mineral/random/icy_planet/cave
 	name = "mountainside"

@@ -20,6 +20,7 @@ SUBSYSTEM_DEF(triggers)
 
 
 /datum/controller/subsystem/triggers/proc/register_trigger(datum/trigger_type/T)
+	all_triggers += T
 	if(istype(T, /datum/trigger_type/periodic))
 		periodic_triggers += T
 

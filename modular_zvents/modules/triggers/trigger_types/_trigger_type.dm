@@ -18,6 +18,7 @@
 	subscribe_to_parent()
 
 /datum/trigger_type/Destroy(force, ...)
+	SStriggers.all_triggers -= src
 	unsubscribe_from_parent()
 	if(trigger_component)
 		var/datum/component/trigger/C = trigger_component.resolve()

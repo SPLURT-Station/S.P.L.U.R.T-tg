@@ -156,9 +156,15 @@
 	. = ..()
 	if (.)
 		return
-	balloon_alert(user, "picking up the beacon...")
+	balloon_alert(user, stack_type ? "picking up the beacon..." : "destroying beacon...") // SPLURT EDIT CHANGE - ORIGINAL: balloon_alert(user, "picking up the beacon...")
 	if (!do_after(user, 2 SECONDS, src))
 		return
+	// SPLURT EDIT ADDITION BEGIN - beacons without a stack type don't survive being taken down
+	if (!stack_type)
+		playsound(src, 'sound/items/deconstruct.ogg', 50, TRUE)
+		qdel(src)
+		return
+	// SPLURT EDIT ADDITION END
 
 	var/obj/item/stack/candela_beacon/beacon = new stack_type(loc) // SPLURT EDIT CHANGE - ORIGINAL: var/obj/item/stack/candela_beacon/beacon = new(loc)
 	transfer_fingerprints_to(beacon)
@@ -172,7 +178,7 @@
 
 	var/obj/item/stack/candela_beacon/collection = tool
 	// SPLURT EDIT ADDITION - Only collect into a matching stack
-	if(collection.merge_type != initial(stack_type.merge_type))
+	if(!stack_type || collection.merge_type != initial(stack_type.merge_type))
 		return NONE
 	// SPLURT EDIT ADDITION END
 	if(collection.amount >= collection.max_amount)

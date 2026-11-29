@@ -54,7 +54,7 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	message_admins("[key_name_admin(user)] has setup the Hypothermia event for this round.")
 
 /datum/full_round_event/hypothermia/lobby_loaded(mob/user)
-	addtimer(CALLBACK(src, PROC_REF(update_lobby_screen)), 10 SECONDS)
+	update_lobby_screen()
 	RegisterSignal(SSdcs, COMSIG_GLOBAL_PLAYER_SETUP_FINISHED, PROC_REF(on_player_spawn))
 	SSgamemode.halt_storyteller(user)
 	CONFIG_SET(flag/allow_random_events, 0)
@@ -78,6 +78,9 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	victim.overlay_fullscreen("crash_blackout", /atom/movable/screen/fullscreen/flash/black)
 	victim.AddComponent(/datum/component/hypothermia)
 	victim.Stun(50 SECONDS)
+	// Until they hit the ground: no talking, emoting, moving or using anything
+	victim.add_traits(HYPOTHERMIA_INTRO_LOCK, HYPOTHERMIA_INTRO_TRAIT)
+	RegisterSignal(victim, COMSIG_MOB_PRE_EMOTED, PROC_REF(block_intro_emote))
 
 	victim.dispatch_personal_announcement("WARNING! CRITICAL HULL DEPRESSURIZATION DETECTED! EMERGENCY LANDING IN 45 SECONDS! BRACE FOR IMPACT!", 'sound/announcer/intern/meteors.ogg')
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "30 SECONDS TO IMPACT! EVERYONE TAKE YOUR CRASH SEATS!", 'sound/effects/explosion/explosion_distant.ogg', 60), 10 SECONDS)
@@ -89,6 +92,11 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "5 SECONDS...", 'sound/effects/explosion/explosion_distant.ogg', 80), 34 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(teleport_to_crashsite), victim), 34 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(intro_beat), victim, "Impact confirmed. All primary systems offline. External temperature: -15°C and dropping fast.", 'sound/effects/explosion/explosion_distant.ogg', 85), 43 SECONDS)
+
+/// TRAIT_EMOTEMUTE doesn't stop emotes on this codebase, the pre-emote signal does
+/datum/full_round_event/hypothermia/proc/block_intro_emote(datum/source)
+	SIGNAL_HANDLER
+	return COMPONENT_CANT_EMOTE
 
 /datum/full_round_event/hypothermia/proc/intro_beat(mob/living/victim, message, sound, volume = 50, rumble = 0)
 	if(QDELETED(victim))
@@ -103,7 +111,6 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 /datum/full_round_event/hypothermia/proc/teleport_to_crashsite(mob/living/victim)
 	if(QDELETED(victim))
 		return
-	victim.clear_fullscreen("crash_blackout", animated = 1 SECONDS)
 	var/job_spawn_title = victim.mind?.assigned_role?.title
 	var/list/available = GLOB.start_landmarks_list.Copy()
 	var/list/valid_spawnpoints = list()
@@ -117,6 +124,9 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 	if(!spawnpoint)
 		message_admins("[victim] could not find a job based spawn point, please help [ADMIN_FLW(victim)]")
 		to_chat(victim, span_userdanger("ERROR: No valid spawn point found for you, something really fucked up. Contact an admin."))
+		victim.clear_fullscreen("crash_blackout", animated = 1 SECONDS)
+		victim.remove_traits(HYPOTHERMIA_INTRO_LOCK, HYPOTHERMIA_INTRO_TRAIT)
+		UnregisterSignal(victim, COMSIG_MOB_PRE_EMOTED)
 		// apology cookie, have fun i guess
 		podspawn(
 			list(
@@ -127,17 +137,20 @@ ADMIN_VERB(setup_hypothermia_event, R_DEBUG|R_FUN, "setup hypothermia event", "S
 		)
 		return
 	var/landing_offset_y = victim.pixel_y
-	victim.pixel_y = landing_offset_y + 200
-	victim.alpha = 0
 	victim.forceMove(get_turf(spawnpoint))
-	victim.Knockdown(3 SECONDS)
-	animate(victim, 1 SECONDS, alpha = 255)
-	animate(victim, 3 SECONDS, pixel_y = landing_offset_y, easing = QUAD_EASING | EASE_IN, flags = ANIMATION_PARALLEL)
-	addtimer(CALLBACK(src, PROC_REF(crash_landing), victim), 3 SECONDS)
+	victim.Knockdown(4 SECONDS)
+	// Hang above the crash site while the blackout lifts, then drop, so the whole fall is on screen
+	victim.pixel_y = landing_offset_y + 200
+	victim.clear_fullscreen("crash_blackout", animated = 0.5 SECONDS)
+	animate(victim, pixel_y = landing_offset_y + 200, time = 0.5 SECONDS)
+	animate(pixel_y = landing_offset_y, time = 3 SECONDS, easing = QUAD_EASING | EASE_IN)
+	addtimer(CALLBACK(src, PROC_REF(crash_landing), victim), 3.5 SECONDS)
 
 /datum/full_round_event/hypothermia/proc/crash_landing(mob/living/victim)
 	if(QDELETED(victim))
 		return
+	victim.remove_traits(HYPOTHERMIA_INTRO_LOCK, HYPOTHERMIA_INTRO_TRAIT)
+	UnregisterSignal(victim, COMSIG_MOB_PRE_EMOTED)
 	victim.playsound_local(victim, 'sound/effects/explosion/explosioncreak1.ogg', 100)
 	shake_camera(victim, 15, 2)
 	victim.throw_at(get_step(victim, pick(GLOB.alldirs)), rand(1, 3), 2)

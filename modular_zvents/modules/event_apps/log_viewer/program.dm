@@ -21,7 +21,7 @@
 	size = 0
 	undeletable = TRUE
 	power_cell_use = NONE
-	program_flags = PROGRAM_HEADER
+	program_flags = NONE
 	can_run_on_flags = PROGRAM_ALL
 	tgui_id = "NTosTextLogViewer"
 	program_icon = "comment-alt"

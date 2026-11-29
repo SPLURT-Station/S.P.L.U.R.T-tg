@@ -232,6 +232,12 @@
 	else if(isliving(dropped_thing))
 		var/mob/living/fallen_mob = dropped_thing
 		REMOVE_TRAIT(fallen_mob, TRAIT_NO_TRANSFORM, REF(src))
+		// SPLURT EDIT ADDITION - some chasms can be survived and climbed out of
+		var/turf/open/chasm/pit = parent
+		if(istype(pit) && pit.survive_fall(fallen_mob))
+			LAZYREMOVE(falling_atoms, falling_ref)
+			return
+		// SPLURT EDIT END
 		if (fallen_mob.stat != DEAD)
 			fallen_mob.investigate_log("has died from falling into a chasm.", INVESTIGATE_DEATHS)
 			if(issilicon(fallen_mob))

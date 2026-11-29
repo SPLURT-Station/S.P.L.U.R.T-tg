@@ -89,6 +89,17 @@
 		var/mob/living/carbon/C = arrived
 		if(!C.GetComponent(/datum/component/hypothermia))
 			C.AddComponent(/datum/component/hypothermia)
+		// Say so when they step into or out of the wind, at most once per 30 seconds each way
+		var/area/hypothermia/HA = old_area
+		if(!C.client || !istype(HA) || HA.outdoors == outdoors)
+			return
+		if(outdoors)
+			if((get_affected_weather() || area_temperature < HA.area_temperature) && !TIMER_COOLDOWN_RUNNING(C, "hypothermia_cold_msg"))
+				TIMER_COOLDOWN_START(C, "hypothermia_cold_msg", 30 SECONDS)
+				to_chat(C, span_warning(get_affected_weather() ? "The storm tears at you out here. You're losing body heat much faster than under cover." : "The open air bites. You'll lose heat faster out here."))
+		else if((HA.get_affected_weather() || area_temperature > HA.area_temperature) && !TIMER_COOLDOWN_RUNNING(C, "hypothermia_warm_msg"))
+			TIMER_COOLDOWN_START(C, "hypothermia_warm_msg", 30 SECONDS)
+			to_chat(C, span_notice(istype(src, /area/hypothermia/indoor/caven) ? "The cave walls cut the wind. It's warmer down here than out in the open." : "You're out of the wind. It's warmer in here."))
 
 
 

@@ -117,3 +117,19 @@ GLOBAL_LIST_INIT(hear_sources, list())
 #define TRAIT_ARCTIC_TEST_ENEMY "arctic_test_enemy"
 /// Thermal candela beacons needed in one network before their burners light
 #define ARCTIC_HEAT_CHAIN 4
+/// Trait source for the crash intro lock
+#define HYPOTHERMIA_INTRO_TRAIT "hypothermia_intro"
+/// Keeps a player from talking, moving, using hands or UIs during the crash intro. Emotes are blocked by signal.
+#define HYPOTHERMIA_INTRO_LOCK list(TRAIT_MUTE, TRAIT_EMOTEMUTE, TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED, TRAIT_HANDS_BLOCKED, TRAIT_UI_BLOCKED, TRAIT_PULL_BLOCKED)
+/// Climbing out of a crevasse alone, bare-handed and with a pickaxe or climbing hook
+#define CREVASSE_CLIMB_TIME (4 MINUTES)
+#define CREVASSE_GEAR_CLIMB_TIME (15 SECONDS)
+/// Hauling someone else up, halved with gear
+#define CREVASSE_RESCUE_TIME (8 SECONDS)
+/// How far from the clicked tile a rescuer can reach someone
+#define CREVASSE_RESCUE_RANGE 3
+/// Chance for an unarmored faller to break a limb, and how much each point of melee armor on it takes off
+#define CREVASSE_FRACTURE_CHANCE 85
+#define CREVASSE_ARMOR_FACTOR 3
+/// How far a lone climber looks for solid ground
+#define CREVASSE_EXIT_RANGE 7
