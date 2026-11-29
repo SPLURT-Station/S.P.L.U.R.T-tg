@@ -11,6 +11,7 @@ on:
       - "modular_skyrat/**/*.bt.json"
       - "modular_zubbers/**/*.bt.json"
       # BUBBER EDIT END
+      - "modular_zvents/**/*.bt.json" # SPLURT EDIT ADDITION
       - "tools/build_bt.py"
 
 jobs:

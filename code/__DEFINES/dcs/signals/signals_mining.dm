@@ -15,3 +15,5 @@
 #define COMSIG_CANDELA_NODE_NETWORK_CHANGED "candela_node_network_changed"
 /// From /datum/mining_beacon_network/set_power_state() : (old_state, new_state)
 #define COMSIG_CANDELA_NETWORK_POWER_CHANGED "candela_network_power_changed"
+/// SPLURT EDIT ADDITION - From /datum/mining_beacon_network when nodes join or leave it
+#define COMSIG_CANDELA_NETWORK_NODES_CHANGED "candela_network_nodes_changed"
