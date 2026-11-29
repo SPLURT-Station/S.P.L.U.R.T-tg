@@ -9,7 +9,7 @@
 	. = ..()
 	locked = FALSE
 
-/obj/machinery/door/train/open(forced)
+/obj/machinery/door/train/open(forced, mob/living/opener)
 	if(locked)
 		if(usr)
 			balloon_alert(usr, "Locked!")

@@ -132,12 +132,12 @@
 		return
 
 
-/obj/machinery/door/manual_airlock/open(forced = FALSE)
+/obj/machinery/door/manual_airlock/open(forced = FALSE, mob/living/opener)
 	if(operating || welded || locked)
 		return FALSE
 
 	if(valve_blocked)
-		to_chat(usr, span_warning("The valve is jammed — the door won't budge!"))
+		to_chat(opener || usr, span_warning("The valve is jammed — the door won't budge!"))
 		return FALSE
 
 	if(turns != 0 && !forced)
