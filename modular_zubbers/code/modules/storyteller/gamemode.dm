@@ -113,8 +113,10 @@ SUBSYSTEM_DEF(gamemode)
 		event_pools[track] = list()
 
 	// Populate storytellers
-	storytellers["extended"] = new /datum/storyteller/extended	// this one is kind of special. One of a kind, really.
-	load_config_storytellers()
+	for(var/type in subtypesof(/datum/storyteller)) // SPLURT EDIT - Legacy storyteller loading
+		storytellers[type] = new type() // SPLURT EDIT - Legacy storyteller loading
+	// storytellers["extended"] = new /datum/storyteller/extended	// this one is kind of special. One of a kind, really.
+	// load_config_storytellers()
 
 	for(var/type in typesof(/datum/round_event_control))
 		var/datum/round_event_control/event = new type()

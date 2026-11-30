@@ -6,11 +6,20 @@
 	antag_divisor = 8
 	votable = TRUE
 
+	track_data = list(
+		EVENT_TRACK_MUNDANE = 1200,
+		EVENT_TRACK_MODERATE = 1800,
+		EVENT_TRACK_MAJOR = 7000,
+		EVENT_TRACK_CREWSET = 2400,
+		EVENT_TRACK_GHOSTSET = 6000,
+	)
+
 	tag_multipliers = list(
 		TAG_LOW = 1,
 		TAG_MEDIUM = 1,
 		TAG_HIGH = 0
-		)
+	)
+
 	storyteller_type = STORYTELLER_TYPE_INTENSE
 
 /datum/storyteller/medium/opfor
@@ -20,7 +29,13 @@
 	antag_divisor = 0
 	votable = TRUE
 
-	track_data = /datum/storyteller_data/tracks/medium/opfor
+	track_data = list(
+		EVENT_TRACK_MUNDANE = 1200,
+		EVENT_TRACK_MODERATE = 1800,
+		EVENT_TRACK_MAJOR = 7000,
+		EVENT_TRACK_CREWSET = INFINITY,
+		EVENT_TRACK_GHOSTSET = INFINITY,
+	)
 
 	guarantees_roundstart_crewset = FALSE
 
@@ -31,7 +46,3 @@
 		TAG_OPFOR_ONLY = 0
 	)
 	storyteller_type = STORYTELLER_TYPE_CALM
-
-/datum/storyteller_data/tracks/medium/opfor
-	threshold_crewset = INFINITY
-	threshold_ghostset = INFINITY
