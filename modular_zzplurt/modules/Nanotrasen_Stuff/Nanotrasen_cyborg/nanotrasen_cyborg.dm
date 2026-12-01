@@ -57,6 +57,9 @@
 	if(is_iaa_cyborg_role())
 		var/datum/armor/armor = get_armor_by_type(/datum/armor/armor_iaaborg)
 		return armor.get_rating(type)
+	if(is_security_cyborg_role())
+		var/datum/armor/armor = get_armor_by_type(/datum/armor/armor_secborg)
+		return armor.get_rating(type)
 	return ..()
 
 /mob/living/silicon/robot/ninjadrain_act(mob/living/carbon/human/ninja, obj/item/mod/module/hacker/hacking_module)
@@ -70,6 +73,12 @@
 
 /mob/living/silicon/robot/emag_act(mob/user, obj/item/card/emag/emag_card)
 	if(user == src)
+		return FALSE
+	if(is_security_cyborg_role())
+		if(user)
+			balloon_alert(user, "tamper protections active")
+		to_chat(src, span_warning("ALERT: Unauthorized tamper attempt blocked."))
+		log_silicon("EMAG: [key_name(user)] attempted to emag protected security cyborg [key_name(src)]")
 		return FALSE
 	if(is_iaa_cyborg_role())
 		if(user)
@@ -130,6 +139,10 @@
 
 /datum/wires/robot/on_pulse(wire, user)
 	var/mob/living/silicon/robot/R = holder
+	if(R.is_security_cyborg_role() && (wire == WIRE_AI || wire == WIRE_LAWSYNC))
+		if(user)
+			R.balloon_alert(user, "protected wiring")
+		return
 	if(R.is_iaa_cyborg_role() && (wire == WIRE_AI || wire == WIRE_LAWSYNC))
 		if(user)
 			R.balloon_alert(user, "protected wiring")
@@ -173,6 +186,10 @@
 
 /datum/wires/robot/on_cut(wire, mend, source)
 	var/mob/living/silicon/robot/R = holder
+	if(R.is_security_cyborg_role() && (wire == WIRE_AI || wire == WIRE_LAWSYNC))
+		if(usr)
+			R.balloon_alert(usr, "protected wiring")
+		return
 	if(R.is_iaa_cyborg_role() && (wire == WIRE_AI || wire == WIRE_LAWSYNC))
 		if(usr)
 			R.balloon_alert(usr, "protected wiring")
@@ -268,12 +285,15 @@
 		if(selected_model != /obj/item/robot_model && !ispath(selected_model, /obj/item/robot_model/security))
 			to_chat(src, span_warning("Security cyborgs are locked to the Security module."))
 			return
+	else if(ispath(selected_model, /obj/item/robot_model/security))
+		to_chat(src, span_warning("Only security cyborgs can use the Security module."))
+		return
 	if(is_iaa_cyborg_role())
 		if(selected_model != /obj/item/robot_model && !ispath(selected_model, /obj/item/robot_model/iaa))
 			to_chat(src, span_warning("Internal Affairs cyborgs are locked to the Internal Affairs module."))
 			return
-	else if(ispath(selected_model, /obj/item/robot_model/security))
-		to_chat(src, span_warning("Only security cyborgs can use the Security module."))
+	else if(ispath(selected_model, /obj/item/robot_model/iaa))
+		to_chat(src, span_warning("Only Internal Affairs cyborgs can use the Internal Affairs module."))
 		return
 
 	model.transform_to(selected_model)
