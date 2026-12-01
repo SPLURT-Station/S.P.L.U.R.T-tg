@@ -197,7 +197,7 @@
 
 /datum/design/wt458_kit
 	name = "WT-458 Conversion Kit (Very Lethal)"
-	desc = "Turn your fully automatic gun into a 3 round burst-firing gun with dual magazine port."
+	desc = "Turn your fully automatic rifle PDW into a 3 round burst-firing carbine with dual magazine port."
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(/datum/material/plastic = SHEET_MATERIAL_AMOUNT * 30, /datum/material/iron = SHEET_MATERIAL_AMOUNT * 16, /datum/material/titanium = SHEET_MATERIAL_AMOUNT * 10)
 	build_path = /obj/item/weaponcrafting/gunkit/wt458_kit
