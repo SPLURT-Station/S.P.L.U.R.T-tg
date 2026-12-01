@@ -277,7 +277,7 @@
 
 /obj/projectile/bullet/c45rt/hv
 	name = "high velocity .45 revolver bullet"
-	damage = 24
+	damage = 25
 	armour_penetration = 30
 	speed = 1.6
 	stamina = 0
