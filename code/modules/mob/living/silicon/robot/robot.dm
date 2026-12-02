@@ -187,8 +187,8 @@
 		)
 		if(!CONFIG_GET(flag/disable_peaceborg))
 			GLOB.cyborg_model_list["Peacekeeper"] = /obj/item/robot_model/peacekeeper
-		if(!CONFIG_GET(flag/disable_secborg) || HAS_TRAIT(SSstation, STATION_TRAIT_HOS_AI)) //Bubber edit HOS AI enable secborg
-			GLOB.cyborg_model_list["Security"] = /obj/item/robot_model/security
+		// if(!CONFIG_GET(flag/disable_secborg) || HAS_TRAIT(SSstation, STATION_TRAIT_HOS_AI)) //Bubber edit HOS AI enable secborg // SPLURT EDIT - Security is only for secborg
+		// 	GLOB.cyborg_model_list["Security"] = /obj/item/robot_model/security // SPLURT EDIT - Security is only for secborg
 
 		for(var/model in GLOB.cyborg_model_list)
 			// Creating the lists here since we know all the model icons will need them right after.
@@ -201,6 +201,17 @@
 			var/model_icon = initial(model.cyborg_base_icon)
 			GLOB.cyborg_base_models_icon_list[option] = image(icon = 'modular_skyrat/master_files/icons/mob/robots.dmi', icon_state = model_icon) // SKYRAT EDIT - CARGO BORGS - ORIGINAL: model_icons[option] = image(icon = 'icons/mob/robots.dmi', icon_state = model_icon)
 	// SKYRAT EDIT END
+
+	// SPLURT EDIT START - Secborg and IAA Borg
+	if(is_security_cyborg_role())
+		to_chat(src, span_warning("You are not obligated to report a rogue AI, or cyborg as long as they do not break Space law."))
+		model.transform_to(/obj/item/robot_model/security)
+		return
+	if(is_iaa_cyborg_role())
+		to_chat(src, span_warning("You are not obligated to report a rogue AI, or cyborg as long as they do not break Space law or SOP."))
+		model.transform_to(/obj/item/robot_model/iaa)
+		return
+	// SPLURT EDIT END
 
 	var/input_model = show_radial_menu(src, src, GLOB.cyborg_base_models_icon_list, radius = 42)
 	if(!input_model || model.type != /obj/item/robot_model)
