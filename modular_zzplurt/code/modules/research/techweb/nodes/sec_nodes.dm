@@ -21,9 +21,9 @@
 	unlocked_designs += list(
 		/datum/design/rt45c_hv,
 		/datum/design/rt45c,
+	)
 	unlocked_designs -= /datum/design/m9mm_sec_speedloader
 	unlocked_designs -= /datum/design/m9mm_sec
-	)
 	. = ..()
 
 /datum/techweb_node/syndicate_basic/New()
