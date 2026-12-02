@@ -17,7 +17,7 @@
 
 /datum/loadout_item/glasses/regular
 	name = "Glasses"
-	item_path = /obj/item/clothing/glasses/regular
+	item_path = /obj/item/clothing/glasses/regular/color // SPLURT EDIT - Makes loadout glasses recolorable (ported from IrisStation #180)
 
 /datum/loadout_item/glasses/circle_glasses
 	name = "Circle Glasses"
@@ -62,6 +62,22 @@
 /datum/loadout_item/glasses/kim
 	name = "Thin Glasses"
 	item_path = /obj/item/clothing/glasses/regular/kim
+
+// SPLURT EDIT ADDITION - Transparent prescription glasses (ported from IrisStation #180)
+
+/datum/loadout_item/glasses/transparent
+	name = "Transparent Glasses"
+	item_path = /obj/item/clothing/glasses/regular/transparent
+
+/datum/loadout_item/glasses/transparent_circle
+	name = "Transparent Circle Glasses"
+	item_path = /obj/item/clothing/glasses/regular/circle/transparent
+
+/datum/loadout_item/glasses/transparent_thin
+	name = "Transparent Thin Glasses"
+	item_path = /obj/item/clothing/glasses/regular/thin/transparent
+
+// SPLURT EDIT ADDITION END
 
 /datum/loadout_item/glasses/monocle
 	name = "Monocle"
