@@ -120,3 +120,9 @@
 #define TRAIT_PRO_SKUB "pro_skub"
 /// Trait for quirk: Skub Fan (anti-skub)
 #define TRAIT_ANTI_SKUB "anti_skub"
+
+/// Trait for quirk: Farsighted (ported from Orbstation via IrisStation PR #180)
+/// Makes you illiterate while not wearing glasses
+#define TRAIT_FARSIGHT		"farsighted"
+/// Special trait source for illiteracy granted by farsightedness
+#define FARSIGHT_TRAIT		"farsighted_trait"
