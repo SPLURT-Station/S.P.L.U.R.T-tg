@@ -1,3 +1,13 @@
+/datum/armor/suit_nanotrasen
+	melee = 40
+	bullet = 45
+	laser = 35
+	energy = 40
+	bomb = 25
+	fire = 100
+	acid = 90
+	wound = 10
+
 /obj/item/clothing/suit/hooded/wintercoat/nanotrasen
 	name = "Nanotrasen winter coat"
 	desc = "A stylish, corporate wintercoat in Nanotrasen turquoise. It's crafted with durathread-infused fabric.. Mostly fabric though, making it slightly armored but a straight downgrade from normal vests. It has silver markings, it displays the emblems and insignia of Nanotrasen. It has a small silver Nanotrasen logo for a zipper."
@@ -35,7 +45,7 @@
 	inhand_icon_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/nanotrasen_formal/Initialize(mapload)
 	. = ..()
@@ -53,7 +63,7 @@
 	cold_protection = CHEST|GROIN|ARMS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/nanotrasen_greatcoat
 	name = "Nanotrasen officer's greatcoat"
@@ -65,7 +75,7 @@
 	inhand_icon_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/nanotrasen_overcoat
 	name = "Nanotrasen officer's overcoat"
@@ -77,7 +87,7 @@
 	inhand_icon_state = "b_suit"
 	body_parts_covered = CHEST|GROIN|ARMS
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/nanotrasen_furred_greatcoat
 	name = "Nanotrasen officer's furred greatcoat"
@@ -91,7 +101,7 @@
 	cold_protection = CHEST|GROIN|ARMS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/nanotrasen_trenchcoat
 	name = "Nanotrasen officer's winter trenchcoat"
@@ -105,7 +115,7 @@
 	cold_protection = CHEST|GROIN|ARMS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/vest/capcarapace/nanotrasen
 	name = "Nanotrasen carapace"
@@ -116,7 +126,7 @@
 	icon_state = "nanotrasen_vest"
 	inhand_icon_state = "b_suit"
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/vest/classic_jacket
 	name = "Nanotrasen consultant's jacket"
@@ -129,7 +139,7 @@
 	cold_protection = CHEST|ARMS
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
 
 /obj/item/clothing/suit/armor/vest/classic_jacket/Initialize(mapload)
 	. = ..()
@@ -145,4 +155,4 @@
 	icon_state = "nanotrasen_webvest"
 	body_parts_covered = CHEST
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-	armor_type = /datum/armor/vest_capcarapace
+	armor_type = /datum/armor/suit_nanotrasen
