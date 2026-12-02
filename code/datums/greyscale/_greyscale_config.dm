@@ -65,9 +65,12 @@
 		stack_trace("All greyscale json configuration files should be located within 'code/datums/greyscale/json_configs/'")
 	*/ // ORIGINAL END - SKYART EDIT BEGIN:
 	var/static/regex/skyrat_gags_regex = regex("(modular_skyrat/modules/GAGS/.*json_configs/)")
+	// SPLURT EDIT ADDITION - Added recognition for the Splurt GAGS folder
+	var/static/regex/zzplurt_gags_regex = regex("(modular_zzplurt/modules/GAGS/.*json_configs/)")
+	// SPLURT EDIT ADDITION END
 	// BUBBER EDIT START - GAGS recognition
-	if(!(findtext(string_json_config, "code/datums/greyscale/json_configs/") || skyrat_gags_regex.Find(string_json_config) || findtext(string_json_config, "modular_zubbers/code/datums/greyscale/json_configs")))
-		stack_trace("All greyscale json configuration files should be located within '/greyscale/json_configs/' or 'modular_skyrat/modules/GAGS/json_configs/'.")
+	if(!(findtext(string_json_config, "code/datums/greyscale/json_configs/") || skyrat_gags_regex.Find(string_json_config) || zzplurt_gags_regex.Find(string_json_config) || findtext(string_json_config, "modular_zubbers/code/datums/greyscale/json_configs"))) // SPLURT EDIT - Added zzplurt GAGS recognition
+		stack_trace("All greyscale json configuration files should be located within '/greyscale/json_configs/', 'modular_skyrat/modules/GAGS/json_configs/' or 'modular_zzplurt/modules/GAGS/json_configs/'.")
 	// BUBBER EDIT END
 	// SKYRAT EDIT END
 	if(!icon_file)
