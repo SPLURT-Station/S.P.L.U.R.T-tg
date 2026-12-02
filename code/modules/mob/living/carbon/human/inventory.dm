@@ -195,6 +195,14 @@
 			if(glasses)
 				return
 			glasses = equipping
+			// SPLURT EDIT ADDITION - Farsighted quirk: corrective glasses cure farsighted illiteracy (ported from IrisStation #180, originally Orbstation #254)
+			// Upstream checked vision_flags/invis/lighting_cutoff here, which plain prescription glasses never set in SPLURT;
+			// corrective glasses instead carry TRAIT_NEARSIGHTED_CORRECTED in clothing_traits, so check that.
+			if(istype(equipping, /obj/item/clothing))
+				var/obj/item/clothing/equipped_clothing = equipping
+				if(TRAIT_NEARSIGHTED_CORRECTED in equipped_clothing.clothing_traits)
+					REMOVE_TRAIT(src, TRAIT_ILLITERATE, FARSIGHT_TRAIT)
+			// SPLURT EDIT ADDITION END
 			update_worn_glasses()
 		if(ITEM_SLOT_GLOVES)
 			if(gloves)
@@ -369,6 +377,10 @@
 			update_worn_gloves()
 	else if(item_dropping == glasses)
 		glasses = null
+		// SPLURT EDIT ADDITION - Farsighted quirk handling (ported from IrisStation #180, originally Orbstation #254)
+		if(HAS_TRAIT(src, TRAIT_FARSIGHT))
+			ADD_TRAIT(src, TRAIT_ILLITERATE, FARSIGHT_TRAIT)
+		// SPLURT EDIT ADDITION END
 		if(!QDELETED(src))
 			update_worn_glasses()
 	else if(item_dropping == ears)
