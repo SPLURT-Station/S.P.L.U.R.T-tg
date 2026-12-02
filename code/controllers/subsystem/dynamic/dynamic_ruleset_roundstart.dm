@@ -80,11 +80,19 @@
 	preview_antag_datum = /datum/antagonist/brother
 	pref_flag = ROLE_BROTHER
 	weight = 5
+	// Blood brothers are a co-op antagonist: this ruleset only executes when
+	// it can select at least two candidates, who start the round teamed up
+	// together as brothers instead of a lone brother converting someone later.
+	min_antag_cap = 2
 	max_antag_cap = list("denominator" = 29)
 	min_pop = 10
+/datum/dynamic_ruleset/roundstart/blood_brother/create_execute_args()
+	return list(
+		new /datum/team/brother_team(),
+	)
 
-/datum/dynamic_ruleset/roundstart/blood_brother/assign_role(datum/mind/candidate)
-	candidate.add_antag_datum(/datum/antagonist/brother)
+/datum/dynamic_ruleset/roundstart/blood_brother/assign_role(datum/mind/candidate, datum/team/brother_team/brother_team)
+	candidate.add_antag_datum(/datum/antagonist/brother, brother_team)
 
 /datum/dynamic_ruleset/roundstart/changeling
 	name = "Changelings"
