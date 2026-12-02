@@ -113,6 +113,8 @@
 		return CHASM_NOT_DROPPING
 	if(is_type_in_typecache(dropped_thing, forbidden_types) || (!isliving(dropped_thing) && !isobj(dropped_thing)))
 		return CHASM_NOT_DROPPING
+	if(dropped_thing.GetComponent(/datum/component/chasm_ledge_grab))
+		return CHASM_NOT_DROPPING // They're hanging from the ledge, not falling.
 	if(dropped_thing.throwing || (dropped_thing.movement_type & MOVETYPES_NOT_TOUCHING_GROUND))
 		return CHASM_REGISTER_SIGNALS
 	for(var/atom/thing_to_check as anything in parent)
@@ -170,6 +172,14 @@
 			fallen.adjust_brute_loss(30)
 		LAZYREMOVE(falling_atoms, falling_ref)
 		return
+
+	// Bottomless chasms give conscious players one chance to catch the ledge instead of dying instantly.
+	// See /datum/component/chasm_ledge_grab below. Chasms with a turf below keep their normal (survivable) fall.
+	if(ishuman(dropped_thing))
+		var/mob/living/carbon/human/falling_human = dropped_thing
+		if(falling_human.client && falling_human.stat == CONSCIOUS && falling_human.AddComponent(/datum/component/chasm_ledge_grab, parent))
+			LAZYREMOVE(falling_atoms, falling_ref)
+			return
 
 	// send to oblivion
 
@@ -339,3 +349,152 @@ GLOBAL_LIST_EMPTY(chasm_fallen_mobs)
 	UnregisterSignal(escapee, COMSIG_LIVING_REVIVE)
 
 #undef CHASM_TRAIT
+
+/// How long a player needs to climb out of a chasm on their own after catching the ledge.
+#define CHASM_LEDGE_SOLO_CLIMB_TIME (3 MINUTES)
+/// How long the climb takes once another player is helping the hanging player up.
+#define CHASM_LEDGE_HELPED_CLIMB_TIME (30 SECONDS)
+
+/**
+ * Chasm ledge grab, ported from the hypothermia event behaviour to normal chasms.
+ *
+ * When a conscious player falls into a bottomless chasm (one with no turf below),
+ * they catch the ledge instead of dying instantly. They then climb out on their own
+ * over [CHASM_LEDGE_SOLO_CLIMB_TIME], but the strain breaks one of their legs and
+ * 2-3 other (non-leg) bones. If another player uses an empty hand on them, the
+ * remaining climb is reduced to [CHASM_LEDGE_HELPED_CLIMB_TIME] and no bones break.
+ * Dying while hanging, or losing the ledge, drops them into the chasm as normal.
+ */
+/datum/component/chasm_ledge_grab
+	/// The chasm turf the player is hanging from.
+	var/turf/chasm_turf
+	/// Timer for finishing the climb, stopped and replaced when help arrives.
+	var/timer_id
+	/// Has another player started hauling the hanging player up?
+	var/helped = FALSE
+	/// Set once the grab is resolving (climbing out or falling in), to ignore our own movement signals.
+	var/finished = FALSE
+
+/datum/component/chasm_ledge_grab/Initialize(turf/ledge_turf)
+	if(!ishuman(parent) || !isturf(ledge_turf))
+		return COMPONENT_INCOMPATIBLE
+	chasm_turf = ledge_turf
+	if(!find_ledge_turf())
+		return COMPONENT_INCOMPATIBLE // No solid edge within reach to grab onto.
+
+/datum/component/chasm_ledge_grab/RegisterWithParent()
+	var/mob/living/carbon/human/hanging = parent
+	ADD_TRAIT(hanging, TRAIT_IMMOBILIZED, REF(src))
+	RegisterSignal(hanging, COMSIG_ATOM_ATTACK_HAND, PROC_REF(on_attack_hand))
+	RegisterSignal(hanging, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	RegisterSignal(hanging, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+	RegisterSignal(hanging, COMSIG_MOVABLE_MOVED, PROC_REF(on_moved))
+	hanging.visible_message(
+		span_boldwarning("[hanging] catches the ledge of [chasm_turf] and hangs on for dear life!"),
+		span_userdanger("You catch the ledge of the chasm! You're hanging on, but climbing out alone will take a while and wreck your body - call for help!"),
+	)
+	timer_id = addtimer(CALLBACK(src, PROC_REF(climb_out)), CHASM_LEDGE_SOLO_CLIMB_TIME, TIMER_STOPPABLE)
+
+/datum/component/chasm_ledge_grab/UnregisterFromParent()
+	if(timer_id)
+		deltimer(timer_id)
+		timer_id = null
+	if(isliving(parent))
+		REMOVE_TRAIT(parent, TRAIT_IMMOBILIZED, REF(src))
+
+/// Returns a random adjacent turf the hanging player could climb out onto, or null if there is none.
+/datum/component/chasm_ledge_grab/proc/find_ledge_turf()
+	var/list/candidates = list()
+	for(var/turf/adjacent as anything in orange(1, chasm_turf))
+		if(istype(adjacent, /turf/open/chasm) || adjacent.density)
+			continue
+		candidates += adjacent
+	return length(candidates) ? pick(candidates) : null
+
+/datum/component/chasm_ledge_grab/proc/on_examine(datum/source, mob/user, list/examine_list)
+	SIGNAL_HANDLER
+	examine_list += span_warning("[parent] is hanging from the ledge of a chasm! Use an empty hand on [parent.p_them()] to help [parent.p_them()] up and speed up the climb!")
+
+/// Another player clicked the hanging player with an empty hand: the climb drops to the helped time and breaks no bones.
+/datum/component/chasm_ledge_grab/proc/on_attack_hand(atom/source, mob/living/user)
+	SIGNAL_HANDLER
+	var/mob/living/carbon/human/hanging = parent
+	if(helped || !isliving(user) || user == hanging || user.stat != CONSCIOUS)
+		return
+	helped = TRUE
+	deltimer(timer_id)
+	timer_id = addtimer(CALLBACK(src, PROC_REF(climb_out)), CHASM_LEDGE_HELPED_CLIMB_TIME, TIMER_STOPPABLE)
+	hanging.visible_message(
+		span_notice("[user] grabs [hanging]'s arms and starts hauling [hanging.p_them()] out of the chasm!"),
+		span_notice("[user] grabs your arms and starts hauling you out of the chasm!"),
+	)
+	to_chat(user, span_notice("You start hauling [hanging] out of the chasm!"))
+	return COMPONENT_CANCEL_ATTACK_CHAIN
+
+/datum/component/chasm_ledge_grab/proc/on_death()
+	SIGNAL_HANDLER
+	INVOKE_ASYNC(src, PROC_REF(fall_in))
+
+/// If something else moves the hanging player off the chasm (rescue hook, jaunter, adminbus), the grab simply ends.
+/datum/component/chasm_ledge_grab/proc/on_moved(atom/movable/source, atom/old_loc)
+	SIGNAL_HANDLER
+	if(finished)
+		return
+	if(get_turf(parent) != chasm_turf)
+		finished = TRUE
+		qdel(src)
+
+/// The climb timer ran out: the player gets out, paying the bone price if they climbed solo.
+/datum/component/chasm_ledge_grab/proc/climb_out()
+	timer_id = null
+	var/mob/living/carbon/human/hanging = parent
+	if(QDELETED(hanging))
+		qdel(src)
+		return
+	if(hanging.stat == DEAD)
+		fall_in()
+		return
+	var/turf/ledge_turf = find_ledge_turf()
+	if(!ledge_turf)
+		fall_in()
+		return
+	finished = TRUE
+	hanging.forceMove(ledge_turf)
+	if(!helped)
+		break_bones_for_climb(hanging)
+	hanging.visible_message(
+		span_notice("[hanging] hauls [hanging.p_themselves()] out of the chasm and collapses on solid ground!"),
+		span_notice("You haul yourself out of the chasm and collapse on solid ground!"),
+	)
+	hanging.Paralyze(5 SECONDS)
+	qdel(src)
+
+/// Let go and drop into the chasm for real, through the normal chasm component.
+/datum/component/chasm_ledge_grab/proc/fall_in()
+	if(finished)
+		return
+	finished = TRUE
+	var/mob/living/carbon/human/hanging = parent
+	var/datum/component/chasm/chasm_component = chasm_turf?.GetComponent(/datum/component/chasm)
+	qdel(src)
+	chasm_component?.drop(hanging)
+
+/// Solo climbers wreck themselves hauling their body weight over the ledge: one broken leg, plus 2-3 broken non-leg bones.
+/datum/component/chasm_ledge_grab/proc/break_bones_for_climb(mob/living/carbon/human/climber)
+	var/list/legs = list()
+	var/list/others = list()
+	for(var/obj/item/bodypart/limb as anything in climber.get_bodyparts())
+		if(limb.body_zone == BODY_ZONE_L_LEG || limb.body_zone == BODY_ZONE_R_LEG)
+			legs += limb
+		else
+			others += limb
+	if(length(legs))
+		climber.cause_wound_of_type_and_severity(WOUND_BLUNT, pick(legs), WOUND_SEVERITY_CRITICAL)
+	if(length(others))
+		shuffle_inplace(others)
+		for(var/i in 1 to min(rand(2, 3), length(others)))
+			climber.cause_wound_of_type_and_severity(WOUND_BLUNT, others[i], WOUND_SEVERITY_SEVERE)
+	to_chat(climber, span_userdanger("Your bones crack under the strain as you drag yourself over the ledge!"))
+
+#undef CHASM_LEDGE_SOLO_CLIMB_TIME
+#undef CHASM_LEDGE_HELPED_CLIMB_TIME
