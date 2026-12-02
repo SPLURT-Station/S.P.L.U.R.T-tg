@@ -80,11 +80,23 @@
 	preview_antag_datum = /datum/antagonist/brother
 	pref_flag = ROLE_BROTHER
 	weight = 5
-	max_antag_cap = list("denominator" = 29)
+	// Blood brothers always spawn as a pair sharing one team, so the caps are
+	// flat numbers instead of population-scaled.
+	min_antag_cap = 2
+	max_antag_cap = 2
 	min_pop = 10
 
-/datum/dynamic_ruleset/roundstart/blood_brother/assign_role(datum/mind/candidate)
-	candidate.add_antag_datum(/datum/antagonist/brother)
+/datum/dynamic_ruleset/roundstart/blood_brother/create_execute_args()
+	var/datum/team/brother_team/team = new()
+	// Each founding brother spends a conversion slot when joining the team.
+	// Grant the team two extra slots up front so the pair keeps the standard
+	// two conversions. (A team with more than two slots also forges one extra
+	// objective, the same as a team that rolled the bonus slot.)
+	team.brothers_left += 2
+	return list(team)
+
+/datum/dynamic_ruleset/roundstart/blood_brother/assign_role(datum/mind/candidate, datum/team/brother_team/team)
+	candidate.add_antag_datum(/datum/antagonist/brother, team)
 
 /datum/dynamic_ruleset/roundstart/changeling
 	name = "Changelings"
