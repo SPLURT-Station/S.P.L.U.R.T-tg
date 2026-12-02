@@ -310,6 +310,15 @@
 			if(owner.is_nearsighted_from(EYE_DAMAGE))
 				return conditional_tooltip("Subject is nearsighted from eye damage.", "Repair surgically or use medication such as [/datum/reagent/medicine/oculine::name]. Prescription glasses will assuage the effects.", add_tooltips)
 		return "Subject is nearsighted."
+	// SPLURT EDIT ADDITION - Farsighted health analyzer text (ported from IrisStation #180, originally Orbstation #254)
+	if(HAS_TRAIT(owner, TRAIT_FARSIGHT))
+		if(scanpower >= SCANPOWER_ADVANCED)
+			if(HAS_TRAIT_FROM(owner, TRAIT_FARSIGHT, QUIRK_TRAIT))
+				return conditional_tooltip("Subject is permanently farsighted.", "Irreparable under normal circumstances. Prescription glasses will assuage the effects.", add_tooltips)
+			if(HAS_TRAIT_FROM(owner, TRAIT_FARSIGHT, GENETIC_MUTATION))
+				return conditional_tooltip("Subject is genetically farsighted.", "Use medication such as [/datum/reagent/medicine/mutadone::name]. Prescription glasses will assuage the effects.", add_tooltips)
+		return "Subject is farsighted."
+	// SPLURT EDIT ADDITION END
 	return ""
 
 /obj/item/organ/eyes/show_on_condensed_scans()
