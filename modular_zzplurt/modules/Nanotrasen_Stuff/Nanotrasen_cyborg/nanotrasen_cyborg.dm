@@ -302,6 +302,40 @@
 	name = "integrated nanotrasen fountain pen"
 	desc = "How fancy! A nanotrasen pen that you can't exactly enjoy, it's quite expensive. Like you! I think.."
 
+/obj/item/borg/paperplane_crossbow/safe
+	desc = "Be careful, don't aim for the eyes! This is a paper plane crossbow, it shoots paper planes. It's a fun toy for cyborgs, but don't get caught using it in the wrong place."
+
+/obj/item/borg/paperplane_crossbow/safe/shoot(atom/target, mob/living/user)
+	if(!COOLDOWN_FINISHED(src, shooting_cooldown))
+		return ITEM_INTERACT_BLOCKING
+	if(planes <= 0)
+		to_chat(user, span_warning("Not enough paper planes left!"))
+		return ITEM_INTERACT_BLOCKING
+	planes--
+
+	var/obj/item/paperplane/hardlight/plane_to_fire = new /obj/item/paperplane/hardlight(get_turf(src.loc))
+
+	playsound(src.loc, 'sound/machines/click.ogg', 50, TRUE)
+	plane_to_fire.throw_at(target, plane_to_fire.throw_range, plane_to_fire.throw_speed, user)
+	COOLDOWN_START(src, shooting_cooldown, shooting_delay)
+	user.visible_message(span_warning("[user] shoots a paper plane at [target]!"))
+	check_amount()
+	return ITEM_INTERACT_SUCCESS
+
+/// The fabled paper plane crossbow and its hardlight paper planes.
+/obj/item/paperplane/hardlight
+	name = "hardlight paper plane"
+	desc = "What fun! It's a paper plane made of hardlight! It's probably fine."
+	delete_on_impact = TRUE
+	/// Which color is the paper plane?
+	var/list/paper_colors = list(COLOR_CYAN, COLOR_BLUE_LIGHT, COLOR_BLUE)
+	alpha = 150 // It's hardlight, it's gotta be see-through.
+
+/obj/item/paperplane/hardlight/Initialize(mapload)
+	. = ..()
+	color = color_hex2color_matrix(pick(paper_colors))
+	alpha = initial(alpha) // It's hardlight, it's gotta be see-through.
+
 /obj/item/robot_model/iaa
 	name = "Internal Affairs"
 	basic_modules = list(
@@ -312,7 +346,7 @@
 		/obj/item/clipboard/cyborg,
 		/obj/item/borg/apparatus/bureaucratic_manipulator,
 		/obj/item/rpf,
-		/obj/item/borg/paperplane_crossbow,
+		/obj/item/borg/paperplane_crossbow/safe,
 		/obj/item/hand_labeler/cyborg,
 		/obj/item/borg/cyborghug/medical,
 		/obj/item/borg/lollipop,
@@ -321,7 +355,6 @@
 		/obj/item/weldingtool/mini,
 		/obj/item/crowbar/cyborg,
 		/obj/item/picket_sign/cyborg,
-		/obj/item/borg/stun,
 	)
 	radio_channels = list(RADIO_CHANNEL_IAA)
 	cyborg_base_icon = "valeia"
