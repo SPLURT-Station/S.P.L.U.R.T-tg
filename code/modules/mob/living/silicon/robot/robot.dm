@@ -209,7 +209,7 @@
 		return
 	if(is_iaa_cyborg_role())
 		to_chat(src, span_warning("You are not obligated to report a rogue AI, or cyborg as long as they do not break Space law or SOP."))
-		model.transform_to(/obj/item/robot_model/security)
+		model.transform_to(/obj/item/robot_model/iaa)
 		return
 	// SPLURT EDIT END
 
