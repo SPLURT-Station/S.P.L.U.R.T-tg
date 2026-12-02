@@ -389,25 +389,57 @@
 /obj/item/clothing/glasses/regular/thin
 	name = "thin prescription glasses"
 	desc = "More expensive, more fragile and much less practical, but oh so fashionable."
-	icon_state = "glasses_thin"
+	// SPLURT EDIT BEGIN - GAGSifies prescription glasses (Farsighted port from IrisStation PR #180)
+	worn_icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_thin_color"
+	greyscale_config = /datum/greyscale_config/glasses_thin_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_thin_color/worn
+	greyscale_colors = "#0d0d0d#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	// SPLURT EDIT END
 
 /obj/item/clothing/glasses/regular/jamjar
 	name = "jamjar glasses"
 	desc = "Also known as Virginity Protectors."
-	icon_state = "glasses_jamjar"
+	// SPLURT EDIT BEGIN - GAGSifies prescription glasses (Farsighted port from IrisStation PR #180)
+	worn_icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_jamjar_color"
+	greyscale_config = /datum/greyscale_config/glasses_jamjar_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_jamjar_color/worn
+	greyscale_colors = "#575757#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	// SPLURT EDIT END
 	inhand_icon_state = "glasses_jamjar"
 
 /obj/item/clothing/glasses/regular/hipster
 	name = "prescription glasses"
 	desc = "Made by Uncool. Co."
-	icon_state = "glasses_hipster"
+	// SPLURT EDIT BEGIN - GAGSifies prescription glasses (Farsighted port from IrisStation PR #180)
+	worn_icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_hipster_color"
+	greyscale_config = /datum/greyscale_config/glasses_hipster_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_hipster_color/worn
+	greyscale_colors = "#464646#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	// SPLURT EDIT END
 	inhand_icon_state = null
 
 /obj/item/clothing/glasses/regular/circle
 	name = "circle glasses"
 	desc = "Why would you wear something so controversial yet so brave?"
-	icon_state = "glasses_circle"
-	inhand_icon_state = null
+	// SPLURT EDIT BEGIN - GAGSifies prescription glasses (Farsighted port from IrisStation PR #180)
+	worn_icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_skyrat/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_circle_color"
+	greyscale_config = /datum/greyscale_config/glasses_circle_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_circle_color/worn
+	greyscale_colors = "#0d0d0d#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+	// SPLURT EDIT END
+	inhand_icon_state = "glasses_jamjar"
 
 //Here lies green glasses, so ugly they died. RIP
 
