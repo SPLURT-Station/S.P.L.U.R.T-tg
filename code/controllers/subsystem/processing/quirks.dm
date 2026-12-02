@@ -4,8 +4,8 @@
 
 // Shifted to glob so they are generated at world start instead of risking players doing preference stuff before the subsystem inits
 GLOBAL_LIST_INIT_TYPED(quirk_blacklist, /list/datum/quirk, list(
-	list(/datum/quirk/item_quirk/blindness, /datum/quirk/item_quirk/nearsighted),
-	list(/datum/quirk/item_quirk/blindness, /datum/quirk/item_quirk/scarred_eye),
+	list(/datum/quirk/item_quirk/blindness, /datum/quirk/item_quirk/farsighted, /datum/quirk/item_quirk/nearsighted), // SPLURT EDIT - Farsighted added (ported from IrisStation #180)
+	list(/datum/quirk/item_quirk/blindness, /datum/quirk/item_quirk/farsighted, /datum/quirk/item_quirk/scarred_eye), // SPLURT EDIT - Farsighted added (ported from IrisStation #180)
 	list(/datum/quirk/item_quirk/blindness, /datum/quirk/item_quirk/fluoride_stare),
 	list(/datum/quirk/item_quirk/blindness, /datum/quirk/touchy),
 	//list(/datum/quirk/jolly, /datum/quirk/depression, /datum/quirk/hypersensitive),
@@ -99,6 +99,8 @@ GLOBAL_LIST_INIT_TYPED(quirk_blacklist, /list/datum/quirk, list(
 	list(/datum/quirk/item_quirk/addict/smoker, /datum/quirk/concubus),
 	list(/datum/quirk/hemophage, /datum/quirk/item_quirk/immunodeficiency),
 	list(/datum/quirk/paraplegic, /datum/quirk/paraplegic/motorized),
+	// Farsighted would just be free points if you're already illiterate (ported from IrisStation #180, originally Orbstation #254)
+	list(/datum/quirk/item_quirk/farsighted, /datum/quirk/illiterate),
 	//SPLURT EDIT ADDITION END
 ))
 
