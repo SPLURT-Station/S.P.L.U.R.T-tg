@@ -272,6 +272,16 @@
 	desc = "Will fix you up from shaking the room."
 	remove_mutations = list(/datum/mutation/epilepsy)
 
+// SPLURT ADDITION BEGIN - Farsighted ported from Orbstation via IrisStation PR #180
+/obj/item/dnainjector/farsighted
+	name = "\improper DNA injector (Farsighted)"
+	add_mutations = list(/datum/mutation/farsighted)
+
+/obj/item/dnainjector/antifarsighted
+	name = "\improper DNA injector (Anti-Farsighted)"
+	remove_mutations = list(/datum/mutation/farsighted)
+// SPLURT ADDITION END
+
 /obj/item/dnainjector/geladikinesis
 	name = "\improper DNA injector (Geladikinesis)"
 	add_mutations = list(/datum/mutation/geladikinesis)
