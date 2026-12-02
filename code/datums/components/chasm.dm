@@ -1,9 +1,23 @@
 // Used by /turf/open/chasm and subtypes to implement the "dropping" mechanic
+
+/// How long it takes a mob hanging from a chasm ledge to climb out on their own
+#define CHASM_LEDGE_SOLO_CLIMB_TIME (3 MINUTES)
+/// How long it takes someone else to pull a hanging mob up from a chasm ledge
+#define CHASM_LEDGE_HELPED_CLIMB_TIME (30 SECONDS)
+/// Trait source for the immobilization applied while hanging from a chasm ledge
+#define CHASM_LEDGE_TRAIT "chasm_ledge_grab"
+/// Interaction key for the solo ledge climb timed action
+#define CHASM_LEDGE_CLIMB_KEY "chasm_ledge_climb"
+/// Interaction key for the assisted ledge rescue timed action
+#define CHASM_LEDGE_RESCUE_KEY "chasm_rescue"
+
 /datum/component/chasm
 	var/turf/target_turf
 	var/obj/effect/abstract/chasm_storage/storage
 	var/fall_message = "GAH! Ah... where are you?"
 	var/oblivion_message = "You stumble and stare into the abyss before you. It stares back, and you fall into the enveloping dark."
+	/// Carbon mobs currently hanging onto the ledge of this chasm instead of falling in
+	var/list/mob/living/carbon/hanging_mobs = list()
 
 	/// List of refs to falling objects -> how many levels deep we've fallen
 	var/static/list/falling_atoms
@@ -59,6 +73,11 @@
 	REMOVE_TRAIT(parent, TRAIT_AI_AVOID_TURF, REF(src))
 	storage = null
 
+/datum/component/chasm/Destroy()
+	for(var/mob/living/carbon/hanging as anything in hanging_mobs.Copy())
+		release_ledge_grip(hanging, fall = FALSE)
+	return ..()
+
 /datum/component/chasm/proc/entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
 	drop_stuff()
@@ -112,6 +131,9 @@
 	if(falling_atom && falling_atom > 30)
 		return CHASM_NOT_DROPPING
 	if(is_type_in_typecache(dropped_thing, forbidden_types) || (!isliving(dropped_thing) && !isobj(dropped_thing)))
+		return CHASM_NOT_DROPPING
+	// Mobs hanging onto the ledge don't fall in again
+	if(dropped_thing in hanging_mobs)
 		return CHASM_NOT_DROPPING
 	if(dropped_thing.throwing || (dropped_thing.movement_type & MOVETYPES_NOT_TOUCHING_GROUND))
 		return CHASM_REGISTER_SIGNALS
@@ -172,6 +194,14 @@
 		return
 
 	// send to oblivion
+
+	// Living carbon mobs catch themselves on the ledge instead of falling to their deaths.
+	// They can climb out on their own (3 minutes) or be pulled up by someone else (30 seconds).
+	if(iscarbon(dropped_thing))
+		var/mob/living/carbon/falling_carbon = dropped_thing
+		if(try_ledge_grab(falling_carbon))
+			LAZYREMOVE(falling_atoms, falling_ref)
+			return
 
 	if (isliving(dropped_thing))
 		var/mob/living/falling_mob = dropped_thing
@@ -242,6 +272,186 @@
 			fallen_mob.apply_damage(300)
 
 	LAZYREMOVE(falling_atoms, falling_ref)
+
+/// A carbon mob is about to fall into a bottomless chasm. Instead of dying instantly,
+/// they catch themselves on the ledge, breaking bones in the fall.
+/// Returns TRUE if the mob grabbed onto the ledge.
+/datum/component/chasm/proc/try_ledge_grab(mob/living/carbon/victim)
+	if(victim.stat != CONSCIOUS || (victim in hanging_mobs))
+		return FALSE
+	// Things marked for destruction in chasms (and mobs with no arms to grab with) just fall
+	if(HAS_TRAIT(victim, TRAIT_CHASM_DESTROYED))
+		return FALSE
+	// You need at least one arm to grab onto anything
+	if(!victim.get_bodypart(BODY_ZONE_L_ARM) && !victim.get_bodypart(BODY_ZONE_R_ARM))
+		return FALSE
+	hanging_mobs += victim
+	break_fall_bones(victim)
+	ADD_TRAIT(victim, TRAIT_IMMOBILIZED, CHASM_LEDGE_TRAIT)
+	RegisterSignal(victim, COMSIG_CARBON_PRE_HELP, PROC_REF(on_ledge_help_offered))
+	RegisterSignal(victim, COMSIG_LIVING_DEATH, PROC_REF(on_hanging_mob_death))
+	RegisterSignal(victim, COMSIG_ATOM_EXAMINE, PROC_REF(on_hanging_mob_examine))
+	RegisterSignal(victim, COMSIG_QDELETING, PROC_REF(on_hanging_mob_qdeleting))
+	victim.visible_message(
+		span_boldwarning("[victim] slips into [parent], but catches hold of the ledge!"),
+		span_userdanger("You slip and fall, but catch yourself on the ledge at the last moment! The impact cracks your bones..."),
+	)
+	to_chat(victim, span_warning("You are hanging onto the ledge! Hauling yourself up alone takes 3 minutes, but someone nearby can pull you up in 30 seconds if they help you."))
+	INVOKE_ASYNC(src, PROC_REF(attempt_ledge_climb), victim)
+	return TRUE
+
+/// Breaks one leg and 2-3 other non-leg bones from the impact of the fall.
+/datum/component/chasm/proc/break_fall_bones(mob/living/carbon/victim)
+	var/list/obj/item/bodypart/legs = list()
+	var/list/obj/item/bodypart/others = list()
+	for(var/obj/item/bodypart/limb as anything in victim.bodyparts)
+		if(limb.body_zone == BODY_ZONE_L_LEG || limb.body_zone == BODY_ZONE_R_LEG)
+			legs += limb
+		else if(limb.body_zone == BODY_ZONE_L_ARM || limb.body_zone == BODY_ZONE_R_ARM || limb.body_zone == BODY_ZONE_CHEST)
+			others += limb
+	if(length(legs))
+		var/obj/item/bodypart/broken_leg = pick(legs)
+		victim.cause_wound_of_type_and_severity(WOUND_BLUNT, broken_leg, pick(WOUND_SEVERITY_MODERATE, WOUND_SEVERITY_SEVERE), wound_source = "chasm fall")
+	var/bones_to_break = rand(2, 3)
+	for(var/i in 1 to bones_to_break)
+		if(!length(others))
+			break
+		var/obj/item/bodypart/limb = pick_n_take(others)
+		victim.cause_wound_of_type_and_severity(WOUND_BLUNT, limb, pick(WOUND_SEVERITY_MODERATE, WOUND_SEVERITY_SEVERE), wound_source = "chasm fall")
+
+/// Starts the solo climb for a hanging mob, retrying if interrupted until they get up, get help, or lose their grip.
+/datum/component/chasm/proc/attempt_ledge_climb(mob/living/carbon/victim)
+	if(!(victim in hanging_mobs) || QDELETED(victim))
+		return
+	if(DOING_INTERACTION(victim, CHASM_LEDGE_CLIMB_KEY))
+		return
+	while((victim in hanging_mobs) && !QDELETED(victim))
+		if(!find_ledge_exit())
+			to_chat(victim, span_warning("There's nowhere safe to climb to from here! You hold on and wait for help..."))
+			sleep(30 SECONDS)
+			continue
+		to_chat(victim, span_notice("You start hauling yourself up the ledge. This will take about 3 minutes on your own."))
+		if(!do_after(victim, CHASM_LEDGE_SOLO_CLIMB_TIME, victim, timed_action_flags = IGNORE_HELD_ITEM, extra_checks = CALLBACK(src, PROC_REF(ledge_climb_continues), victim), interaction_key = CHASM_LEDGE_CLIMB_KEY))
+			if(!(victim in hanging_mobs) || QDELETED(victim))
+				return
+			if(victim.stat != CONSCIOUS)
+				release_ledge_grip(victim, fall = TRUE)
+				return
+			to_chat(victim, span_warning("You lose your grip for a moment, but keep holding on."))
+			sleep(5 SECONDS)
+			continue
+		pull_up_from_ledge(victim, null)
+		return
+
+/// Extra checks for the solo climb: the mob must still be hanging and conscious.
+/datum/component/chasm/proc/ledge_climb_continues(mob/living/carbon/victim)
+	if(QDELETED(victim) || !(victim in hanging_mobs))
+		return FALSE
+	if(victim.stat != CONSCIOUS)
+		return FALSE
+	return TRUE
+
+/// Someone with help intent is interacting with a hanging mob: start pulling them up instead.
+/datum/component/chasm/proc/on_ledge_help_offered(mob/living/carbon/victim, mob/living/helper, datum/martial_art/helper_style)
+	SIGNAL_HANDLER
+	if(helper == victim)
+		return NONE
+	INVOKE_ASYNC(src, PROC_REF(help_ledge_climb), victim, helper)
+	return COMPONENT_BLOCK_HELP_ACT
+
+/// A nearby mob is pulling a hanging mob up. Takes 30 seconds instead of the 3 minute solo climb.
+/datum/component/chasm/proc/help_ledge_climb(mob/living/carbon/victim, mob/living/helper)
+	if(QDELETED(victim) || QDELETED(helper) || !(victim in hanging_mobs))
+		return
+	if(helper == victim)
+		return
+	if(DOING_INTERACTION_WITH_TARGET(helper, victim))
+		victim.balloon_alert(helper, "already helping!")
+		return
+	if(DOING_INTERACTION(helper, CHASM_LEDGE_RESCUE_KEY))
+		victim.balloon_alert(helper, "already helping someone!")
+		return
+	if(!helper.Adjacent(victim))
+		return
+	helper.visible_message(span_notice("[helper] reaches down and grabs [victim]'s hand, starting to pull [victim.p_them()] up!"), span_notice("You reach down and grab [victim]'s hand, starting to pull [victim.p_them()] up!"))
+	if(!do_after(helper, CHASM_LEDGE_HELPED_CLIMB_TIME, victim, extra_checks = CALLBACK(src, PROC_REF(ledge_rescue_continues), victim, helper), interaction_key = CHASM_LEDGE_RESCUE_KEY))
+		return
+	pull_up_from_ledge(victim, helper)
+
+/// Extra checks for the assisted rescue: the victim must still be hanging and alive, and the helper still adjacent.
+/datum/component/chasm/proc/ledge_rescue_continues(mob/living/carbon/victim, mob/living/helper)
+	if(QDELETED(victim) || QDELETED(helper) || !(victim in hanging_mobs))
+		return FALSE
+	if(victim.stat == DEAD)
+		return FALSE
+	if(!helper.Adjacent(victim))
+		return FALSE
+	return TRUE
+
+/// Finds a safe adjacent turf to pull a hanging mob onto. Returns null if there is none.
+/datum/component/chasm/proc/find_ledge_exit()
+	var/atom/chasm_atom = parent
+	var/list/turf/possible_exits = list()
+	for(var/turf/open/adjacent as anything in get_adjacent_open_turfs(chasm_atom))
+		if(istype(adjacent, /turf/open/chasm))
+			continue
+		if(adjacent.is_blocked_turf(exclude_mobs = TRUE))
+			continue
+		possible_exits += adjacent
+	if(!length(possible_exits))
+		return null
+	return pick(possible_exits)
+
+/// Pulls a hanging mob up onto safe ground, next to their helper if there is one.
+/datum/component/chasm/proc/pull_up_from_ledge(mob/living/carbon/victim, mob/living/helper)
+	if(!(victim in hanging_mobs) || QDELETED(victim))
+		return
+	var/turf/exit
+	if(helper && !QDELETED(helper))
+		var/turf/helper_turf = get_turf(helper)
+		if(helper_turf && !istype(helper_turf, /turf/open/chasm) && !helper_turf.is_blocked_turf(exclude_mobs = TRUE))
+			exit = helper_turf
+	if(!exit)
+		exit = find_ledge_exit()
+	if(!exit)
+		to_chat(victim, span_warning("There's nowhere safe to climb to!"))
+		if(helper)
+			victim.balloon_alert(helper, "nowhere safe to pull them to!")
+		return
+	hanging_mobs -= victim
+	UnregisterSignal(victim, list(COMSIG_CARBON_PRE_HELP, COMSIG_LIVING_DEATH, COMSIG_ATOM_EXAMINE, COMSIG_QDELETING))
+	REMOVE_TRAIT(victim, TRAIT_IMMOBILIZED, CHASM_LEDGE_TRAIT)
+	victim.forceMove(exit)
+	if(helper)
+		helper.visible_message(span_green("[helper] hauls [victim] up out of [parent]!"), span_green("You haul [victim] up out of [parent]!"))
+	else
+		victim.visible_message(span_green("[victim] climbs up out of [parent], gasping for breath!"), span_green("With a final heave, you haul yourself up out of [parent]!"))
+
+/// Releases a mob hanging from the ledge. If fall is TRUE, they drop into the chasm as normal.
+/datum/component/chasm/proc/release_ledge_grip(mob/living/carbon/victim, fall = FALSE)
+	if(!(victim in hanging_mobs))
+		return
+	hanging_mobs -= victim
+	UnregisterSignal(victim, list(COMSIG_CARBON_PRE_HELP, COMSIG_LIVING_DEATH, COMSIG_ATOM_EXAMINE, COMSIG_QDELETING))
+	REMOVE_TRAIT(victim, TRAIT_IMMOBILIZED, CHASM_LEDGE_TRAIT)
+	if(fall)
+		drop_stuff(victim)
+
+/// If a hanging mob dies, their grip loosens and they fall in.
+/datum/component/chasm/proc/on_hanging_mob_death(mob/living/carbon/victim)
+	SIGNAL_HANDLER
+	victim.visible_message(span_boldwarning("[victim]'s grip loosens as [victim.p_they()] go limp..."))
+	release_ledge_grip(victim, fall = TRUE)
+
+/datum/component/chasm/proc/on_hanging_mob_qdeleting(mob/living/carbon/victim)
+	SIGNAL_HANDLER
+	hanging_mobs -= victim
+
+/// Lets everyone examining a hanging mob know they need help.
+/datum/component/chasm/proc/on_hanging_mob_examine(datum/source, mob/user, list/examine_text)
+	SIGNAL_HANDLER
+	var/mob/living/carbon/victim = source
+	examine_text += span_warning("[victim] is hanging onto the ledge of [parent], barely holding on!")
 
 /**
  * Called when something has left the chasm depths storage.
@@ -339,3 +549,8 @@ GLOBAL_LIST_EMPTY(chasm_fallen_mobs)
 	UnregisterSignal(escapee, COMSIG_LIVING_REVIVE)
 
 #undef CHASM_TRAIT
+#undef CHASM_LEDGE_SOLO_CLIMB_TIME
+#undef CHASM_LEDGE_HELPED_CLIMB_TIME
+#undef CHASM_LEDGE_TRAIT
+#undef CHASM_LEDGE_CLIMB_KEY
+#undef CHASM_LEDGE_RESCUE_KEY
