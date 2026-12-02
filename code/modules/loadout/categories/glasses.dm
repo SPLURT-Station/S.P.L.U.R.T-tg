@@ -66,3 +66,21 @@
 /datum/loadout_item/glasses/monocle
 	name = "Monocle"
 	item_path = /obj/item/clothing/glasses/monocle
+
+// SPLURT ADDITION BEGIN - Farsighted port from IrisStation PR #180: transparent prescription glasses
+/datum/loadout_item/glasses/thin
+	name = "Thin Prescription Glasses"
+	item_path = /obj/item/clothing/glasses/regular/thin
+
+/datum/loadout_item/glasses/regular/transparent
+	name = "Transparent Glasses"
+	item_path = /obj/item/clothing/glasses/regular/transparent
+
+/datum/loadout_item/glasses/circle_glasses/transparent
+	name = "Transparent Circle Glasses"
+	item_path = /obj/item/clothing/glasses/regular/circle/transparent
+
+/datum/loadout_item/glasses/thin/transparent
+	name = "Transparent Thin Glasses"
+	item_path = /obj/item/clothing/glasses/regular/thin/transparent
+// SPLURT ADDITION END
