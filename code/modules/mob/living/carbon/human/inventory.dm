@@ -195,6 +195,9 @@
 			if(glasses)
 				return
 			glasses = equipping
+			var/obj/item/clothing/glasses/new_glasses = equipping
+			if(new_glasses && (TRAIT_NEARSIGHTED_CORRECTED in new_glasses.clothing_traits)) // SPLURT EDIT ADDITION - Farsighted port: prescription glasses counter farsightedness
+				REMOVE_TRAIT(src, TRAIT_ILLITERATE, FARSIGHT_TRAIT)
 			update_worn_glasses()
 		if(ITEM_SLOT_GLOVES)
 			if(gloves)
@@ -369,6 +372,9 @@
 			update_worn_gloves()
 	else if(item_dropping == glasses)
 		glasses = null
+		var/obj/item/clothing/glasses/old_glasses = item_dropping // SPLURT EDIT ADDITION - Farsighted port
+		if(old_glasses && (TRAIT_NEARSIGHTED_CORRECTED in old_glasses.clothing_traits) && HAS_TRAIT(src, TRAIT_FARSIGHT))
+			ADD_TRAIT(src, TRAIT_ILLITERATE, FARSIGHT_TRAIT)
 		if(!QDELETED(src))
 			update_worn_glasses()
 	else if(item_dropping == ears)
