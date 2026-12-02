@@ -47,7 +47,11 @@
 
 /obj/item/circuit_component/keyboard_shell/proc/use_keyboard(mob/user)
 	if(HAS_TRAIT(user, TRAIT_ILLITERATE))
-		to_chat(user, span_warning("You start mashing keys at random!"))
+		// SPLURT EDIT - Alternate message for the Farsighted quirk (ported from IrisStation #180, originally Orbstation #254)
+		if(HAS_TRAIT_FROM(user, TRAIT_ILLITERATE, FARSIGHT_TRAIT))
+			to_chat(user, span_warning("You can't make out the words on the screen, so you start mashing keys at random!"))
+		else
+			to_chat(user, span_warning("You start mashing keys at random!"))
 		return
 
 	var/message = tgui_input_text(user, "Input your text", "Keyboard", max_length = MAX_MESSAGE_LEN)
