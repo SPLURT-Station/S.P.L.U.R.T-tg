@@ -208,3 +208,22 @@
 	if(..())
 		return
 	REMOVE_TRAIT(owner, TRAIT_NIGHT_VISION, GENETIC_MUTATION)
+
+// SPLURT ADDITION BEGIN - Farsighted ported from Orbstation via IrisStation PR #180
+/datum/mutation/farsighted
+	name = "Far Sightedness"
+	desc = "The holder of this mutation can't read without glasses."
+	quality = MINOR_NEGATIVE
+	text_gain_indication = span_danger("Things close to you start looking blurry.")
+	text_lose_indication = span_notice("You start seeing nearby things normally again.")
+
+/datum/mutation/farsighted/on_acquiring(mob/living/carbon/human/owner)
+	if(..())
+		return
+	owner.become_farsighted(GENETIC_MUTATION)
+
+/datum/mutation/farsighted/on_losing(mob/living/carbon/human/owner)
+	if(..())
+		return
+	owner.cure_farsighted(GENETIC_MUTATION)
+// SPLURT ADDITION END
