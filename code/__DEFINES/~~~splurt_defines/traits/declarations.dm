@@ -81,6 +81,9 @@
 #define TRAIT_VACUUM_RESISTANCE_FATIGUE "vacuum_resist_fatigue"
 /// Trait for quirk: Hypersexual
 #define TRAIT_HYPERSEXUAL		"hypersexual"
+/// Trait for quirk: Farsighted (ported from IrisStation #180, originally Orbstation #254)
+/// Makes you illiterate while not wearing glasses
+#define TRAIT_FARSIGHT "farsighted"
 
 ///
 // Mob Traits
