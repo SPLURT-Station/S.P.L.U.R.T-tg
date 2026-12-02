@@ -68,6 +68,48 @@
 	icon = 'modular_skyrat/master_files/icons/obj/clothing/glasses.dmi'
 	icon_state = "thiefmask"
 
+//SPLURT EDIT ADDITION START - GAGS prescription glasses variants (ported from IrisStation #180)
+
+// GAGS variant of base prescription glasses, so we don't fuck up everything else
+/obj/item/clothing/glasses/regular/color
+	worn_icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_regular_color"
+	greyscale_config = /datum/greyscale_config/glasses_regular_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_regular_color/worn
+	greyscale_colors = "#0d0d0d#FFFFFF"
+	flags_1 = IS_PLAYER_COLORABLE_1
+
+// transparent variety of three prescription glasses
+/obj/item/clothing/glasses/regular/transparent
+	worn_icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_transparent_regular_color"
+	greyscale_config = /datum/greyscale_config/glasses_transparent_regular_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_transparent_regular_color/worn
+	greyscale_colors = "#0d0d0d#9CCBFB"
+	flags_1 = IS_PLAYER_COLORABLE_1
+
+/obj/item/clothing/glasses/regular/circle/transparent
+	worn_icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_transparent_circle_color"
+	greyscale_config = /datum/greyscale_config/glasses_transparent_circle_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_transparent_circle_color/worn
+	greyscale_colors = "#0d0d0d#9CCBFB"
+	flags_1 = IS_PLAYER_COLORABLE_1
+
+/obj/item/clothing/glasses/regular/thin/transparent
+	worn_icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses_worn.dmi'
+	icon = 'modular_zzplurt/modules/GAGS/icons/glasses/glasses.dmi'
+	icon_state = "glasses_transparent_thin_color"
+	greyscale_config = /datum/greyscale_config/glasses_transparent_thin_color
+	greyscale_config_worn = /datum/greyscale_config/glasses_transparent_thin_color/worn
+	greyscale_colors = "#0d0d0d#9CCBFB"
+	flags_1 = IS_PLAYER_COLORABLE_1
+
+//SPLURT EDIT ADDITION END
+
 ///GOGGLES
 /obj/item/clothing/glasses/biker
 	name = "biker goggles"
