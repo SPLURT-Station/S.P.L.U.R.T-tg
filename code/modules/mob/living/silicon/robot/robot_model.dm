@@ -101,6 +101,7 @@
 		var/obj/item/stack/sheet_module = added_module
 		if(ispath(sheet_module.source, /datum/robot_energy_storage))
 			sheet_module.source = get_or_create_estorage(sheet_module.source)
+			LAZYADD(sheet_module.source.linked_modules, sheet_module)
 
 		if(istype(sheet_module.source))
 			sheet_module.cost = max(sheet_module.cost, 1) // Must not cost 0 to prevent div/0 errors.
@@ -337,7 +338,7 @@
 
 /obj/item/robot_model/proc/do_transform_delay()
 	var/mob/living/silicon/robot/cyborg = loc
-	do_smoke(1, 2, src, get_turf(src), /obj/effect/particle_effect/fluid/smoke) // SPLURT EDIT - CYBORGS - Some modules have no transformation animation and we need to hide that
+	do_smoke(1, src, get_turf(src), /obj/effect/particle_effect/fluid/smoke) // SPLURT EDIT - CYBORGS - Some modules have no transformation animation and we need to hide that
 	sleep(0.1 SECONDS)
 	// flick("[cyborg_base_icon]_transform", cyborg) // SPLURT EDIT - CYBORGS
 	ADD_TRAIT(cyborg, TRAIT_NO_TRANSFORM, REF(src))
@@ -364,6 +365,7 @@
 	REMOVE_TRAIT(cyborg, TRAIT_NO_TRANSFORM, REF(src))
 	cyborg.updatehealth()
 	cyborg.update_icons()
+	cyborg.update_size_pref() // SPLURT EDIT - Cyborg size pref
 	cyborg.notify_ai(AI_NOTIFICATION_NEW_MODEL)
 	SSblackbox.record_feedback("tally", "cyborg_modules", 1, cyborg.model)
 
@@ -1132,6 +1134,8 @@
 	var/energy
 	///Whether this resource should refill from the aether inside a charging station.
 	var/renewable = TRUE
+	///Lazylist of all modules linked to this energy storage, so using one will update all.
+	var/list/obj/item/stack/linked_modules
 
 /datum/robot_energy_storage/New(obj/item/robot_model/model)
 	energy = max_energy
@@ -1139,6 +1143,10 @@
 		model.storages |= src
 		RegisterSignal(model.robot, COMSIG_MOB_GET_STATUS_TAB_ITEMS, PROC_REF(get_status_tab_item))
 		RegisterSignal(model, COMSIG_QDELETING, PROC_REF(unregister_from_model))
+
+/datum/robot_energy_storage/Destroy(force)
+	LAZYCLEARLIST(linked_modules)
+	return ..()
 
 /datum/robot_energy_storage/proc/unregister_from_model(obj/item/robot_model/model)
 	SIGNAL_HANDLER
@@ -1161,6 +1169,8 @@
 
 /datum/robot_energy_storage/proc/add_charge(amount)
 	energy = min(energy + amount, max_energy)
+	for(var/obj/item/stack/modules as anything in linked_modules)
+		modules.update_appearance(UPDATE_NAME)
 
 /datum/robot_energy_storage/material
 	name = "generic material storage"

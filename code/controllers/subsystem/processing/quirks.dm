@@ -98,6 +98,7 @@ GLOBAL_LIST_INIT_TYPED(quirk_blacklist, /list/datum/quirk, list(
 	list(/datum/quirk/item_quirk/addict/junkie, /datum/quirk/concubus),
 	list(/datum/quirk/item_quirk/addict/smoker, /datum/quirk/concubus),
 	list(/datum/quirk/hemophage, /datum/quirk/item_quirk/immunodeficiency),
+	list(/datum/quirk/paraplegic, /datum/quirk/paraplegic/motorized),
 	//SPLURT EDIT ADDITION END
 ))
 
@@ -276,9 +277,6 @@ PROCESSING_SUBSYSTEM_DEF(quirks)
 	for (var/quirk_name in quirks)
 		var/datum/quirk/quirk = all_quirks[quirk_name]
 		if (isnull(quirk))
-			continue
-
-		if ((initial(quirk.quirk_flags) & QUIRK_MOODLET_BASED) && CONFIG_GET(flag/disable_human_mood))
 			continue
 
 		var/blacklisted = FALSE
