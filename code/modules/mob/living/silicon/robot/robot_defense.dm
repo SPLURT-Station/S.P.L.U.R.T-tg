@@ -481,6 +481,11 @@ GLOBAL_LIST_INIT(blacklisted_borg_hats, typecacheof(list( //Hats that don't real
 /mob/living/silicon/robot/ex_act(severity, target)
 	switch(severity)
 		if(EXPLODE_DEVASTATE)
+			//SPLURT EDIT ADDITION BEGIN - Mining cyborg recovery
+			var/obj/item/robot_model/miner/mining_model = model
+			if(istype(mining_model))
+				mining_model.eject_mining_salvage()
+			//SPLURT EDIT ADDITION END
 			investigate_log("has been gibbed by an explosion.", INVESTIGATE_DEATHS)
 			gib(DROP_ALL_REMAINS)
 			return TRUE
