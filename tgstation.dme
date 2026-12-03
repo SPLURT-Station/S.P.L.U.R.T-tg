@@ -10924,6 +10924,7 @@
 #include "modular_zzplurt\code\game\area\areas\station\commons\areas.dm"
 #include "modular_zzplurt\code\game\area\areas\station\medical\areas.dm"
 #include "modular_zzplurt\code\game\area\areas\station\service\areas.dm"
+#include "modular_zzplurt\code\game\area\areas\station\security\areas.dm"
 #include "modular_zzplurt\code\game\area\areas\station\cargo\areas.dm"
 #include "modular_zzplurt\code\game\area\areas\centcom.dm"
 #include "modular_zzplurt\code\game\area\areas\ruins\allamericandiner.dm"
@@ -11012,7 +11013,7 @@
 #include "modular_zzplurt\code\game\objects\structures\plaques\static_plaques.dm"
 #include "modular_zzplurt\code\game\turf\closed\indestructible.dm"
 #include "modular_zzplurt\code\game\turf\open\floor\catwalk.dm"
-//#include "modular_zzplurt\code\game\turf\open\floor\circuit.dm" leave be for now until i can fix this
+#include "modular_zzplurt\code\game\turf\open\floor\circuit.dm"
 #include "modular_zzplurt\code\game\turf\open\floor\wood_floor.dm"
 #include "modular_zzplurt\code\modules\admin\admin_ticket_stats_panel.dm"
 #include "modular_zzplurt\code\modules\admin\chat_commands.dm"

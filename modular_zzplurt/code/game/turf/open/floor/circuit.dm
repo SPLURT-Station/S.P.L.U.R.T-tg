@@ -1,6 +1,10 @@
 /turf/open/floor/circuit/pool
-    name = "bitrunner pod coolant bay"
+	name = "bitrunner pod coolant bay"
 	floor_tile = /obj/item/stack/tile/circuit/pool
+	icon = 'icons/turf/floors.dmi'
+	icon_state = "bcircuit"
+	base_icon_state = "bcircuit"
+	light_color = LIGHT_COLOR_BABY_BLUE
 	liquid_height = -30
 	turf_height= -30
 
