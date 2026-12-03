@@ -131,6 +131,165 @@ Include test notes and other testing related details as mentioned previously.
 
 Also for any player facing changes, please include a changelog with any relevant changelog types and items that were modified in the PR.
 
+
+## TypeScript
+```typescript
+interface Bounty {
+  id: number;
+  description: string;
+  reason: string;
+  results: string[];
+  suggestedBy: string;
+  suggestedAt: Date;
+}
+
+interface SuggestedBy {
+  id: number;
+  username: string;
+  avatarUrl: string;
+}
+
+interface Results {
+  type: string;
+  count: number;
+}
+
+interface SuggestedByData {
+  id: number;
+  username: string;
+  avatarUrl: string;
+  suggestedAt: Date;
+}
+
+interface SuggestedByList {
+  suggestedBy: SuggestedByData[];
+}
+
+interface BountyData {
+  id: number;
+  description: string;
+  reason: string;
+  results: Results[];
+  suggestedBy: SuggestedByList;
+  suggestedAt: Date;
+}
+
+interface BountyList {
+  bounty: BountyData[];
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByData[];
+}
+
+interface ResultsList {
+  results: Results[];
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByList;
+}
+
+interface BountyListData {
+  bounty: BountyData[];
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByList;
+}
+
+interface ResultsListData {
+  results: ResultsList;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface ResultsListData {
+  results: ResultsListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface ResultsListData {
+  results: ResultsListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface ResultsListData {
+  results: ResultsListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface ResultsListData {
+  results: ResultsListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface ResultsListData {
+  results: ResultsListData;
+}
+
+interface SuggestedByListData {
+  suggestedBy: SuggestedByListData;
+}
+
+interface BountyListData {
+  bounty: BountyListData;
+}
+
 ## LICENSE
 
 All code after [commit 333c566b88108de218d882840e61928a9b759d8f on 2014/12/31 at 4:38 PM PST](https://github.com/tgstation/tgstation/commit/333c566b88108de218d882840e61928a9b759d8f) is licensed under [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html).
