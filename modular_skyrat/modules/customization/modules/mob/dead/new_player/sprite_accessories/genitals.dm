@@ -220,6 +220,7 @@
 	associated_organ_slot = ORGAN_SLOT_VAGINA
 	key = ORGAN_SLOT_VAGINA
 	always_color_customizable = TRUE
+	color_src = USE_ONE_COLOR
 	default_color = "#FFCCCC"
 	relevent_layers = list(EXTERNAL_FRONT)
 	var/alt_aroused = TRUE
