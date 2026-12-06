@@ -83,7 +83,7 @@
 //Shrinchem reaction
 /datum/chemical_reaction/shrinkchem
 	results = list(/datum/reagent/shrinkchem = 0.25)
-	required_reagents = list(/datum/reagent/sizechem = 0.15, /datum/reagent/consumable/frostoil = 0.15, /datum/reagent/drug = 0.30)
+	required_reagents = list(/datum/reagent/sizechem = 0.15, /datum/reagent/consumable/frostoil = 0.15, /datum/reagent/drug/aphrodisiac/crocin = 0.30)
 	required_temp = 1
 	mix_message = "the reaction appears to shrink!"
 	optimal_temp = 150
