@@ -227,6 +227,7 @@
 	// SPLUT EDIT CHANGE - announcer preferences
 	// I'm 100% sure this is very shitty but it works thanks
 
+	var/datum/callback/should_play_sound_callback = astype(should_play_sound)
 	var/no_preferred_override = FALSE
 	for(var/datum/station_trait/trait in SSstation.station_traits)
 		// there is a trait we don't want
@@ -269,7 +270,7 @@
 
 		var/sound_to_play = !isnull(computed_sound) ? computed_sound : 'sound/announcer/notice/notice2.ogg'
 
-		if(target.client?.prefs.read_preference(/datum/preference/toggle/sound_announcements))
+		if(should_play_sound && (!should_play_sound_callback || should_play_sound_callback.Invoke(target)) && target.client?.prefs.read_preference(/datum/preference/toggle/sound_announcements))
 			var/area/A = get_area(target)
 			if(is_type_in_typecache(A, quiet_areas)) //These areas don't hear it as loudly
 				target.playsound_local(get_turf(target), sound_to_play, 30, FALSE)

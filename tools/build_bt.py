@@ -63,8 +63,10 @@ def parse_defines(repo_root: Path) -> dict:
 
     pending: list[tuple[str, str]] = []
     seen_names: set[str] = set(defines)
-    defines_dir = repo_root / 'code'
-    for fpath in sorted(defines_dir.rglob('*.dm')):
+    # SPLURT EDIT CHANGE BEGIN - modular_zvents trees use their own defines - ORIGINAL: defines_dir = repo_root / 'code'
+    define_files = sorted((repo_root / 'code').rglob('*.dm')) + sorted((repo_root / 'modular_zvents').rglob('*.dm'))
+    for fpath in define_files:
+    # SPLURT EDIT CHANGE END
         for line in fpath.read_text(encoding='utf-8', errors='ignore').splitlines():
             line = line.strip()
             if not line.startswith('#define '):
@@ -267,8 +269,9 @@ def main() -> int:
         repo_root / 'code',
         # BUBBER EDIT BEGIN
         repo_root / 'modular_skyrat',
-        repo_root / 'modular_zubbers'
+        repo_root / 'modular_zubbers',
         # BUBBER EDIT END
+        repo_root / 'modular_zvents', # SPLURT EDIT ADDITION
     ]
 
     for code_dir in code_dirs:

@@ -115,6 +115,14 @@
 			"name": "Launch OpenDream (requires extension, 64 bit rustg, and an SS14 account)",
 			"preLaunchTask": "OpenDream: compile ${command:CurrentDME}",
 			"json_path": "${workspaceFolder}/${command:CurrentJson}"
-		}
+		},
+		{
+			"type": "auxtools",
+			"request": "launch",
+			"name": "Auxtools Launch dreamdaemon (map testing)",
+			"preLaunchTask": "Build All (map testing)",
+			"dmb": "${workspaceFolder}/${command:dreammaker.getFilenameDmb}",
+			"server": "dreamdaemon",
+		},
 	]
 }
