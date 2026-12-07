@@ -71,7 +71,6 @@
 	multiple_sprite_use_base = TRUE
 	caliber = CALIBER_460ROWLAND
 	max_ammo = 10
-	multitype = FALSE
 
 /obj/item/ammo_box/magazine/m45a5/ap
 	name = "\improper M45A5 pistol magazine (.460 Rowland AP)"
@@ -90,7 +89,6 @@
 	multiple_sprite_use_base = TRUE
 	caliber = CALIBER_9X19MM
 	max_ammo = 12
-	multitype = FALSE
 
 // MP-S5 VIG CASINGS
 
