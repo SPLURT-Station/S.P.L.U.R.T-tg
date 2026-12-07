@@ -889,7 +889,7 @@
 
 /datum/bt_node/ai_behavior/mahoroacha_tactics/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/datum/ai_controller/basic_controller/mahoroacha/roach_controller = controller
-	roach_controller.consider_tactics()
+	INVOKE_ASYNC(roach_controller, TYPE_PROC_REF(/datum/ai_controller/basic_controller/mahoroacha, consider_tactics))
 	return AI_BEHAVIOR_DELAY
 
 /// Use the native obstruction attack on doors/windows and the gorilla element on ordinary walls.
