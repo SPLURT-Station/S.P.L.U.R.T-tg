@@ -375,7 +375,7 @@
 	armour_penetration = 30
 	speed = 1.6
 	stamina = 0
-=======
+
 // M45A5 PROJECTILES
 
 /obj/projectile/bullet/c460rowland
