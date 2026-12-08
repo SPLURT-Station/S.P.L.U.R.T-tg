@@ -131,12 +131,6 @@
 	projectile_type = /obj/projectile/bullet/c9x17mm/ht
 	advanced_print_req = TRUE
 
-
-	name = "9x17mm rubber bullet casing"
-	desc = "A 9x17mm bullet casing. This less than lethal round sure hurts to get shot by, but causes little physical harm."
-	projectile_type = /obj/projectile/bullet/c9x17mm/rubber
-	harmful = FALSE
-
 // M45A5 CASINGS
 
 /obj/item/ammo_casing/c460rowland
