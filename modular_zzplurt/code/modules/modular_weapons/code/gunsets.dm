@@ -7,6 +7,8 @@
 	new /obj/item/gun/ballistic/automatic/mps5(src)
 	new /obj/item/ammo_box/magazine/mps5(src)
 	new /obj/item/ammo_box/magazine/mps5(src)
+	new /obj/item/ammo_box/magazine/mps5(src)
+	new /obj/item/storage/pouch/ammo(src)
 
 /obj/item/storage/toolbox/guncase/skyrat/pistol/ntusp
 	icon = 'modular_zzplurt/icons/obj/weapons/sec_haul/gun_case.dmi'
