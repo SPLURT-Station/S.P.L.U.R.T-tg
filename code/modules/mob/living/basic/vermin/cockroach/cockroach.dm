@@ -198,7 +198,7 @@
 		AddComponent(/datum/component/ranged_mob_full_auto)
 
 /mob/living/basic/cockroach/glockroach/set_pet_commands()
-	minion_commands = GLOB.glockroach_minion_commands
+	minion_commands = GLOB.glockroach_minion_commands // SPLURT EDIT - Use glob list instead of static for dcs_check_list_arguments test
 
 /mob/living/basic/cockroach/glockroach/gang
 	name = "gangroach"

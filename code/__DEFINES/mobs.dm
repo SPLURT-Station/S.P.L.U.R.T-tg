@@ -1182,7 +1182,7 @@ GLOBAL_LIST_INIT(regal_rat_minion_commands, list(
 	/datum/pet_command/attack/mouse
 ))
 
-/// Shared command list for glockroach and laseroach minions.
+/// SPLURT EDIT BEGIN - Shared command list for glockroach and laseroach minions.
 GLOBAL_LIST_INIT(glockroach_minion_commands, list(
 	/datum/pet_command/idle,
 	/datum/pet_command/free,
@@ -1190,6 +1190,7 @@ GLOBAL_LIST_INIT(glockroach_minion_commands, list(
 	/datum/pet_command/follow,
 	/datum/pet_command/attack/glockroach
 ))
+/// SPLURT EDIT END
 
 /// Checks if the mob is unconscious (or in other words, has [TRAIT_KNOCKEDOUT]) - note dead mobs are considered unconscious
 #define IS_UNCONSCIOUS(mob) (HAS_TRAIT(mob, TRAIT_KNOCKEDOUT))
