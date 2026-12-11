@@ -430,8 +430,8 @@
 	toysay = "Squish!"
 
 /obj/item/toy/starwand
-	name = ""
-	desc = ""
+	name = "Star Rod"
+	desc = "An authentic magical wand from the now defunct Wizard Federation! Although old and seemingly inert, you have a strange urge to beat up giant rotund penguins with it. Just make sure not to poke your eyes out with the pointy ends!"
 	icon = 'modular_zzplurt/icons/obj/toys/toy.dmi'
 	icon_state = "starwand"
 	inhand_icon_state = "starwand"
