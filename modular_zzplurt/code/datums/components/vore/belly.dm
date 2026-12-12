@@ -1,3 +1,8 @@
+/// Units of formaldehyde given to prey that die inside a vore belly
+#define VORE_DEATH_FORMALDEHYDE_UNITS 5
+/// How long the formaldehyde keeps the prey's organs from decaying before it wears off
+#define VORE_DEATH_FORMALDEHYDE_DURATION 2 MINUTES
+
 /obj/vore_belly
 	var/list/message_timers = list() // Per-prey message cooldowns for digest modes
 
@@ -10,6 +15,50 @@
 /obj/vore_belly/process(seconds_per_tick)
 	. = ..()
 	handle_autotransfer(seconds_per_tick)
+
+/obj/vore_belly/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
+	. = ..()
+	if(isliving(arrived))
+		RegisterSignal(arrived, COMSIG_LIVING_DEATH, PROC_REF(on_prey_death))
+
+/obj/vore_belly/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(isliving(gone))
+		UnregisterSignal(gone, COMSIG_LIVING_DEATH)
+
+/// Prey that die inside this belly get a small dose of formaldehyde,
+/// so their organs don't rot away while the scene carries on. It wears off
+/// after a couple of minutes so organ decay resumes instead of stalling forever.
+/obj/vore_belly/proc/on_prey_death(mob/living/prey)
+	SIGNAL_HANDLER
+	if(!isliving(prey) || QDELETED(prey) || prey.loc != src || !prey.reagents)
+		return
+	var/datum/reagents/holder = prey.reagents
+	var/injected = holder.add_reagent(/datum/reagent/toxin/formaldehyde, VORE_DEATH_FORMALDEHYDE_UNITS)
+	if(injected <= 0)
+		return
+	// Keep a handle on the exact reagent instance that received the dose, so the
+	// cleanup below can never touch formaldehyde other systems add later.
+	var/datum/reagent/toxin/formaldehyde/dose = holder.has_reagent(/datum/reagent/toxin/formaldehyde)
+	if(!dose)
+		return
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(vore_expire_formaldehyde_dose), holder, dose, injected), VORE_DEATH_FORMALDEHYDE_DURATION)
+
+/// Lifts the organ-preserving formaldehyde dose injected on vore death once its window ends.
+/// Only the reagent instance that received the dose is drained, and never more than was
+/// injected: if another system already removed it (destroying the instance once empty),
+/// any formaldehyde added afterwards lives in a separate instance and is left alone.
+/proc/vore_expire_formaldehyde_dose(datum/reagents/holder, datum/reagent/toxin/formaldehyde/dose, injected_amount)
+	if(QDELETED(holder) || QDELETED(dose))
+		return
+	var/list/held_reagents = holder.reagent_list
+	if(!held_reagents || !(dose in held_reagents))
+		return
+	var/amount_left = min(dose.volume, injected_amount)
+	if(amount_left <= 0)
+		return
+	dose.volume -= amount_left
+	holder.update_total()
 
 /obj/vore_belly/ui_data(mob/user)
 	. = ..()
@@ -106,3 +155,6 @@
 				var/mob/M = prey
 				M.clear_fullscreen("vore", FALSE)
 				autotransfer_target.show_fullscreen(M)
+
+#undef VORE_DEATH_FORMALDEHYDE_UNITS
+#undef VORE_DEATH_FORMALDEHYDE_DURATION
