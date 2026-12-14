@@ -1,7 +1,7 @@
 //Pistol as in anything that is compact and fired one handed
 /obj/item/gun/ballistic/revolver/protector_revolver
 
-	desc = "The Protector was designed to be a compact backup gun for NT law enforcement. Features a built in light and carefully polished action to ensure functionality no matter the environment, chambered in the same NT issue 9mm Murphy to maintain ammo compatibility. Security pistol magazines can be notched onto the cylinder for easy reloading. Somehow, somewhy. You felt like you made a promise to someone important" //The Signalis Reference must remains untouched.
+	desc = "Designed as a heavier-hitting sidearm as an option for NT law enforcement, issued in limited numbers and speedloader for these are hard to comeby, and usually purchased. Features a built-in light. Somehow, somewhy. You felt like you made a promise to someone important" //The Signalis Reference must remains untouched.
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
 	fire_delay = 8 //Because with the rework its actually pretty dangerous now. This is equal to a shotgun fire delay, which is a pretty close analogue to what we're working with
 	icon_state = "rhino" //Sorry Niim but the signalis reference must not be forgotten
