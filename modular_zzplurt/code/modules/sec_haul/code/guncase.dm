@@ -47,7 +47,7 @@
 
 		options = list(
 			"Ladon 9x17mm Handgun" = ladon_option,
-			"Protector .40 Revolver" = protector_option,
+			"Protector .45 Revolver" = protector_option,
 			"Laser Pistol" = lasgun_option,
 			"NT .22 Hardlight Ammo Pack" = ntsp_option,
 		)
