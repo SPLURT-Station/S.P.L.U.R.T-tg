@@ -29,7 +29,7 @@
 	unlocked_designs -= /datum/design/m9mm_sec
 
 /datum/tech_node/syndicate_basic/New()
-	.=..()
+	. = ..()
 	unlocked_designs += list(
 		/datum/design/rt45c_hv,
 		/datum/design/rt45c,
