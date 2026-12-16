@@ -256,7 +256,7 @@
 	name = "pistol magazine (9x17mm)"
 	ammo_type = /obj/item/ammo_casing/c9x17mm
 	caliber = CALIBER_9X17MM
-	max_ammo = 16
+	max_ammo = 18
 	multitype = FALSE
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballisticmags.dmi'
 	base_icon_state = "hpistol"
@@ -296,7 +296,7 @@
 	name = "pistol magazine (9x17mm Holo Targetting)"
 	desc = "Contains specialised holo-targetting round that burns on impact.  With a small charge inside that sparks on ejection, this one has less room for ammo and a lethal velocity to it's ejections."
 	ammo_type = /obj/item/ammo_casing/c9x17mm/holo_targetting
-	max_ammo = 12
+	max_ammo = 14
 	base_icon_state = "hpistol_ht"
 	murphy_eject_sound = 'sound/items/weapons/gun/general/rocket_launch.ogg'
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballisticmags.dmi'
