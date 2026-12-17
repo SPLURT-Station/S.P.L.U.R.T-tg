@@ -56,6 +56,13 @@
 /datum/preference/numeric/pregnancy/chance/create_default_value()
 	return PREGNANCY_CHANCE_DEFAULT
 
+/// Controls whether this character can impregnate or become pregnant.
+/datum/preference/toggle/pregnancy/fertility
+	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
+	savefile_identifier = PREFERENCE_CHARACTER
+	savefile_key = "pregnancy_fertility"
+	default_value = TRUE
+
 /// Pregnancy duration in minutes
 /datum/preference/numeric/pregnancy/duration
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
