@@ -12621,7 +12621,7 @@
 	pixel_y = 3;
 	pixel_x = -5
 	},
-/obj/item/folder/blue{
+/obj/item/folder/nanotrasen{
 	pixel_y = 2;
 	pixel_x = -4
 	},
@@ -14537,7 +14537,7 @@
 "fvV" = (
 /obj/machinery/airalarm/directional/north,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
-/turf/open/floor/carpet/executive,
+/turf/open/floor/carpet/cyan,
 /area/station/command/heads_quarters/nt_rep)
 "fwa" = (
 /turf/closed/wall,
@@ -16948,7 +16948,7 @@
 /obj/item/radio/intercom/directional/north,
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
 /obj/machinery/light/warm/directional/north,
-/turf/open/floor/carpet/executive,
+/turf/open/floor/carpet/cyan,
 /area/station/command/heads_quarters/nt_rep)
 "gsH" = (
 /obj/machinery/netpod,
@@ -20356,8 +20356,8 @@
 	c_tag = "Science - Southern Augmentation Theatre"
 	},
 /obj/machinery/firealarm/directional/north,
-/obj/item/mmi,
-/obj/item/mmi,
+/obj/item/brain_processor/organic,
+/obj/item/brain_processor/organic,
 /turf/open/floor/mineral/titanium/tiled/white,
 /area/station/science/robotics/augments)
 "hHO" = (
@@ -22331,7 +22331,7 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/carpet/executive,
+/turf/open/floor/carpet/cyan,
 /area/station/command/heads_quarters/nt_rep)
 "iyf" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
@@ -22684,6 +22684,7 @@
 /obj/structure/cable,
 /obj/machinery/power/apc/auto_name/directional/south,
 /obj/effect/turf_decal/siding/wood,
+/obj/effect/landmark/start/iaa_cyborg,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "iEk" = (
@@ -27228,13 +27229,9 @@
 	icon_state = "employmentcabinet";
 	name = "security records filing cabinet"
 	},
-/obj/item/toy/figure/crewtrainer{
-	pixel_y = 19;
-	pixel_x = 3
-	},
 /obj/item/toy/figure/ntc{
 	pixel_y = 18;
-	pixel_x = 9
+	pixel_x = 2
 	},
 /turf/open/floor/carpet/executive,
 /area/station/command/heads_quarters/nt_rep)
@@ -30893,7 +30890,6 @@
 /obj/machinery/door/airlock/corporate{
 	name = "Nanotrasen Internal Affairs Office"
 	},
-/obj/effect/mapping_helpers/airlock/access/all/cent_com/rep_door,
 /obj/effect/mapping_helpers/airlock/unres{
 	dir = 4
 	},
@@ -30905,6 +30901,7 @@
 	},
 /obj/effect/landmark/navigate_destination/autoname,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/cent_com/nanotrasenstaff,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "lOG" = (
@@ -31099,6 +31096,10 @@
 /obj/item/folder/yellow{
 	pixel_y = 1;
 	pixel_x = -2
+	},
+/obj/item/toy/figure/crewtrainer{
+	pixel_y = 19;
+	pixel_x = -4
 	},
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
@@ -31691,7 +31692,7 @@
 	pixel_x = 8;
 	pixel_y = 6
 	},
-/obj/item/stamp/nanotrasen{
+/obj/item/stamp/head/ntc{
 	pixel_x = 8
 	},
 /obj/structure/table/reinforced/titaniumglass,
@@ -40256,11 +40257,8 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
 	},
-/obj/structure/bed/dogbed/ian{
-	name = "Lisa's bed";
-	desc = "Lisa's bed! Looks comfy."
-	},
-/mob/living/basic/pet/dog/corgi/lisa,
+/obj/effect/spawner/random/ntc_pet,
+/obj/structure/bed/dogbed/luxury,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "pwF" = (
@@ -41142,8 +41140,8 @@
 	name = "Nanotrasen Consultant's Quarters"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/admin/general,
-/obj/effect/mapping_helpers/airlock/access/all/command/general,
 /obj/machinery/door/firedoor,
+/obj/effect/mapping_helpers/airlock/access/all/cent_com/consultant,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "pNq" = (
@@ -41671,6 +41669,10 @@
 /obj/item/coin/gold{
 	pixel_x = -7;
 	pixel_y = -3
+	},
+/obj/item/flashlight/lamp/green{
+	pixel_y = 13;
+	pixel_x = -6
 	},
 /turf/open/floor/carpet/executive,
 /area/station/command/heads_quarters/nt_rep)
@@ -54056,8 +54058,8 @@
 /obj/effect/landmark/start/nanotrasen_consultant,
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/item/bedsheet/nanotrasen/double,
-/turf/open/floor/carpet/executive,
+/obj/item/bedsheet/ntc/double,
+/turf/open/floor/carpet/cyan,
 /area/station/command/heads_quarters/nt_rep)
 "uLy" = (
 /turf/closed/wall/r_wall,
@@ -55564,8 +55566,8 @@
 	},
 /obj/machinery/firealarm/directional/south,
 /obj/structure/sign/poster/official/random/directional/east,
-/obj/item/mmi,
-/obj/item/mmi,
+/obj/item/brain_processor/organic,
+/obj/item/brain_processor/organic,
 /turf/open/floor/mineral/titanium/tiled/white,
 /area/station/science/robotics/augments)
 "vqi" = (
@@ -57832,8 +57834,6 @@
 	pixel_y = 11;
 	pixel_x = 4
 	},
-/obj/item/mmi,
-/obj/item/mmi,
 /obj/item/bodypart/chest/robot,
 /turf/open/floor/iron/large,
 /area/station/engineering/storage/tech)
@@ -62158,10 +62158,20 @@
 /turf/open/floor/iron/dark,
 /area/station/science)
 "xNM" = (
-/obj/structure/safe/floor,
-/obj/item/clothing/accessory/medal/silver/bureaucracy,
-/obj/item/clothing/accessory/medal/gold/ordom,
-/obj/item/clothing/accessory/medal/gold/nanotrasen_consultant,
+/obj/item/folder/ntc_documents,
+/obj/structure/safe/floor/ntc,
+/obj/item/reagent_containers/cup/glass/flask/gold,
+/obj/item/reagent_containers/applicator/pill/cyanide,
+/obj/item/photo{
+	name = "department group photo";
+	desc = "A recent photo of all the Internal Affairs staff, the Affairs Director, Assistant Director, and all the Executive Officers, and Crew Trainers. You almost miss the good days.."
+	},
+/obj/item/reagent_containers/cup/glass/bottle/rum/aged,
+/obj/item/gun/energy/pulse/pistol/m1911/fake_ntc,
+/obj/item/toy/figure/dsquad,
+/obj/item/coin/adamantine,
+/obj/item/encryptionkey/headset_cent,
+/obj/item/storage/belt/sheath/sabre/ntc,
 /turf/open/floor/carpet/executive,
 /area/station/command/heads_quarters/nt_rep)
 "xNV" = (
