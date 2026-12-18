@@ -30,19 +30,19 @@
 	if(!options)
 
 		var/datum/radial_menu_choice/ladon_option = new
-		ladon_option.image = image(icon = 'modular_zubbers/icons/obj/weapons/melee.dmi', icon_state = "cc-sheath-full")
+		ladon_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "preview2")
 		ladon_option.info = span_boldnotice("Standard Issue 9x17mm Handgun commonly found in the hands of Romulus Federal Police Force, although considered woefully underpowered for modern armour, many swear by the rapid reload system and double stacked magazine.")
 
 		var/datum/radial_menu_choice/protector_option = new
-		protector_option.image = image(icon = 'modular_zubbers/icons/obj/weapons/melee.dmi', icon_state = "admiral-sheath-full")
-		protector_option.info = span_boldnotice("Revolver Model 10. The cylinder is fixed and cannot be openned, forcing all reload to be done one cartridge at a time. While the design heavily simplified production cost it is inferior to some other obtainable revolver of the station. Comes with ammunition pouch to be attached to the pocket.")
+		protector_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "rhino")
+		protector_option.info = span_boldnotice("High caliber revolver, comes with 3 speed loader that can be refilled.")
 
 		var/datum/radial_menu_choice/lasgun_option = new
-		lasgun_option.image = image(icon = 'icons/obj/weapons/guns/energy.dmi', icon_state = "mini")
+		lasgun_option.image = image(icon = 'icons/obj/weapons/guns/energy.dmi', icon_state = "laser_pistol")
 		lasgun_option.info = span_boldnotice("Nanotrasen In-house production! a laser pistol with non-removable cell holding 10 shot, weaker than its full sized counterpart but faster to recharge, comes with a holster that can hold disabler.")
 
 		var/datum/radial_menu_choice/ntsp_option = new
-		ntsp_option.image = image(icon = 'modular_zubbers/icons/obj/weapons/guns/ballistic.dmi', icon_state = "niimconsultantrevolver")
+		ntsp_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "pntusp_full")
 		ntsp_option.info = span_boldnotice("This option forego a lethal sidearm in favours of having more ammo for your enforcer/lancer hardlight weapon system, contains 5 small pack and a tuner for switching frequency.")
 
 		options = list(
