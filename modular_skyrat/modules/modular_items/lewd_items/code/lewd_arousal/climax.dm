@@ -260,12 +260,17 @@
 						if(interactable)
 							interactable.climax_inflate_genital(src, "testicles", climax_into_choice)
 						var/client/preference_source = GET_CLIENT(target_mob)
+						var/client/father_preference_source = GET_CLIENT(src)
 						#ifdef TESTING
 						if(!preference_source)
 							preference_source = GET_CLIENT(src)
+						if(!father_preference_source)
+							father_preference_source = GET_CLIENT(target_mob)
 						#endif
 						if(ishuman(target_mob) && preference_source && \
-							pregnancy_species_compatible(target_mob, src) && \
+							father_preference_source && \
+							preference_source.prefs.read_preference(/datum/preference/toggle/pregnancy/fertility) && \
+							father_preference_source.prefs.read_preference(/datum/preference/toggle/pregnancy/fertility) && \
 							!HAS_TRAIT(src, TRAIT_INFERTILE) && !HAS_TRAIT(target_mob, TRAIT_INFERTILE))
 							var/genital_pass = FALSE
 							switch(interaction_inside)

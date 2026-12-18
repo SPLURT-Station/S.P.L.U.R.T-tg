@@ -45,21 +45,6 @@
 /datum/preference/choiced/pregnancy/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	return FALSE
 
-/datum/preference/text/pregnancy
-	abstract_type = /datum/preference/text/pregnancy
-
-/datum/preference/text/pregnancy/is_accessible(datum/preferences/preferences)
-	if(!..(preferences))
-		return FALSE
-
-	if(CONFIG_GET(flag/disable_erp_preferences))
-		return FALSE
-
-	return preferences.read_preference(/datum/preference/toggle/master_erp_preferences)
-
-/datum/preference/text/pregnancy/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
-	return FALSE
-
 /// Chance to get pregnant when someone climaxes inside you, simple stuff
 /datum/preference/numeric/pregnancy/chance
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
@@ -71,18 +56,12 @@
 /datum/preference/numeric/pregnancy/chance/create_default_value()
 	return PREGNANCY_CHANCE_DEFAULT
 
-/// Species this character is genetically compatible with.
-/// Use "*" for every species or enter comma-separated species names or IDs.
-/datum/preference/text/pregnancy/fertility_species
+/// Controls whether this character can impregnate or become pregnant.
+/datum/preference/toggle/pregnancy/fertility
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	savefile_identifier = PREFERENCE_CHARACTER
-	savefile_key = "pregnancy_fertility_species"
-
-/datum/preference/text/pregnancy/fertility_species/create_default_value()
-	return "*"
-
-/datum/preference/text/pregnancy/fertility_species/is_valid(value)
-	return length_char(value) <= 512
+	savefile_key = "pregnancy_fertility"
+	default_value = TRUE
 
 /// Pregnancy duration in minutes
 /datum/preference/numeric/pregnancy/duration
