@@ -123,3 +123,52 @@
 			message = list("%TARGET% passes out deep in %USER%'s butt.")
 		else
 			message = list("%TARGET% passes out under %USER%'s butt.")
+
+/datum/interaction/lewd/buttjob
+	name = "Buttjob"
+	description = "Rub your penis between their butt cheeks."
+	user_required_parts = list(ORGAN_SLOT_PENIS = REQUIRE_GENITAL_EXPOSED)
+	target_required_parts = list(ORGAN_SLOT_BUTT = REQUIRE_GENITAL_EXPOSED)
+	cum_genital = list(CLIMAX_POSITION_USER = CLIMAX_PENIS)
+	cum_message_text_overrides = list(CLIMAX_POSITION_USER = list(
+		"%CUMMING% cums over %CAME_IN%'s butt cheeks.",
+		"%CUMMING% shoots their load across %CAME_IN%'s ass.",
+		"%CUMMING% covers %CAME_IN%'s butt in cum."
+	))
+	cum_self_text_overrides = list(CLIMAX_POSITION_USER = list(
+		"You cum over %CAME_IN%'s butt cheeks.",
+		"You shoot your load across %CAME_IN%'s ass.",
+		"You cover %CAME_IN%'s butt in cum."
+	))
+	cum_partner_text_overrides = list(CLIMAX_POSITION_USER = list(
+		"%CUMMING% cums over your butt cheeks.",
+		"%CUMMING% shoots their load across your ass.",
+		"%CUMMING% covers your butt in cum."
+	))
+	message = list(
+		"rubs their cock between %TARGET%'s butt cheeks.",
+		"slides their shaft through %TARGET%'s ass crack.",
+		"grinds their penis between %TARGET%'s cheeks.",
+		"hotdogs their cock between %TARGET%'s buttocks."
+	)
+	user_messages = list(
+		"You feel %TARGET%'s warm cheeks squeezing around your cock.",
+		"The softness of %TARGET%'s ass feels good around your shaft.",
+		"%TARGET%'s butt cheeks glide around your penis."
+	)
+	target_messages = list(
+		"You feel %USER%'s cock sliding between your butt cheeks.",
+		"%USER%'s shaft rubs through your ass crack.",
+		"The warmth of %USER%'s cock presses between your cheeks."
+	)
+	sound_possible = list(
+		'modular_zzplurt/sound/interactions/bang1.ogg',
+		'modular_zzplurt/sound/interactions/bang2.ogg',
+		'modular_zzplurt/sound/interactions/bang3.ogg'
+	)
+	sound_range = 1
+	sound_use = TRUE
+	user_pleasure = 5
+	target_pleasure = 2
+	user_arousal = 8
+	target_arousal = 4
