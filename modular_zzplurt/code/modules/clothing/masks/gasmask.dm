@@ -43,3 +43,16 @@
 	worn_icon_state = "gas_mercenary"
 	icon_state = "gas_mercenary"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
+
+/obj/item/clothing/mask/breath/fakefangs
+	name = "Plastic Vampire Fangs"
+	desc = "This accessory makes for a fun halloween prank!  Spook your friends, terrify the local clown, get your head blown off by sec! Truly an all in one experience!"
+	icon = 'modular_zzplurt/icons/obj/clothing/masks.dmi'
+	worn_icon = 'modular_zzplurt/icons/mob/clothing/mask.dmi'
+	worn_icon_state = "fakefangs"
+	post_init_icon_state = "fakefangs"
+	inhand_icon_state = "sechailer"
+	w_class = WEIGHT_CLASS_SMALL
+	clothing_flags = NONE
+	flags_inv = NONE
+	flags_cover = NONE
