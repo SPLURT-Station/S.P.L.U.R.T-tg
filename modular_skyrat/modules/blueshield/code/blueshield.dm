@@ -1,3 +1,4 @@
+/* SPLURT REMOVAL
 /datum/job/blueshield
 	title = JOB_BLUESHIELD
 	rpg_title = "Guild Protectorate"
@@ -22,8 +23,6 @@
 	akula_outfit = /datum/outfit/akula
 	display_order = JOB_DISPLAY_ORDER_BLUESHIELD
 	bounty_types = CIV_JOB_SEC
-
-	department_for_prefs = /datum/job_department/captain
 
 	departments_list = list(
 		/datum/job_department/command,
@@ -54,6 +53,8 @@
 		"Henchman",
 	)
 
+	tgui_icon = FA_ICON_SHIELD
+
 /datum/outfit/job/blueshield
 	name = "Blueshield"
 	jobtype = /datum/job/blueshield
@@ -71,7 +72,7 @@
 	messenger = /obj/item/storage/backpack/messenger/blueshield
 	head = /obj/item/clothing/head/beret/blueshield
 	box = /obj/item/storage/box/survival/security
-	belt = /obj/item/modular_computer/pda/blueshield
+	belt = /obj/item/modular_computer/pda/crew/blueshield
 	suit_store = /obj/item/gun/energy/e_gun/blueshield
 	accessory = /obj/item/clothing/accessory/bubber/acc_medal/neckpin/centcom
 
@@ -83,7 +84,7 @@
 	head = /obj/item/clothing/head/helmet/space/plasmaman/blueshield
 	uniform = /obj/item/clothing/under/plasmaman/blueshield
 
-/obj/item/modular_computer/pda/blueshield
+/obj/item/modular_computer/pda/crew/blueshield
 	name = "blueshield PDA"
 	icon_state = "/obj/item/modular_computer/pda/blueshield"
 	greyscale_colors = "#2B356D#1E1E1E"
@@ -95,3 +96,4 @@
 		/datum/computer_file/program/radar/lifeline,
 		/datum/computer_file/program/faxbond,
 	)
+*/
