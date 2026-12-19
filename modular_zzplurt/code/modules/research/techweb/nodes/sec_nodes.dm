@@ -1,11 +1,37 @@
 /datum/techweb_node/riot_supression/New()
-	unlocked_designs += /datum/design/m9x17mm_mag
-	unlocked_designs += /datum/design/m9x17mm_mag_rubber
-	unlocked_designs += /datum/design/m9x17mm_mag_ihdf
-	unlocked_designs += /datum/design/m9x17mm_mag_hp
-	unlocked_designs += /datum/design/m9x17mm_mag_ap
 	. = ..()
+	unlocked_designs += list(
+		/datum/design/m9x17mm_mag_ap,
+		/datum/design/m9x17mm_mag_hp,
+		/datum/design/m9x17mm_mag,
+	)
 
 /datum/techweb_node/ballistic/New()
-	unlocked_designs += /datum/design/wt458_kit
 	. = ..()
+	unlocked_designs += /datum/design/wt458_kit
+
+/datum/techweb_node/basic_arms/New()
+	. = ..()
+	unlocked_designs += list(
+		/datum/design/m9x17mm_pmag,
+		/datum/design/m9x17mm_pmag_rubber,
+		/datum/design/m9x17mm_pmag_ihdf,
+		/datum/design/m9x17mm_mag_ihdf,
+		/datum/design/m9x17mm_mag_rubber,
+	)
+	unlocked_designs -= /datum/design/m9mm_sec_speedloader
+	unlocked_designs -= /datum/design/m9mm_sec
+
+/datum/techweb_node/exotic_ammo/New()
+	. = ..()
+	unlocked_designs += list(
+		/datum/design/m9x17mm_pmag_hp,
+		/datum/design/m9x17mm_pmag_ap,
+)
+
+/datum/techweb_node/syndicate_basic/New()
+	. = ..()
+	unlocked_designs += list(
+		/datum/design/rt45c_slhv,
+		/datum/design/rt45c_sl,
+	)
