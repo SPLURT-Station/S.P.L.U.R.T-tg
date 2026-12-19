@@ -1,7 +1,11 @@
 /// Displays a typewriter-style spawn text overlay that includes station/area/job name and time
-/client/proc/show_spawn_text_overlay(duration = 5 SECONDS)
+/client/proc/show_spawn_text_overlay(duration = 5 SECONDS, custom_text = null) // SPLURT EDIT CHANGE - ORIGINAL: /client/proc/show_spawn_text_overlay(duration = 5 SECONDS)
 	set waitfor = FALSE
 
+	// SPLURT EDIT ADDITION BEGIN - events can replace the intro and show it themselves
+	if(isnull(custom_text) && SSround_events.active_event?.custom_spawn_text)
+		return
+	// SPLURT EDIT ADDITION END
 	var/mob_name = mob.name
 	var/job_title = mob.mind?.assigned_role.title || "Unknown"
 
@@ -15,7 +19,7 @@
 		[area_name]
 		[time_date]
 	"}
-	text = uppertext(text)
+	text = uppertext(custom_text || text) // SPLURT EDIT CHANGE - ORIGINAL: text = uppertext(text)
 
 	var/atom/movable/screen/spawn_text = new()
 	spawn_text.maptext_height = 64

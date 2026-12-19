@@ -1,0 +1,208 @@
+{
+	"dm_type": "/datum/ai_controller/basic_controller/arctic_mutant/scout",
+	"type": "parallel",
+	"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
+	"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+	"repeat_secondary": true,
+	"finish_on_primary": true,
+	"children": [
+		{
+			"type": "selector",
+			"children": [
+				{
+					"type": "subtree",
+					"subtype": "/datum/bt_node/subtree/escape_captivity"
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"key": "BB_ARCTIC_REGROUP",
+						"observer_abort": "BT_ABORT_SELF"
+					},
+					"child": {
+						"type": "sequence",
+						"children": [
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+								"vars": {
+									"target_key": "BB_ARCTIC_REGROUP",
+									"required_dist": 2,
+									"finish_on_arrival": true
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/arctic_finish_regroup"
+							}
+						]
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"key": "BB_CURRENT_TARGET",
+						"observer_abort": "BT_ABORT_BOTH"
+					},
+					"child": {
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/arctic_fears_fire",
+								"vars": {
+									"key": "BB_CURRENT_TARGET",
+									"min_count": 3,
+									"range": 6,
+									"duration": "15 SECONDS",
+									"observer_abort": "BT_ABORT_LOWER_PRIORITY"
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/maintain_distance/arctic_stalk",
+									"vars": {
+										"target_key": "BB_CURRENT_TARGET",
+										"mode": "ARCTIC_STALK_FIRE",
+										"min_count": 3,
+										"range": 6,
+										"duration": "15 SECONDS"
+									}
+								}
+							},
+							{
+								"type": "parallel",
+								"failure_policy": "BT_PARALLEL_FAILURE_ANY",
+								"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
+								"repeat_secondary": true,
+								"finish_on_primary": true,
+								"children": [
+									{
+										"type": "subplan",
+										"success_policy": "BT_SUBPLAN_LOOP_ON_SUCCESS",
+										"failure_policy": "BT_SUBPLAN_LOOP_ON_FAILURE",
+										"children": [
+											{
+												"type": "selector",
+												"children": [
+													{
+														"type": "leaf",
+														"behavior": "/datum/bt_node/ai_behavior/attack_obstructions",
+														"vars": {
+															"target_key": "BB_CURRENT_TARGET"
+														}
+													},
+													{
+														"type": "leaf",
+														"behavior": "/datum/bt_node/ai_behavior/basic_melee_attack",
+														"vars": {
+															"target_key": "BB_CURRENT_TARGET",
+															"targeting_strategy": "BB_TARGETING_STRATEGY",
+															"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "selector",
+										"children": [
+											{
+												"type": "decorator",
+												"decorator": "/datum/bt_node/decorator/arctic_under_fire",
+												"vars": {
+													"key": "BB_CURRENT_TARGET",
+													"min_distance": 3,
+													"observer_abort": "BT_ABORT_BOTH"
+												},
+												"child": {
+													"type": "leaf",
+													"behavior": "/datum/bt_node/ai_behavior/arctic_cover_approach",
+													"vars": {
+														"target_key": "BB_CURRENT_TARGET"
+													}
+												}
+											},
+											{
+												"type": "leaf",
+												"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+												"vars": {
+													"target_key": "BB_CURRENT_TARGET",
+													"required_dist": 1,
+													"finish_on_arrival": false
+												}
+											}
+										]
+									},
+									{
+										"type": "leaf",
+										"behavior": "/datum/bt_node/ai_behavior/arctic_pack_leash",
+										"vars": {
+											"target_key": "BB_CURRENT_TARGET",
+											"margin": 1
+										}
+									},
+									{
+										"type": "decorator",
+										"decorator": "/datum/bt_node/decorator/optional",
+										"vars": {},
+										"child": {
+											"type": "decorator",
+											"decorator": "/datum/bt_node/decorator/cooldown",
+											"vars": {
+												"cooldown_key": "BB_ARCTIC_CALL_COOLDOWN",
+												"cooldown_duration": "15 SECONDS"
+											},
+											"child": {
+												"type": "leaf",
+												"behavior": "/datum/bt_node/ai_behavior/call_reinforcements",
+												"vars": {
+													"target_key": "BB_CURRENT_TARGET",
+													"reinforcements_range": 12
+												}
+											}
+										}
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"type": "subplan",
+					"success_policy": "BT_SUBPLAN_LOOP_ON_SUCCESS",
+					"failure_policy": "BT_SUBPLAN_FAIL_ON_FAILURE",
+					"children": [
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/idle_random_walk/walk_near_target",
+							"vars": {
+								"target_key": "BB_ARCTIC_HOME",
+								"walk_chance": 30,
+								"minimum_distance": 6
+							}
+						}
+					],
+					"loop_delay": "IDLE_BEHAVIOR_RATE"
+				}
+			]
+		},
+		{
+			"type": "leaf",
+			"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
+			"vars": {
+				"target_key": "BB_CURRENT_TARGET",
+				"targeting_strategy": "BB_TARGETING_STRATEGY",
+				"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION",
+				"target_priority_strategy": "/datum/target_priority_strategy/arctic_pack",
+				"revalidation_mode": "TARGET_RESELECT_WITH_SELECTION",
+				"target_loss_distance": 25,
+				"vision_range": 9,
+				"ignore_list_key": "BB_ARCTIC_IGNORED"
+			}
+		}
+	],
+	"repeat_secondary_delay": "BASIC_MOB_FIND_TARGET_RATE"
+}

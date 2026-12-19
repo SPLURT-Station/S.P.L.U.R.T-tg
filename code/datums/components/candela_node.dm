@@ -271,6 +271,7 @@ GLOBAL_LIST_EMPTY(mining_beacon_networks)
 	if (!length(merged_networks))
 		for (var/datum/component/candela_node/update_node as anything in need_updates)
 			update_node.update_connections()
+		SEND_SIGNAL(src, COMSIG_CANDELA_NETWORK_NODES_CHANGED) // SPLURT EDIT ADDITION
 		return
 
 	// Merge ourselves into the closest network, then merge all other located networks into it as well
@@ -303,6 +304,7 @@ GLOBAL_LIST_EMPTY(mining_beacon_networks)
 		node.update_connections()
 
 	qdel(to_merge)
+	SEND_SIGNAL(src, COMSIG_CANDELA_NETWORK_NODES_CHANGED) // SPLURT EDIT ADDITION
 
 /datum/mining_beacon_network/proc/remove_node(datum/component/candela_node/node)
 	if (!linked_nodes[node])
@@ -321,6 +323,7 @@ GLOBAL_LIST_EMPTY(mining_beacon_networks)
 		// If this node was potentially powering us, check if we lost any power sources
 		if (node.power_flags & powered)
 			update_power()
+		SEND_SIGNAL(src, COMSIG_CANDELA_NETWORK_NODES_CHANGED) // SPLURT EDIT ADDITION
 		return
 
 	linked_nodes -= node
@@ -338,6 +341,7 @@ GLOBAL_LIST_EMPTY(mining_beacon_networks)
 	// We might've lost more than one node from this
 	if (powered)
 		update_power()
+	SEND_SIGNAL(src, COMSIG_CANDELA_NETWORK_NODES_CHANGED) // SPLURT EDIT ADDITION
 
 /datum/mining_beacon_network/proc/set_powered_state(new_power_state)
 	if (powered == new_power_state)
