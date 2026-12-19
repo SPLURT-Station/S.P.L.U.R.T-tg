@@ -22,7 +22,7 @@
 	unlocked_designs -= /datum/design/m9mm_sec_speedloader
 	unlocked_designs -= /datum/design/m9mm_sec
 
-/datum/tecweb_node/exotic_ammo/New()
+/datum/techweb_node/exotic_ammo/New()
 	. = ..()
 	unlocked_designs += list(
 		/datum/design/m9x17mm_pmag_hp,
