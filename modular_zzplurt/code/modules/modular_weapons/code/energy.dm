@@ -75,12 +75,7 @@
 
 /obj/item/gun/energy/e_gun/asterion
 	name = "\improper NTX-9 \"Asterion\" Executive Energy Pistol"
-	desc = "A refined but cost-conscious alternative to the Captain's Antique, the NTX-9 \"Asterion\" is an executive-grade \
-		energy pistol designed for prestige without excess. It features a dual-mode emitter for disable and lethal discharges, \
-		housed in a streamlined frame with subtle gold accents and a polished wooden grip. While lacking the handcrafted complexity of \
-		its inspiration, the Asterion maintains dependable performance and a distinctly authoritative presence. As far as you know though, \
-		it's basically the same as a standard-issue energy gun, aside from the compact frame. It would've been too expensive to afford to \
-		distribute hellfire into each and every mass-produced model of this line of weaponry."
+	desc = "A refined but cost-conscious alternative to the Captain's Antique, issued to those in the good graces of Nanotrasen's corporate hierarchy."
 	icon = 'modular_zzplurt/icons/obj/guns/ntc_gun.dmi'
 	icon_state = "asterion"
 	lefthand_file = 'modular_zzplurt/icons/mob/inhands/weapons/guns_lefthand.dmi'
@@ -100,10 +95,17 @@
 /obj/item/gun/energy/e_gun/asterion/examine_more(mob/user)
 	. = ..()
 
-	. += "The NTX-9 \"Asterion\" was introduced after internal demand grew for a weapon that captured the prestige of the Captain's Antique \
+	. += "The NTX-9 \"Asterion\" is an executive-grade \
+		energy pistol designed for prestige without excess. It features a dual-mode emitter for disable and lethal discharges, \
+		housed in a streamlined frame with subtle gold accents and a polished wooden grip. While lacking the handcrafted complexity of \
+		its inspiration, the Asterion maintains dependable performance and a distinctly authoritative presence. Ultimately, though, \
+		it's functionally the same as a standard-issue energy gun, aside from the compact frame. It would have been too expensive to afford to \
+		distribute hellfire into each and every mass-produced model of this line of weaponry. \
+		<br>\
+		The Asterion was introduced after internal demand grew for a weapon that captured the prestige of the Captain's Antique \
 		without the cost or rarity. Nanotrasen's solution was to replicate the aesthetic and functionality in a more scalable \
-		design, using modern manufacturing instead of artisanal methods. Though some captains quietly mock it as a \"boardroom replica\", \
-		the Asterion has become a common sight among executives, valued not just as a weapon, but as a symbol that authority can be \
+		design, using modern manufacturing instead of artisanal methods. Though some captains quietly mock it as a \"boardroom replica,\" \
+		the Asterion has become a common sight among NT management personnel, valued not just as a weapon, but as a symbol that authority can be \
 		standardized, packaged, and issued on demand."
 
 	return .

@@ -58,13 +58,7 @@
 
 /obj/item/gun/ballistic/automatic/pistol/viceroy
 	name = "\improper NTX-12 \"Viceroy\" Executive Pistol"
-	desc = "A premium sidearm issued exclusively to high-ranking Nanotrasen executives, \
-		the NTX-12 \"Viceroy\" is designed for both personal defense and quiet authority, \
-		the Viceroy combines compact ergonomics with reinforced internal systems capable of \
-		handling its unusually powerful round. Chambered in 9x19mm. Its angular slide \
-		and dense barrel assembly reflect its purpose: controlled, decisive force in the hands \
-		of those who command it. A polished polymer grip with embedded smart-sensor nodes ensures \
-		user-specific recoil compensation, making it both secure and effortless to wield."
+	desc = "A premium sidearm issued to those in the good graces of the Nanotrasen corporate hierarchy."
 	icon = 'modular_zzplurt/icons/obj/guns/48x32_nt_guns.dmi'
 	icon_state = "viceroy"
 	w_class = WEIGHT_CLASS_NORMAL
@@ -87,9 +81,15 @@
 /obj/item/gun/ballistic/automatic/pistol/viceroy/examine_more(mob/user)
 	. = ..()
 
-	. += "The NTX-12 \"Viceroy\" was commissioned following a series of high-profile security \
-	breaches targeting Nanotrasen's upper management aboard deep-space installations. Standard-issue \
-	sidearms were deemed insufficient, not due to lack of lethality, but due to a failure in presence. \
-	Executives needed something that was not only effective, but symbolic. In which the Viceroy was manufactured."
+	. += "Designed for both personal defense and quiet authority, \
+		the Viceroy combines compact ergonomics with impressive technical engineering. Its angular slide \
+		and dense construction reflect its purpose: controlled, decisive force in the hands \
+		of those who command it. A polished wooden grip with embedded smart-sensor nodes ensures \
+		user-specific recoil compensation, making it both secure and effortless to wield. \
+		<br>\
+	    The Viceroy was designed following a series of high-profile security \
+		breaches targeting Nanotrasen's management staff aboard deep-space installations. Standard-issue \
+		sidearms were deemed insufficient, not due to lack of lethality, but a lack of presence. \
+		NT needed something that was not only effective, but symbolic, and so the Viceroy was manufactured."
 
 	return .
