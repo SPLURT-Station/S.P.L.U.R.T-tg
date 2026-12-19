@@ -52,6 +52,9 @@ jobs:
             tools/ci/install_rust_g.sh
             tools/ci/mysql_config.cnf
             tools/ci/run_server.sh
+            modular_skyrat
+            modular_zubbers
+            modular_zzplurt
 
       - name: Configure BYOND version
         uses: ./.github/actions/configure_byond_version
