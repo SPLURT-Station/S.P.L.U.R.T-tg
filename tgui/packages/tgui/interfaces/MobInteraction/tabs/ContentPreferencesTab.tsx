@@ -34,6 +34,7 @@ type ContentPrefsInfo = {
   knotting_pref: boolean;
   knots_partners_pref: boolean;
   smothering_pref: boolean;
+  fertility_pref: boolean;
   // Vore prefs
   vore_enable_pref: boolean;
   vore_overlays: boolean;
@@ -80,6 +81,7 @@ export const ContentPreferencesTab = ({
     knotting_pref,
     knots_partners_pref,
     smothering_pref,
+    fertility_pref,
     // Vore prefs
     vore_enable_pref,
     vore_overlays,
@@ -253,6 +255,12 @@ export const ContentPreferencesTab = ({
             smothering_pref,
             'Smothering',
             'Allow smothering interactions.',
+          )}
+          {renderToggle(
+            'fertility_pref',
+            fertility_pref,
+            'Fertility',
+            'Allow your character to impregnate or become pregnant.',
           )}
 
           {/* Vore Preferences */}
