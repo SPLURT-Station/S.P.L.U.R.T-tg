@@ -312,6 +312,7 @@ em {
 .emote,
 .infoplain,
 .oocplain,
+.tooltip_subtle,
 .warningplain {
 }
 
@@ -381,6 +382,10 @@ em {
 
 .centcomradio {
   color: hsl(197, 62.6%, 39.8%);
+}
+
+.iaaradio {
+  color: hsl(207, 73%, 38%);
 }
 
 .aiprivradio {

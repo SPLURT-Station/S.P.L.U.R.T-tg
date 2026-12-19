@@ -39,6 +39,7 @@
 #define span_boldbig(str) ("<span class='big bold'>" + str + "</span>")
 #define span_captaincast(str) ("<span class='captaincast'>" + str + "</span>")
 #define span_centcomradio(str) ("<span class='centcomradio'>" + str + "</span>")
+#define span_iaaradio(str) ("<span class='iaaradio'>" + str + "</span>") // SPLURT EDIT, INTERNAL AFFAIRS COMMS.
 #define span_changeling(str) ("<span class='changeling'>" + str + "</span>")
 #define span_clown(str) ("<span class='clown'>" + str + "</span>")
 #define span_colossus(str) ("<span class='colossus'>" + str + "</span>")
@@ -162,3 +163,5 @@
 // Spans that use embedded tgui components:
 // Sorted alphabetically
 #define span_tooltip(tip, main_text) ("<span data-component=\"Tooltip\" data-content=\"" + tip + "\" class=\"tooltip\">" + main_text + "</span>")
+/// Creates a tooltip without italicization or a dotted underline under the "say" class.
+#define span_tooltip_subtle(tip, main_text) ("<span data-component=\"Tooltip\" data-content=\"" + tip + "\" class=\"tooltip_subtle\">" + main_text + "</span>")

@@ -1,3 +1,4 @@
+/* // SPLURT REMOVAL, MODULAR NTIA DEPARTMENT
 /datum/job/nanotrasen_consultant
 	title = JOB_NT_REP
 	rpg_title = "Guild Adviser"
@@ -37,7 +38,7 @@
 		/obj/item/reagent_containers/cup/glass/bottle/champagne = 10
 	)
 
-	job_flags = STATION_JOB_FLAGS | JOB_BOLD_SELECT_TEXT | HEAD_OF_STAFF_JOB_FLAGS
+	job_flags = JOB_ANTAG_PROTECTED | STATION_JOB_FLAGS | JOB_BOLD_SELECT_TEXT | HEAD_OF_STAFF_JOB_FLAGS
 	banned_quirks = list(HEAD_RESTRICTED_QUIRKS)
 	is_hand_required = TRUE
 	alt_titles = list(
@@ -53,12 +54,13 @@
 		"Corporate Liaison",
 		"Corporate Interest Officer",
 	)
+	tgui_icon = FA_ICON_CLIPBOARD
 
 /datum/outfit/job/nanotrasen_consultant
 	name = "Nanotrasen Consultant"
 	jobtype = /datum/job/nanotrasen_consultant
 
-	belt = /obj/item/modular_computer/pda/nanotrasen_consultant
+	belt = /obj/item/modular_computer/pda/crew/nanotrasen_consultant
 	glasses = /obj/item/clothing/glasses/sunglasses
 	ears = /obj/item/radio/headset/heads/nanotrasen_consultant
 	gloves = /obj/item/clothing/gloves/combat
@@ -119,9 +121,9 @@
 	gloves = /obj/item/clothing/gloves/captain //Too iconic to be replaced with a plasma version
 	head = /obj/item/clothing/head/helmet/space/plasmaman/centcom_official
 
-/obj/item/modular_computer/pda/nanotrasen_consultant
+/obj/item/modular_computer/pda/crew/nanotrasen_consultant
 	name = "nanotrasen consultant's PDA"
-	icon_state = "/obj/item/modular_computer/pda/nanotrasen_consultant"
+	icon_state = "/obj/item/modular_computer/pda/crew/nanotrasen_consultant"
 	inserted_disk = /obj/item/disk/computer/command/captain
 	inserted_item = /obj/item/pen/fountain/green
 	greyscale_colors = "#017941#0060b8"
@@ -179,7 +181,7 @@
 	new /obj/item/storage/photo_album/personal(src)
 	new /obj/item/bedsheet/centcom(src)
 	new /obj/item/storage/bag/garment/nanotrasen_consultant(src)
-
+*/
 
 /obj/item/pen/fountain/green
 	name = "nanotrasen fountain pen"
@@ -188,7 +190,7 @@
 	icon_state = "pen-fountain-nt"
 	colour = "#18610D"
 	custom_materials = list(/datum/material/gold = SMALL_MATERIAL_AMOUNT*7.5)
-
+/*
 /obj/item/storage/belt/holster/consultant
 	name = "consultant's holster"
 	desc = "A familiar-looking leather holster, with black, leather straps and padded jackets painted in an iconic CentCom green. This one belongs to the Nanotrasen consultant."
@@ -316,3 +318,4 @@
 	if(!redeemer.Adjacent(src))
 		return FALSE
 	return TRUE
+*/
