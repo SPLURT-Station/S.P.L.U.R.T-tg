@@ -54,3 +54,30 @@
 	name = "ID-Less Skeleton Syndicate Agent"
 	id = null
 	id_trim = null
+  
+/obj/effect/mob_spawn/corpse/human/syndicateguard
+	name = "Syndicate Guard"
+	hairstyle = "Bald"
+	facial_hairstyle = "Shaved"
+	outfit = /datum/outfit/syndicateguardcorpse
+
+/datum/outfit/syndicateguardcorpse
+	name = "Syndicate Guard Corpse"
+	uniform = /obj/item/clothing/under/syndicate/sniper
+	suit = /obj/item/clothing/suit/armor/vest
+	shoes = /obj/item/clothing/shoes/laceup
+	gloves = /obj/item/clothing/gloves/combat
+	ears = /obj/item/radio/headset
+	mask = /obj/item/clothing/mask/gas/syndicate
+	head = null
+	back = /obj/item/storage/backpack/messenger
+	id = /obj/item/card/id/advanced/black/syndicate_command/crew_id
+	id_trim = /datum/id_trim/chameleon/operative/guard
+
+/datum/id_trim/chameleon/operative/guard
+	assignment = "Syndicate Guard"
+	access = list(ACCESS_MAINT_TUNNELS, ACCESS_SYNDICATE)
+	department_color = COLOR_SYNDIE_RED
+	subdepartment_color = COLOR_SYNDIE_RED
+	big_pointer = FALSE
+	pointer_color = COLOR_SYNDIE_RED
