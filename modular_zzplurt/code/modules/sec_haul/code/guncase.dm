@@ -120,3 +120,9 @@
 	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
 	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
 	new /obj/item/ntusp_conversion_kit(src)
+
+/obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/rhino
+	name = "rhino gunset"
+
+	weapon_to_spawn = /obj/item/gun/ballistic/revolver/rom_rhino
+	extra_to_spawn = /obj/item/ammo_box/speedloader/c45rt

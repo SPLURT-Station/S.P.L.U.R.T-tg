@@ -1,12 +1,11 @@
 //Pistol as in anything that is compact and fired one handed
-/obj/item/gun/ballistic/revolver/rhino
+/obj/item/gun/ballistic/revolver/rom_rhino
 	name = "\improper 'Rhino' Revolver"
 
-	desc = "A revolver issued in limited numbers to Romulus Federation's officers for ceremonial purpose, ceremonial does not mean props. As these revolver are fully functional and chambered in uncommon .45 RT"
+	desc = "A ceremonial revolver issued to Romulus Federation's officers. Ceremonial does not mean props. As these revolver are fully functional and chambered in uncommon .45 RT"
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
-	fire_delay = 8
+	fire_delay = 5
 	icon_state = "rhino"
-	recoil = 1
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/romtech45
 	fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
@@ -18,6 +17,10 @@
 		is_light_removable = FALSE, \
 		light_overlay_icon = 'modular_zubbers/icons/obj/weapons/guns/ballistic.dmi', \
 		light_overlay = "niimpocketrevolver_light")
+
+/obj/item/gun/ballistic/revolver/rom_rhino/examine(mob/user)
+	. = ..()
+	. += "This revolver can also use .38 rounds by applying wrench to the barrel should you not have access to ammunition bench."
 
 /obj/item/gun/ballistic/revolver/protector_revolver
 	fire_delay = 0
