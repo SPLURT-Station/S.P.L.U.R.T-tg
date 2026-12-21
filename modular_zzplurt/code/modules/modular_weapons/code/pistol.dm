@@ -1,14 +1,30 @@
 //Pistol as in anything that is compact and fired one handed
-/obj/item/gun/ballistic/revolver/protector_revolver
+/obj/item/gun/ballistic/revolver/rhino
+	name = "\improper 'Rhino' Revolver"
 
-	desc = "Designed as a heavier-hitting sidearm as an option for NT law enforcement, issued in limited numbers and speedloader for these are hard to comeby, and usually purchased. Features a built-in light. Somehow, somewhy. You felt like you made a promise to someone important" //The Signalis Reference must remains untouched.
+	desc = "A revolver issued in limited numbers to Romulus Federation's officers for ceremonial purpose, ceremonial does not mean props. As these revolver are fully functional and chambered in uncommon .45 RT"
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
-	fire_delay = 8 //Because with the rework its actually pretty dangerous now. This is equal to a shotgun fire delay, which is a pretty close analogue to what we're working with
-	icon_state = "rhino" //Sorry Niim but the signalis reference must not be forgotten
+	fire_delay = 8
+	icon_state = "rhino"
 	recoil = 1
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/romtech45
 	fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+
+/obj/item/gun/ballistic/revolver/rhino/add_seclight_point()
+	// The revolver's light comes attached but is unremovable.
+	AddComponent(/datum/component/seclite_attachable, \
+		starting_light = new /obj/item/flashlight/seclite(src), \
+		is_light_removable = FALSE, \
+		light_overlay_icon = 'modular_zubbers/icons/obj/weapons/guns/ballistic.dmi', \
+		light_overlay = "niimpocketrevolver_light")
+
+/obj/item/gun/ballistic/revolver/protector_revolver
+	fire_delay = 0
+
+/obj/item/ammo_box/magazine/internal/cylinder/sec9mm
+	max_ammo = 8
+
 //Taken from https://github.com/ParadiseSS13/Paradise/blob/51e176654c3d86d61707689c9ab218edd36153c3/sound/weapons/gunshots/gunshot_strong.ogg
 //No attribution available for authorship
 
@@ -17,20 +33,31 @@
 //I think there's nothing more harmful than the clique that lead to the murphy becoming a thing, even more so it was allowed to exist in this state for so long.
 /obj/item/gun/ballistic/automatic/pistol/sec_glock
 	name = "\improper 'Ladon' Security Pistol"
-	desc = "A well built all rounder standard sidearm of Nanotrasen station security force chambered in 9x17mm. It comes with a revolutionary quick-reload system. Now in high capacity"
+	desc = "A well built all rounder standard sidearm of Nanotrasen station security force chambered in 9x17mm. It comes with a revolutionary quick-reload system. Now in high capacity and with 2-round bursts!"
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
 	icon_state = "ladon"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/security
 	fire_sound = 'modular_zubbers/sound/weapons/gun/lock/shot.ogg'
 	fire_delay = 0
-	burst_delay = 0
+	burst_delay = 4
+	burst_size = 2
 	suppressor_x_offset = 5
 	can_suppress = TRUE
+	actions_types = list(/datum/action/item_action/toggle_firemode)
+
+/obj/item/gun/ballistic/automatic/pistol/sec_glock/add_seclight_point()
+	// The revolver's light comes attached but is unremovable.
+	AddComponent(/datum/component/seclite_attachable, \
+		light_overlay_icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', \
+		light_overlay = "niimpocketrevolver_light")
 
 //This is because we're already overriding other bits anyway,  so i'm not feeling like touching that unless cato does.
 /obj/item/gun/ballistic/automatic/pistol/sec_glock/smart
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
 	projectile_damage_multiplier = 1
+	burst_delay = 0
+	burst_size = 1
+	actions_types = list()
 
 /*
 Kali Note
