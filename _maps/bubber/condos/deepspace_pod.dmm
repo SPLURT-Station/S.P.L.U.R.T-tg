@@ -91,11 +91,6 @@
 	},
 /turf/open/floor/circuit/red/off,
 /area/misc/condo)
-"et" = (
-/obj/effect/turf_decal/siding/dark,
-/obj/machinery/room_controller/directional/south,
-/turf/open/floor/carpet/black,
-/area/misc/condo)
 "eC" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 8
@@ -187,14 +182,6 @@
 	dir = 1
 	},
 /turf/open/floor/plating/airless,
-/area/misc/condo)
-"hg" = (
-/obj/structure/table/bronze,
-/obj/structure/towel_bin{
-	pixel_x = -3;
-	pixel_y = 4
-	},
-/turf/open/floor/iron/shuttle/exploration/blanktile,
 /area/misc/condo)
 "hv" = (
 /obj/structure/decorative/shelf/milk_big,
@@ -493,6 +480,11 @@
 	dir = 10
 	},
 /turf/open/floor/iron/shuttle/exploration/blanktile,
+/area/misc/condo)
+"wR" = (
+/obj/effect/turf_decal/siding/dark,
+/obj/machinery/room_controller/directional/south,
+/turf/open/floor/carpet/black,
 /area/misc/condo)
 "xI" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
@@ -889,6 +881,14 @@
 /obj/machinery/light/directional/east,
 /turf/open/floor/carpet/royalblue,
 /area/misc/condo)
+"Sf" = (
+/obj/structure/table/bronze,
+/obj/structure/towel_bin{
+	pixel_x = -3;
+	pixel_y = 4
+	},
+/turf/open/floor/iron/shuttle/exploration/blanktile,
+/area/misc/condo)
 "Sz" = (
 /obj/structure/chair/sofa/corp/right{
 	dir = 1
@@ -1097,7 +1097,7 @@ hv
 ff
 lm
 cK
-hg
+Sf
 Wm
 pa
 lm
@@ -1208,7 +1208,7 @@ eC
 kP
 kn
 PK
-et
+wR
 lm
 "}
 (7,1,1) = {"

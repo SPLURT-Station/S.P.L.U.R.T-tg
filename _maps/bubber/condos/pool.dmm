@@ -26,31 +26,6 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
-"hF" = (
-/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
-	dir = 8
-	},
-/obj/structure/closet,
-/obj/item/clothing/under/misc/skyrat/gear_harness,
-/obj/machinery/room_controller/directional/west,
-/turf/open/floor/iron,
-/area/misc/condo)
-"in" = (
-/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
-	dir = 4
-	},
-/obj/machinery/shower/directional/west{
-	refill_rate = 5
-	},
-/obj/structure/window/spawner/directional/east{
-	pixel_x = 3
-	},
-/obj/structure/fluff/shower_drain{
-	pixel_x = 8;
-	pixel_y = -8
-	},
-/turf/open/floor/iron/white,
-/area/misc/condo)
 "iX" = (
 /obj/effect/turf_decal/siding/dark/corner,
 /obj/effect/turf_decal/tile/dark_blue,
@@ -80,7 +55,7 @@
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted,
 /turf/open/floor/iron/white,
 /area/misc/condo)
-"kZ" = (
+"kJ" = (
 /obj/effect/turf_decal/tile/dark_blue/half/contrasted{
 	dir = 8
 	},
@@ -105,6 +80,23 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron,
 /area/misc/condo)
+"mH" = (
+/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/shower/directional/west{
+	refill_rate = 5
+	},
+/obj/structure/window/spawner/directional/east{
+	pixel_x = 3
+	},
+/obj/structure/fluff/shower_drain{
+	pixel_x = 8;
+	pixel_y = -8
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/white,
+/area/misc/condo)
 "pe" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 8
@@ -127,23 +119,6 @@
 /obj/structure/bed/pod{
 	pixel_y = 1
 	},
-/turf/open/floor/iron/white,
-/area/misc/condo)
-"qr" = (
-/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
-	dir = 4
-	},
-/obj/machinery/shower/directional/west{
-	refill_rate = 5
-	},
-/obj/structure/window/spawner/directional/east{
-	pixel_x = 3
-	},
-/obj/structure/fluff/shower_drain{
-	pixel_x = 8;
-	pixel_y = -8
-	},
-/obj/machinery/light/directional/south,
 /turf/open/floor/iron/white,
 /area/misc/condo)
 "sC" = (
@@ -313,6 +288,22 @@
 /obj/effect/turf_decal/tile/dark_blue/full,
 /turf/open/floor/iron/large,
 /area/misc/condo)
+"GI" = (
+/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/shower/directional/west{
+	refill_rate = 5
+	},
+/obj/structure/window/spawner/directional/east{
+	pixel_x = 3
+	},
+/obj/structure/fluff/shower_drain{
+	pixel_x = 8;
+	pixel_y = -8
+	},
+/turf/open/floor/iron/white,
+/area/misc/condo)
 "GQ" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -321,23 +312,6 @@
 	dir = 4
 	},
 /obj/item/clothing/under/suit/black,
-/turf/open/floor/iron/white,
-/area/misc/condo)
-"HE" = (
-/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
-	dir = 8
-	},
-/obj/machinery/shower/directional/east{
-	refill_rate = 5
-	},
-/obj/structure/window/spawner/directional/west{
-	pixel_x = -4
-	},
-/obj/structure/fluff/shower_drain{
-	pixel_x = -8;
-	pixel_y = -8
-	},
-/obj/machinery/light/directional/south,
 /turf/open/floor/iron/white,
 /area/misc/condo)
 "JI" = (
@@ -371,6 +345,32 @@
 /obj/structure/towel_bin,
 /obj/machinery/light/directional/east,
 /turf/open/floor/iron/white,
+/area/misc/condo)
+"MI" = (
+/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
+	dir = 8
+	},
+/obj/machinery/shower/directional/east{
+	refill_rate = 5
+	},
+/obj/structure/window/spawner/directional/west{
+	pixel_x = -4
+	},
+/obj/structure/fluff/shower_drain{
+	pixel_x = -8;
+	pixel_y = -8
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/white,
+/area/misc/condo)
+"Oy" = (
+/obj/effect/turf_decal/tile/dark_blue/half/contrasted{
+	dir = 8
+	},
+/obj/structure/closet,
+/obj/item/clothing/under/misc/skyrat/gear_harness,
+/obj/machinery/room_controller/directional/west,
+/turf/open/floor/iron,
 /area/misc/condo)
 "Pc" = (
 /turf/open/floor/iron/white,
@@ -507,7 +507,7 @@ lT
 JI
 PW
 PW
-hF
+Oy
 lT
 JI
 jT
@@ -529,8 +529,8 @@ jU
 cy
 CS
 Pc
-in
-qr
+GI
+mH
 jT
 "}
 (4,1,1) = {"
@@ -546,8 +546,8 @@ Gk
 PW
 CS
 Pc
-kZ
-HE
+kJ
+MI
 jT
 "}
 (5,1,1) = {"

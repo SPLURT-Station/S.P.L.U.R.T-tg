@@ -27,26 +27,6 @@
 "aD" = (
 /turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
-"aQ" = (
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/machinery/light/directional/west,
-/obj/item/toy/mecha/mauler{
-	pixel_y = 11;
-	pixel_x = -3;
-	anchored = 1
-	},
-/obj/item/toy/figure/syndie{
-	pixel_x = 9;
-	pixel_y = 3;
-	anchored = 1
-	},
-/obj/item/toy/figure/syndie{
-	pixel_x = 9;
-	pixel_y = -6;
-	anchored = 1
-	},
-/turf/open/indestructible/dark/textured,
-/area/misc/condo)
 "cn" = (
 /obj/structure/dresser,
 /obj/item/reagent_containers/cup/glass/bottle/vodka/badminka{
@@ -60,27 +40,9 @@
 /obj/structure/sign/flag/syndicate/directional/east,
 /turf/open/floor/carpet/royalblack,
 /area/misc/condo)
-"cJ" = (
-/obj/effect/turf_decal/bot,
-/obj/machinery/light/directional/south,
-/obj/structure/rack,
-/obj/item/clothing/head/playbunnyears/syndicate/fake,
-/obj/item/clothing/suit/jacket/tailcoat/syndicate/fake,
-/obj/item/clothing/under/syndicate/syndibunny/fake,
-/obj/item/toy/balloon/syndicate,
-/obj/item/clothing/under/misc/syndicate_souvenir,
-/obj/item/clothing/neck/tie/bunnytie/security,
-/turf/open/floor/mineral/plastitanium/red,
-/area/misc/condo)
-"di" = (
-/obj/machinery/vending/wardrobe/syndie_wardrobe/ghost_cafe{
-	contraband = list();
-	premium = list();
-	vend_reply = "Clown.";
-	products = list(/obj/item/clothing/accessory/clown_enjoyer_pin = 1);
-	zubbers_products = null
-	},
-/obj/effect/turf_decal/delivery,
+"cH" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/storage/box/zipties,
 /turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
 "eq" = (
@@ -167,6 +129,18 @@
 	icon_state = "engine"
 	},
 /area/misc/condo)
+"hN" = (
+/obj/effect/turf_decal/bot,
+/obj/machinery/light/directional/south,
+/obj/structure/rack,
+/obj/item/clothing/head/playbunnyears/syndicate/fake,
+/obj/item/clothing/neck/tie/bunnytie/syndicate,
+/obj/item/clothing/suit/jacket/tailcoat/syndicate/fake,
+/obj/item/clothing/under/syndicate/syndibunny/fake,
+/obj/item/toy/balloon/syndicate,
+/obj/item/clothing/under/misc/syndicate_souvenir,
+/turf/open/floor/mineral/plastitanium/red,
+/area/misc/condo)
 "ia" = (
 /obj/effect/turf_decal/tile/neutral/opposingcorners,
 /turf/open/indestructible/dark/textured,
@@ -186,6 +160,24 @@
 	icon_state = "rcircuit"
 	},
 /area/misc/condo)
+"im" = (
+/obj/effect/turf_decal/tile/neutral/opposingcorners,
+/obj/structure/table,
+/obj/item/storage/fancy/cigarettes/cigpack_syndicate{
+	pixel_y = 2;
+	pixel_x = 6
+	},
+/obj/item/lighter{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/cigarette/syndicate{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/obj/structure/sign/clock/directional/south,
+/turf/open/indestructible/dark/textured,
+/area/misc/condo)
 "in" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
@@ -196,11 +188,6 @@
 /turf/open/floor/iron/stairs/medium{
 	dir = 4
 	},
-/area/misc/condo)
-"iI" = (
-/obj/effect/turf_decal/siding/dark_red/end,
-/obj/structure/sign/flag/usa/directional/south,
-/turf/open/floor/mineral/plastitanium,
 /area/misc/condo)
 "jd" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/line{
@@ -336,22 +323,25 @@
 /obj/effect/turf_decal/skyrat_decals/syndicate/middle/right,
 /turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
-"nG" = (
-/obj/effect/turf_decal/tile/neutral/opposingcorners,
-/obj/structure/table,
-/obj/item/lighter{
-	pixel_x = -4;
-	pixel_y = 4
+"mV" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
 	},
-/obj/structure/sign/clock/directional/south,
-/obj/item/storage/fancy/cigarettes/cigpack_robust{
-	pixel_x = 6;
-	pixel_y = 2
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
 	},
-/obj/item/cigarette/robust{
-	pixel_x = -5;
-	pixel_y = 3
+/obj/structure/sign/flag/usa/directional/south,
+/turf/open/floor/mineral/plastitanium,
+/area/misc/condo)
+"nd" = (
+/obj/structure/railing/unbreakable,
+/obj/effect/turf_decal/arrows/red{
+	dir = 8
 	},
+/obj/effect/turf_decal/trimline/yellow/filled/warning{
+	dir = 8
+	},
+/obj/item/clothing/suit/armor/vest/capcarapace,
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "nY" = (
@@ -431,18 +421,6 @@
 /obj/effect/turf_decal/siding/dark_red{
 	dir = 9
 	},
-/turf/open/indestructible/dark/textured{
-	icon_state = "engine"
-	},
-/area/misc/condo)
-"qo" = (
-/obj/structure/rack,
-/obj/effect/turf_decal/siding/dark_red{
-	dir = 5
-	},
-/obj/effect/turf_decal/bot,
-/obj/item/clothing/accessory/armband/syndicate,
-/obj/item/restraints/handcuffs/fake,
 /turf/open/indestructible/dark/textured{
 	icon_state = "engine"
 	},
@@ -566,11 +544,6 @@
 	icon_state = "engine"
 	},
 /area/misc/condo)
-"wj" = (
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/storage/box,
-/turf/open/floor/mineral/plastitanium/red,
-/area/misc/condo)
 "wS" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark,
 /obj/effect/turf_decal/trimline/dark_red/filled/line,
@@ -623,6 +596,19 @@
 	},
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
+"Ad" = (
+/obj/structure/rack,
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 5
+	},
+/obj/effect/turf_decal/bot,
+/obj/item/clothing/accessory/armband/syndicate,
+/obj/item/assembly/flash/handheld,
+/obj/item/restraints/handcuffs,
+/turf/open/indestructible/dark/textured{
+	icon_state = "engine"
+	},
+/area/misc/condo)
 "Ae" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/line{
 	dir = 6
@@ -640,16 +626,6 @@
 /turf/open/indestructible/dark/textured{
 	icon_state = "engine"
 	},
-/area/misc/condo)
-"Ax" = (
-/obj/structure/railing/unbreakable,
-/obj/effect/turf_decal/arrows/red{
-	dir = 8
-	},
-/obj/effect/turf_decal/trimline/yellow/filled/warning{
-	dir = 8
-	},
-/turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "Bq" = (
 /obj/machinery/door/airlock/security/old/glass{
@@ -733,17 +709,15 @@
 /obj/machinery/shuttle_manipulator,
 /turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
-"EB" = (
-/obj/structure/table,
-/obj/item/flashlight/lamp{
-	pixel_x = -6;
-	pixel_y = 12
+"Ey" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
 	},
-/obj/item/restraints/handcuffs/fake{
-	pixel_x = 6;
-	pixel_y = -2
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
 	},
-/turf/open/indestructible/dark/textured,
+/obj/item/clothing/suit/armor/vest/capcarapace/syndicate,
+/turf/open/floor/wood/large,
 /area/misc/condo)
 "EK" = (
 /turf/closed/indestructible/hoteldoor/fakedoor{
@@ -772,6 +746,18 @@
 /turf/open/indestructible/dark/textured{
 	icon_state = "engine"
 	},
+/area/misc/condo)
+"GN" = (
+/obj/structure/table,
+/obj/item/flashlight/lamp{
+	pixel_x = -6;
+	pixel_y = 12
+	},
+/obj/item/restraints/handcuffs{
+	pixel_x = 6;
+	pixel_y = -2
+	},
+/turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "Hv" = (
 /obj/effect/turf_decal/trimline/dark_red/filled/line{
@@ -882,26 +868,24 @@
 /obj/machinery/shuttle_manipulator,
 /turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
-"Jt" = (
-/obj/structure/table/reinforced/plastitaniumglass,
+"Jx" = (
+/obj/effect/turf_decal/skyrat_decals/syndicate/middle/right,
 /obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 1
+	dir = 4
 	},
-/obj/structure/sign/warning/directional/west,
-/obj/item/toy/nuke{
-	pixel_y = 7;
-	name = "Model Nuclear Warhead";
-	desc = "This is a model of the famous Gorlex Marauders nuclear warhead. 'Some call it nuclear terrorism. We call it solutions'";
-	pixel_x = 1
-	},
-/obj/item/disk/nuclear/fake/obvious{
-	pixel_y = -8;
-	pixel_x = -3;
-	anchored = 1
-	},
+/turf/open/floor/mineral/plastitanium/red,
+/area/misc/condo)
+"JI" = (
+/obj/structure/sign/poster/contraband/random/directional/west,
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/restraints/handcuffs,
+/turf/open/floor/mineral/plastitanium/red,
+/area/misc/condo)
+"JK" = (
+/obj/machinery/light/small/directional/south,
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
-"Jw" = (
+"JS" = (
 /obj/structure/railing/unbreakable{
 	dir = 1
 	},
@@ -911,17 +895,10 @@
 /obj/effect/turf_decal/trimline/yellow/filled/warning{
 	dir = 8
 	},
-/turf/open/indestructible/dark/textured,
-/area/misc/condo)
-"Jx" = (
-/obj/effect/turf_decal/skyrat_decals/syndicate/middle/right,
-/obj/effect/turf_decal/siding/thinplating_new/dark{
-	dir = 4
+/obj/machinery/elevator_control_panel/directional/west{
+	pixel_y = 28;
+	pixel_x = -26
 	},
-/turf/open/floor/mineral/plastitanium/red,
-/area/misc/condo)
-"JK" = (
-/obj/machinery/light/small/directional/south,
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "KK" = (
@@ -960,33 +937,6 @@
 /turf/open/indestructible/dark/textured{
 	icon_state = "engine"
 	},
-/area/misc/condo)
-"LB" = (
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/effect/turf_decal/siding/thinplating_new/dark,
-/obj/item/toy/figure/syndie{
-	pixel_x = 9;
-	pixel_y = 11;
-	anchored = 1
-	},
-/obj/item/toy/mecha/seraph{
-	pixel_x = -3;
-	pixel_y = 14;
-	anchored = 1
-	},
-/obj/item/toy/figure/syndie{
-	pixel_x = 9;
-	pixel_y = 1;
-	anchored = 1
-	},
-/obj/machinery/room_controller/directional/west,
-/turf/open/indestructible/dark/textured,
-/area/misc/condo)
-"LQ" = (
-/obj/structure/sign/poster/contraband/random/directional/west,
-/obj/structure/table/reinforced/plastitaniumglass,
-/obj/item/restraints/handcuffs/fake,
-/turf/open/floor/mineral/plastitanium/red,
 /area/misc/condo)
 "Mq" = (
 /obj/machinery/computer,
@@ -1045,11 +995,31 @@
 "Pf" = (
 /turf/open/floor/iron/stairs,
 /area/misc/condo)
-"QI" = (
-/obj/effect/turf_decal/siding/dark_red/end{
-	dir = 1
+"Pj" = (
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/dark_red{
+	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium,
+/area/misc/condo)
+"Qv" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/effect/turf_decal/siding/thinplating_new/dark,
+/obj/item/toy/figure/syndie{
+	pixel_x = 9;
+	pixel_y = 13
+	},
+/obj/item/toy/mecha/seraph{
+	pixel_x = -3;
+	pixel_y = 18
+	},
+/obj/item/toy/figure/syndie{
+	pixel_x = 9;
+	pixel_y = 3
+	},
+/turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "QX" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -1060,6 +1030,22 @@
 	dir = 1
 	},
 /obj/effect/turf_decal/siding/thinplating_new/dark,
+/turf/open/indestructible/dark/textured,
+/area/misc/condo)
+"Ry" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/machinery/light/directional/west,
+/obj/item/toy/mecha/mauler{
+	pixel_y = 16
+	},
+/obj/item/toy/figure/syndie{
+	pixel_x = 8;
+	pixel_y = 3
+	},
+/obj/item/toy/figure/syndie{
+	pixel_x = 9;
+	pixel_y = -7
+	},
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "RH" = (
@@ -1098,6 +1084,24 @@
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
+/turf/open/indestructible/dark/textured,
+/area/misc/condo)
+"SW" = (
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/effect/turf_decal/siding/thinplating_new/dark{
+	dir = 1
+	},
+/obj/item/toy/nuke{
+	pixel_y = 7;
+	name = "Model Nuclear Warhead";
+	desc = "This is a model of the famous Gorlex Marauders nuclear warhead. 'Some call it nuclear terrorism. We call it solutions'";
+	pixel_x = 1
+	},
+/obj/item/disk/nuclear/fake/obvious{
+	pixel_y = -8;
+	pixel_x = -3
+	},
+/obj/machinery/room_controller/directional/west,
 /turf/open/indestructible/dark/textured,
 /area/misc/condo)
 "Tb" = (
@@ -1173,6 +1177,11 @@
 	icon_state = "engine"
 	},
 /area/misc/condo)
+"Za" = (
+/obj/machinery/vending/wardrobe/syndie_wardrobe/ghost_cafe,
+/obj/effect/turf_decal/delivery,
+/turf/open/floor/mineral/plastitanium/red,
+/area/misc/condo)
 "Zk" = (
 /obj/structure/table/wood/fancy/red,
 /obj/structure/sign/clock/directional/east,
@@ -1221,16 +1230,16 @@ ga
 jd
 jy
 ga
-aQ
-LB
-Jw
+Ry
+Qv
+JS
 yn
-Ax
-Jt
+nd
+SW
 ku
 qB
-wj
-LQ
+cH
+JI
 FL
 ga
 "}
@@ -1247,9 +1256,9 @@ Df
 in
 ac
 qB
-QI
+Pj
 wV
-iI
+mV
 ga
 "}
 (4,1,1) = {"
@@ -1267,7 +1276,7 @@ YG
 qB
 oH
 of
-cJ
+hN
 ga
 "}
 (5,1,1) = {"
@@ -1283,14 +1292,14 @@ pB
 Uk
 FV
 qB
-di
+Za
 of
 jO
 ga
 "}
 (6,1,1) = {"
 ga
-qo
+Ad
 um
 Pf
 Ia
@@ -1344,7 +1353,7 @@ qB
 "}
 (9,1,1) = {"
 ga
-EB
+GN
 ac
 EK
 Ak
@@ -1416,7 +1425,7 @@ ga
 "}
 (13,1,1) = {"
 ga
-pF
+Ey
 pF
 lU
 jQ
@@ -1447,7 +1456,7 @@ qB
 CH
 at
 jv
-nG
+im
 ga
 "}
 (15,1,1) = {"

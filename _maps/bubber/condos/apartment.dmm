@@ -39,6 +39,13 @@
 	},
 /turf/open/floor/wood/parquet,
 /area/misc/condo)
+"cy" = (
+/obj/machinery/light_switch/directional/north{
+	pixel_x = 18
+	},
+/obj/machinery/room_controller/directional/north,
+/turf/open/floor/carpet/lone,
+/area/misc/condo)
 "cz" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -144,12 +151,6 @@
 /obj/effect/turf_decal/siding/wood,
 /turf/open/floor/wood/tile,
 /area/misc/condo)
-"iM" = (
-/obj/structure/sign/poster/random/directional/south,
-/obj/structure/table,
-/obj/structure/towel_bin,
-/turf/open/floor/iron/freezer,
-/area/misc/condo)
 "jr" = (
 /obj/machinery/light_switch/directional/south,
 /turf/open/floor/carpet/donk,
@@ -173,14 +174,6 @@
 	dir = 1
 	},
 /turf/open/floor/wood/large,
-/area/misc/condo)
-"kl" = (
-/obj/machinery/computer/security/telescreen/entertainment/directional/east,
-/obj/effect/turf_decal/siding/wood{
-	dir = 6
-	},
-/obj/machinery/jukebox/no_access,
-/turf/open/floor/wood/parquet,
 /area/misc/condo)
 "kD" = (
 /obj/effect/turf_decal/siding/wood/corner,
@@ -256,13 +249,6 @@
 "wu" = (
 /turf/open/floor/wood/tile,
 /area/misc/condo)
-"ww" = (
-/obj/machinery/light_switch/directional/north{
-	pixel_x = 18
-	},
-/obj/machinery/room_controller/directional/north,
-/turf/open/floor/carpet/lone,
-/area/misc/condo)
 "wS" = (
 /obj/structure/closet/cabinet,
 /obj/machinery/light/dim/directional/north,
@@ -276,6 +262,16 @@
 /area/misc/condo)
 "xT" = (
 /turf/closed/wall,
+/area/misc/condo)
+"zA" = (
+/obj/machinery/computer/security/telescreen/entertainment/directional/east,
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/obj/machinery/jukebox{
+	req_access = null
+	},
+/turf/open/floor/wood/parquet,
 /area/misc/condo)
 "zY" = (
 /obj/item/kirbyplants/random,
@@ -292,14 +288,6 @@
 	dir = 9
 	},
 /turf/open/floor/wood/tile,
-/area/misc/condo)
-"Bq" = (
-/obj/machinery/computer/security/telescreen/entertainment/directional/north,
-/obj/effect/turf_decal/siding/wood{
-	dir = 1
-	},
-/obj/machinery/vending/dorms,
-/turf/open/floor/wood/parquet,
 /area/misc/condo)
 "BR" = (
 /obj/structure/chair/comfy/brown{
@@ -334,13 +322,6 @@
 "Ea" = (
 /obj/structure/chair/stool/bar/directional/north,
 /turf/open/floor/wood/tile,
-/area/misc/condo)
-"Ei" = (
-/obj/structure/flora/bush/large/style_random,
-/obj/structure/flora/bush/lavendergrass/style_random,
-/obj/structure/window/directional/west,
-/obj/structure/window/directional/north,
-/turf/open/floor/grass,
 /area/misc/condo)
 "EX" = (
 /obj/structure/table,
@@ -380,6 +361,14 @@
 /obj/effect/spawner/random/bedsheet/double,
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
+	},
+/turf/open/floor/wood/parquet,
+/area/misc/condo)
+"Je" = (
+/obj/structure/dresser,
+/obj/machinery/computer/security/telescreen/entertainment/directional/north,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
 	},
 /turf/open/floor/wood/parquet,
 /area/misc/condo)
@@ -431,6 +420,13 @@
 	},
 /turf/open/floor/iron/kitchen,
 /area/misc/condo)
+"Oh" = (
+/obj/structure/sign/poster/random/directional/south,
+/obj/machinery/vending/wallmed/directional/west,
+/obj/structure/table,
+/obj/structure/towel_bin,
+/turf/open/floor/iron/freezer,
+/area/misc/condo)
 "Ok" = (
 /obj/item/clothing/suit/jacket/miljacket,
 /obj/item/clothing/mask/bandana/skull/black{
@@ -450,12 +446,6 @@
 	},
 /obj/item/knife/kitchen,
 /turf/open/floor/mineral/titanium/tiled/white,
-/area/misc/condo)
-"PD" = (
-/obj/structure/flora/bush/grassy/style_random,
-/obj/structure/flora/bush/flowers_br/style_3,
-/obj/structure/window/directional/west,
-/turf/open/floor/grass,
 /area/misc/condo)
 "PK" = (
 /obj/structure/sign/poster/random/directional/south,
@@ -629,7 +619,7 @@ pm
 WX
 jx
 xT
-ww
+cy
 wb
 xT
 Dc
@@ -676,7 +666,7 @@ FN
 (6,1,1) = {"
 FN
 oZ
-Bq
+Je
 Mj
 jr
 xT
@@ -737,7 +727,7 @@ dS
 JW
 xT
 Mk
-iM
+Oh
 oZ
 FN
 "}
@@ -814,9 +804,9 @@ FN
 oZ
 gQ
 uX
-kl
-Ei
-PD
+zA
+RM
+kW
 xT
 Ok
 Ch

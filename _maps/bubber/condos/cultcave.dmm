@@ -1,89 +1,147 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"av" = (
+"ar" = (
 /obj/structure/flora/biolumi/mine/weaklight,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"aX" = (
-/obj/structure/barricade/wooden/crude,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"bd" = (
-/obj/structure/flora/rock,
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"bQ" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/rune/apocalypse,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"co" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"cw" = (
-/obj/effect/decal/cleanable/cobweb,
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/rack/wooden,
-/obj/item/clothing/glasses/blindfold{
-	pixel_x = 1;
-	pixel_y = 5
-	},
-/obj/item/clothing/mask/muzzle,
-/obj/item/restraints/handcuffs{
-	icon_state = "brass_manacles";
-	name = "cultist restraints";
-	pixel_x = 0;
-	pixel_y = -9
-	},
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"do" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"eg" = (
-/obj/item/toy/toy_dagger,
-/obj/effect/decal/cleanable/dirt/dust,
+"aC" = (
 /obj/structure/table/wood/shuttle_bar,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"fO" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/decal/cleanable/greenglow/ecto,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"hM" = (
-/obj/structure/flora/rock/icy/style_2,
-/turf/open/misc/grass/jungle,
-/area/misc/condo)
-"jk" = (
-/obj/structure/bed/double,
-/obj/item/bedsheet/cult/double,
+/obj/item/flashlight/flare/candle/infinite{
+	pixel_x = 8;
+	pixel_y = 9
+	},
+/obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
 /area/misc/condo)
-"kb" = (
-/obj/structure/flora/rock/pile,
-/obj/machinery/vending/dorms,
+"aS" = (
+/obj/structure/flora/bush/stalky/style_2,
+/turf/open/water{
+	planetary_atmos = 0
+	},
+/area/misc/condo)
+"by" = (
+/obj/machinery/room_controller/directional/north{
+	layer = 4.5
+	},
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"kr" = (
-/obj/effect/decal/cleanable/cobweb,
-/obj/effect/spawner/random/decoration/glowstick{
-	pixel_x = 10;
+"cy" = (
+/obj/structure/flora/rock,
+/turf/open/water{
+	planetary_atmos = 0
+	},
+/area/misc/condo)
+"dT" = (
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"fa" = (
+/obj/effect/decal/remains/xeno,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"gQ" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"jr" = (
+/obj/effect/decal/cleanable/rubble,
+/obj/structure/wall_torch/spawns_lit/directional/west,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"jx" = (
+/turf/open/floor/wood/large{
+	invisibility = 1
+	},
+/area/misc/condo)
+"kh" = (
+/obj/effect/decal/cleanable/blood/old{
+	pixel_x = -2;
+	pixel_y = -1
+	},
+/obj/effect/decal/remains/human{
+	pixel_x = -4;
+	pixel_y = 6
+	},
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"kD" = (
+/obj/structure/closet/secure_closet/personal/cabinet,
+/obj/item/hairbrush/tactical,
+/obj/item/serviette_pack,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"kS" = (
+/turf/open/misc/grass/jungle,
+/area/misc/condo)
+"lY" = (
+/obj/effect/decal/cleanable/rubble,
+/obj/structure/spacevine,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"mK" = (
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"nA" = (
+/obj/effect/decal/cleanable/dirt/dust{
+	pixel_x = 2;
+	pixel_y = -1
+	},
+/obj/effect/decal/remains/human{
+	pixel_x = -12;
 	pixel_y = 9
 	},
-/obj/item/flashlight/lantern/on{
-	pixel_x = -10;
-	pixel_y = 5
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"oZ" = (
+/obj/structure/table/wood,
+/obj/item/storage/backpack/satchel/flat{
+	pixel_x = 0;
+	pixel_y = 6
 	},
-/obj/merge_conflict_marker{
-	name = "---Merge Conflict Marker---";
-	
-	desc = "A best-effort merge was performed. You must resolve this conflict yourself (manually) and remove this object once complete."
+/turf/open/floor/wood/large{
+	invisibility = 1
 	},
+/area/misc/condo)
+"pm" = (
+/obj/structure/destructible/cult/item_dispenser/archives/library,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"pv" = (
+/obj/structure/flora/grass/jungle/a/style_4{
+	pixel_x = 23;
+	pixel_y = 0
+	},
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"pD" = (
+/obj/structure/flora/grass/jungle/a/style_4{
+	pixel_x = 3;
+	pixel_y = 39
+	},
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"tE" = (
+/obj/effect/supplypod_rubble,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"tZ" = (
+/obj/structure/destructible/cult/pants_altar,
+/obj/item/toy/toy_dagger,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"uX" = (
+/obj/structure/spacevine,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"wb" = (
+/obj/structure/flora/rock/pile,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"wl" = (
 /obj/effect/decal/cleanable/cobweb,
 /obj/effect/spawner/random/decoration/glowstick{
 	pixel_x = 10;
@@ -96,122 +154,12 @@
 /obj/effect/gibspawner/human/bodypartless,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"lQ" = (
-/obj/structure/flora/rock/pile,
-/obj/structure/flora/rock/pile/jungle/style_2,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"nw" = (
-/obj/item/flashlight/lantern/on{
-	pixel_x = 9;
-	pixel_y = 9
-	},
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"nS" = (
-/obj/effect/decal/cleanable/dirt/dust{
-	pixel_x = 2;
-	pixel_y = -1
-	},
-/obj/effect/decal/remains/human{
-	pixel_x = -12;
-	pixel_y = 9
-	},
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"oP" = (
-/obj/structure/flora/grass/jungle/a/style_4{
-	pixel_x = 23;
-	pixel_y = 0
-	},
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"oQ" = (
-/obj/effect/decal/cleanable/rubble,
-/obj/structure/wall_torch/spawns_lit/directional/west,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"ry" = (
-/turf/closed/mineral/random/asteroid/rockplanet/labor,
-/area/misc/condo)
-"rZ" = (
-/obj/effect/supplypod_rubble,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"sr" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/machinery/door/morgue,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"sZ" = (
-/obj/effect/decal/cleanable/rubble,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"wg" = (
-/obj/effect/decal/cleanable/blood/old,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood/large,
-/area/misc/condo)
-"yg" = (
-/obj/machinery/room_controller/directional/north{
-	layer = 3.5
-	},
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"yX" = (
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/machinery/portable_atmospherics/scrubber,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"AH" = (
-/obj/structure/mineral_door/wood,
-/obj/structure/barricade/wooden/crude,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"Bt" = (
-/obj/structure/flora/rock/style_4,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"BJ" = (
-/obj/structure/table/wood,
-/obj/effect/spawner/random/food_or_drink/booze{
-	pixel_x = -8;
-	pixel_y = 6
-	},
-/obj/effect/spawner/random/food_or_drink/dinner{
-	pixel_x = 4;
-	pixel_y = 5
-	},
-/turf/open/floor/wood/large{
-	invisibility = 1
-	},
-/area/misc/condo)
-"Cb" = (
-/turf/closed/mineral/random/asteroid/rockplanet/labor{
-	pixel_x = 0;
-	pixel_y = 0
-	},
-/area/misc/condo)
-"CA" = (
-/obj/structure/table/wood,
-/turf/open/floor/wood/large{
-	invisibility = 1
-	},
-/area/misc/condo)
-"DU" = (
+"wu" = (
 /obj/structure/flora/rock,
-/turf/open/water{
-	planetary_atmos = 0
-	},
-/area/misc/condo)
-"Ec" = (
-/obj/structure/flora/grass/jungle/a/style_4{
-	pixel_x = 3;
-	pixel_y = 39
-	},
+/obj/effect/decal/cleanable/cobweb/cobweb2,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"EP" = (
+"wS" = (
 /obj/structure/closet/crate,
 /obj/item/flashlight{
 	pixel_x = 3;
@@ -240,88 +188,68 @@
 	},
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"EU" = (
-/obj/effect/decal/cleanable/rubble,
+"xT" = (
 /obj/structure/spacevine,
+/turf/closed/mineral/random/asteroid/rockplanet/labor,
+/area/misc/condo)
+"zY" = (
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/decal/cleanable/greenglow/ecto,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"Fa" = (
-/obj/effect/decal/cleanable/blood/old{
-	pixel_x = -2;
-	pixel_y = -1
-	},
-/obj/effect/decal/remains/human{
-	pixel_x = -4;
-	pixel_y = 6
-	},
+"Ae" = (
+/obj/structure/flora/rock/style_4,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"FY" = (
-/turf/open/misc/grass/jungle,
-/area/misc/condo)
-"Gn" = (
-/obj/structure/table/wood/shuttle_bar,
-/obj/item/flashlight/flare/candle/infinite{
-	pixel_x = 8;
-	pixel_y = 9
-	},
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/effect/decal/cleanable/dirt/dust,
-/turf/open/floor/wood,
-/area/misc/condo)
-"Gx" = (
+"AO" = (
 /obj/structure/spacevine,
 /turf/open/water{
 	planetary_atmos = 0
 	},
 /area/misc/condo)
-"Hc" = (
-/turf/closed/indestructible/hoteldoor/fakedoor,
-/area/misc/condo)
-"HH" = (
-/obj/item/crowbar,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"Ir" = (
-/obj/structure/dresser,
+"BF" = (
+/obj/effect/decal/cleanable/cobweb,
 /obj/effect/decal/cleanable/dirt/dust,
+/obj/structure/rack/wooden,
+/obj/item/clothing/glasses/blindfold{
+	pixel_x = 1;
+	pixel_y = 5
+	},
+/obj/item/clothing/mask/muzzle,
+/obj/item/restraints/handcuffs{
+	icon_state = "brass_manacles";
+	name = "cultist restraints";
+	pixel_x = 0;
+	pixel_y = -9
+	},
 /turf/open/floor/wood/large,
 /area/misc/condo)
-"Jb" = (
-/obj/structure/flora/bush/stalky/style_2,
-/turf/open/water{
-	planetary_atmos = 0
-	},
-/area/misc/condo)
-"Jc" = (
-/obj/structure/flora/rock/pile/jungle/large,
-/turf/open/misc/grass/jungle,
-/area/misc/condo)
-"JN" = (
-/obj/structure/flora/rock/icy/style_3,
-/obj/effect/decal/cleanable/cobweb/cobweb2,
-/obj/effect/heretic_rune,
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"Kl" = (
-/obj/item/forging/incomplete/pickaxe{
-	pixel_x = -12;
-	pixel_y = -1
-	},
-/turf/open/misc/dirt/jungle/dark,
-/area/misc/condo)
-"Mg" = (
+"Dc" = (
 /obj/structure/flora/ocean/glowweed{
 	pixel_x = 15;
 	pixel_y = 12
 	},
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"Mh" = (
-/obj/structure/spacevine,
-/turf/closed/mineral/random/asteroid/rockplanet/labor,
+"DR" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/rune/apocalypse,
+/turf/open/floor/wood/large,
 /area/misc/condo)
-"Mo" = (
+"DX" = (
+/obj/effect/decal/cleanable/rubble,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"Ea" = (
+/obj/structure/mineral_door/wood,
+/obj/structure/barricade/wooden/crude,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"EX" = (
+/obj/structure/flora/rock/pile/jungle/large,
+/turf/open/misc/grass/jungle,
+/area/misc/condo)
+"Gv" = (
 /obj/effect/decal/cleanable/ash/large{
 	pixel_x = -25;
 	pixel_y = 12
@@ -329,318 +257,379 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood/large,
 /area/misc/condo)
-"Mu" = (
-/turf/open/water{
-	planetary_atmos = 0
+"Ig" = (
+/turf/closed/mineral/random/asteroid/rockplanet/labor{
+	pixel_x = 0;
+	pixel_y = 0
 	},
 /area/misc/condo)
-"MH" = (
+"Ix" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/machinery/door/morgue,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"Je" = (
+/obj/structure/wall_torch/spawns_lit/directional/north,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"Nd" = (
+"JW" = (
+/obj/structure/bed/double,
+/obj/item/bedsheet/cult/double,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood,
+/area/misc/condo)
+"LC" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood/large,
 /area/misc/condo)
-"PC" = (
-/obj/effect/decal/cleanable/dirt/dust,
-/obj/structure/table/wood/shuttle_bar,
-/turf/open/floor/wood/large,
+"Mj" = (
+/turf/closed/indestructible/hoteldoor/fakedoor,
 /area/misc/condo)
-"RI" = (
-/obj/effect/decal/remains/xeno,
+"Mk" = (
+/obj/structure/flora/rock/icy/style_3,
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/effect/heretic_rune,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"Ud" = (
+"Np" = (
+/turf/open/water{
+	planetary_atmos = 0
+	},
+/area/misc/condo)
+"NX" = (
+/obj/item/forging/incomplete/pickaxe{
+	pixel_x = -12;
+	pixel_y = -1
+	},
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"Oh" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/random/food_or_drink/booze{
+	pixel_x = -8;
+	pixel_y = 6
+	},
+/obj/effect/spawner/random/food_or_drink/dinner{
+	pixel_x = 4;
+	pixel_y = 5
+	},
 /turf/open/floor/wood/large{
 	invisibility = 1
 	},
 /area/misc/condo)
-"VW" = (
-/obj/structure/closet/secure_closet/personal/cabinet,
-/obj/item/hairbrush/tactical,
-/obj/item/serviette_pack,
+"PK" = (
+/obj/structure/flora/rock/icy/style_2,
+/turf/open/misc/grass/jungle,
+/area/misc/condo)
+"QJ" = (
+/obj/structure/dresser,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood/large,
 /area/misc/condo)
-"XE" = (
+"SV" = (
 /obj/structure/bed/maint,
 /turf/open/misc/dirt/jungle/dark,
 /area/misc/condo)
-"YM" = (
-/obj/structure/spacevine,
+"UU" = (
+/obj/item/crowbar,
 /turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"UY" = (
+/obj/item/flashlight/lantern/on{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"Wl" = (
+/obj/effect/decal/cleanable/cobweb/cobweb2,
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"WX" = (
+/obj/structure/flora/rock/pile,
+/obj/structure/flora/rock/pile/jungle/style_2,
+/turf/open/misc/dirt/jungle/dark,
+/area/misc/condo)
+"YW" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/wood/large,
+/area/misc/condo)
+"Zq" = (
+/turf/closed/mineral/random/asteroid/rockplanet/labor,
 /area/misc/condo)
 
 (1,1,1) = {"
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-ry
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
 "}
 (2,1,1) = {"
-ry
-ry
-Hc
-ry
-ry
-ry
-kr
-MH
-EP
-oQ
-ry
-ry
-ry
-ry
-ry
+Zq
+Zq
+Mj
+Zq
+Zq
+Zq
+wl
+dT
+wS
+jr
+Zq
+Zq
+Zq
+Zq
+Zq
 "}
 (3,1,1) = {"
-ry
-ry
-MH
-MH
-ry
-ry
-rZ
-Kl
-MH
-MH
-MH
-XE
-ry
-ry
-ry
+Zq
+Zq
+by
+dT
+Zq
+Zq
+tE
+NX
+dT
+dT
+dT
+SV
+Zq
+Zq
+Zq
 "}
 (4,1,1) = {"
-ry
-aX
-yg
-MH
-sZ
-ry
-Cb
-Cb
-yX
-nw
-MH
-MH
-MH
-BJ
-ry
+Zq
+Zq
+Je
+dT
+DX
+Zq
+Ig
+Ig
+Wl
+UY
+dT
+dT
+dT
+Oh
+Zq
 "}
 (5,1,1) = {"
-ry
-ry
-ry
-sZ
-sZ
-Fa
-Cb
-Cb
-Mh
-Mh
-YM
-sZ
-Ud
-CA
-ry
+Zq
+Zq
+Zq
+DX
+DX
+kh
+Ig
+Ig
+xT
+xT
+uX
+DX
+jx
+oZ
+Zq
 "}
 (6,1,1) = {"
-ry
-ry
-ry
-bd
-MH
-MH
-sZ
-Mh
-Mh
-Mh
-YM
-ry
-ry
-ry
-ry
+Zq
+Zq
+Zq
+wu
+dT
+dT
+DX
+xT
+xT
+xT
+uX
+Zq
+Zq
+Zq
+Zq
 "}
 (7,1,1) = {"
-ry
-ry
-ry
-ry
-av
-MH
-MH
-MH
-EU
-YM
-MH
-MH
-ry
-ry
-ry
+Zq
+Zq
+Zq
+Zq
+ar
+dT
+dT
+dT
+lY
+uX
+dT
+dT
+Zq
+Zq
+Zq
 "}
 (8,1,1) = {"
-ry
-cw
-ry
-ry
-sZ
-MH
-MH
-MH
-Mh
-fO
-MH
-MH
-Bt
-ry
-ry
+Zq
+BF
+Zq
+Zq
+DX
+dT
+dT
+dT
+xT
+zY
+dT
+dT
+Ae
+Zq
+Zq
 "}
 (9,1,1) = {"
-ry
-do
-ry
-ry
-ry
-Cb
-JN
-MH
-ry
-ry
-RI
-oP
-MH
-kb
-ry
+Zq
+gQ
+Zq
+Zq
+Zq
+Ig
+Mk
+dT
+Zq
+Zq
+fa
+pv
+dT
+wb
+Zq
 "}
 (10,1,1) = {"
-ry
-sr
-ry
-ry
-ry
-Cb
-ry
-HH
-ry
-ry
-ry
-Mg
-MH
-Ec
-ry
+Zq
+Ix
+Zq
+Zq
+Zq
+Ig
+Zq
+UU
+Zq
+Zq
+Zq
+Dc
+dT
+pD
+Zq
 "}
 (11,1,1) = {"
-ry
-do
-do
-do
-Nd
-do
-AH
-MH
-ry
-ry
-ry
-lQ
-MH
-MH
-ry
+Zq
+gQ
+gQ
+gQ
+LC
+gQ
+Ea
+dT
+Zq
+Zq
+Zq
+WX
+dT
+dT
+Zq
 "}
 (12,1,1) = {"
-ry
-eg
-nS
-do
-bQ
-do
-ry
-ry
-ry
-ry
-DU
-Mu
-Jc
-FY
-ry
+Zq
+tZ
+nA
+gQ
+DR
+gQ
+Zq
+Zq
+Zq
+Zq
+cy
+Np
+EX
+kS
+Zq
 "}
 (13,1,1) = {"
-ry
-PC
-Mo
-do
-wg
-do
-ry
-ry
-ry
-Jb
-Mu
-Mu
-Mu
-hM
-ry
+Zq
+pm
+Gv
+gQ
+YW
+gQ
+Zq
+Zq
+Zq
+aS
+Np
+Np
+Np
+PK
+Zq
 "}
 (14,1,1) = {"
-ry
-do
-do
-do
-do
-do
-ry
-Mh
-Mh
-Gx
-Mu
-Mu
-Mu
-Mu
-ry
+Zq
+gQ
+gQ
+gQ
+gQ
+gQ
+Zq
+xT
+xT
+AO
+Np
+Np
+Np
+Np
+Zq
 "}
 (15,1,1) = {"
-ry
-co
-Ir
-jk
-Gn
-VW
-ry
-Mh
-Gx
-Gx
-Gx
-Mu
-Mu
-Mu
-ry
+Zq
+mK
+QJ
+JW
+aC
+kD
+Zq
+xT
+AO
+AO
+AO
+Np
+Np
+Np
+Zq
 "}
 (16,1,1) = {"
-ry
-ry
-ry
-ry
-ry
-ry
-ry
-Mh
-Mh
-Mh
-Mh
-ry
-ry
-ry
-ry
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+Zq
+xT
+xT
+xT
+xT
+Zq
+Zq
+Zq
+Zq
 "}

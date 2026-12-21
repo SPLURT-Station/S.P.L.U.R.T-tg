@@ -1,154 +1,49 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"aa" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
+"aj" = (
+/obj/structure/table/wood/shuttle_bar,
+/obj/item/storage/box/matches,
+/obj/item/cigarette/cigar{
+	pixel_x = 7;
+	pixel_y = 10
 	},
-/area/misc/condo)
-"ag" = (
-/obj/machinery/light/broken/directional/north,
-/obj/structure/showcase/fakeid{
-	name = "research console"
+/obj/machinery/firealarm/directional/west{
+	soundloop = /datum/looping_sound/firealarm;
+	appearance_power_state = 0;
+	is_operational = 0
 	},
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"ai" = (
-/obj/effect/decal/cleanable/dirt,
-/turf/closed/indestructible/hoteldoor{
-	icon_state = "closed";
-	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"aW" = (
-/obj/item/stack/sheet/mineral/titanium{
-	pixel_x = -7;
-	pixel_y = 5
-	},
-/obj/structure/cable,
-/turf/closed/indestructible/titanium{
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"bp" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /turf/open/indestructible/hotelwood{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"bM" = (
-/obj/structure/grille/broken,
-/turf/open/space/basic,
-/area/misc/condo)
-"cm" = (
-/obj/item/wallframe/light_fixture{
-	pixel_x = -7;
-	pixel_y = 6
-	},
-/obj/item/stack/cable_coil/cut,
-/obj/item/light/tube/broken,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"cr" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/effect/mapping_helpers/damaged_window,
-/turf/open/indestructible/plating,
-/area/misc/condo)
-"de" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/portable_atmospherics/scrubber,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"dw" = (
+"ay" = (
 /obj/effect/mapping_helpers/broken_floor,
-/obj/structure/reagent_dispensers/watertank,
+/obj/effect/spawner/random/trash/moisture_trap,
 /turf/open/indestructible/plating{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"dH" = (
+"aD" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/mob_spawn/corpse/human/scientist,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"aG" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/effect/decal/cleanable/dirt,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
+/turf/closed/indestructible/titanium,
+/area/misc/condo)
+"bl" = (
+/obj/structure/sign/poster/official/safety_internals/directional/north,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"dP" = (
-/turf/closed/indestructible/hoteldoor{
-	icon_state = "closed";
-	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"el" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/turf/closed/indestructible/titanium{
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"es" = (
-/obj/item/wallframe/intercom,
-/turf/closed/indestructible/titanium{
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"eN" = (
-/obj/effect/spawner/random/trash/grime,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"fv" = (
-/obj/structure/girder/reinforced,
-/obj/item/stack/sheet/mineral/titanium{
-	pixel_x = -7;
-	pixel_y = 5
-	},
+"cA" = (
 /obj/effect/mapping_helpers/broken_floor,
-/turf/open/indestructible/plating,
-/area/misc/condo)
-"fG" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/turf/open/floor/wood/tile{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"fK" = (
-/obj/structure/showcase{
-	icon = 'icons/obj/machines/research.dmi';
-	icon_state = "protolathe";
-	name = "Science Protolathe";
-	desc = "A special protolathe with a built in interface meant for departmental usage, with built in ExoSync receivers allowing it to print designs researched that match its ROM-encoded department type."
-	},
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"fZ" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/machinery/light/broken/directional/north,
-/obj/machinery/vending/hydronutrients,
-/obj/effect/mapping_helpers/broken_machine,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"gF" = (
-/obj/effect/mapping_helpers/burnt_floor,
 /obj/machinery/hydroponics/constructable,
 /obj/effect/mapping_helpers/broken_machine,
 /turf/open/indestructible/dark/textured{
@@ -156,7 +51,60 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"hm" = (
+"cK" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/machinery/light/red/dim/directional/south,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"cO" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"dS" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"dY" = (
+/obj/machinery/modular_computer/preset/research{
+	is_operational = 0;
+	name = "Research Terminal";
+	desc = "A stationary Research computer. This one appears to have been wiped clean and displays an Evactuation order."
+	},
+/obj/machinery/light/broken/directional/north,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"eM" = (
+/obj/machinery/rnd/production/protolathe/department/science{
+	on_station_lathe = 0;
+	is_operational = 0;
+	name = "Cloning Lab Lathe"
+	},
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"eZ" = (
+/obj/structure/chair/comfy/brown{
+	dir = 8
+	},
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"fM" = (
 /obj/machinery/firealarm/directional/west{
 	soundloop = /datum/looping_sound/firealarm;
 	appearance_power_state = 0;
@@ -171,20 +119,97 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"ho" = (
-/obj/machinery/gulag_teleporter{
-	is_operational = 0;
-	name = "Cloning Chamber";
-	desc = "A deactivated Cloning Pod designed for the Hydroponics Research Wing."
-	},
-/obj/effect/mapping_helpers/broken_machine,
+"gg" = (
+/obj/machinery/room_controller/directional/south,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"hu" = (
-/obj/structure/closet/l3closet/scientist{
+"gG" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/turf/closed/indestructible/hoteldoor{
+	icon_state = "closed";
+	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"ia" = (
+/obj/item/wallframe/intercom,
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"jp" = (
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"jx" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/damaged_window,
+/obj/effect/mapping_helpers/damaged_window,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"jK" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/machinery/light/broken/directional/north,
+/obj/machinery/vending/hydronutrients,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"jV" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/damaged_window,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"kg" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"kG" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"kJ" = (
+/obj/structure/table/wood/shuttle_bar,
+/obj/machinery/light/very_dim/directional/east,
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"kX" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/effect/turf_decal/vg_decals/atmos/air,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"lz" = (
+/obj/structure/cable,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"me" = (
+/obj/structure/closet/emcloset{
 	anchored = 1
 	},
 /turf/open/indestructible/dark/textured{
@@ -192,15 +217,33 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"hW" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/structure/grille/broken,
-/obj/structure/cable,
+"ms" = (
+/obj/structure/sign/departments/engineering/directional/west,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"mv" = (
+/obj/item/melee/baton/security/cattleprod{
+	pixel_x = -6;
+	pixel_y = 6;
+	preload_cell_type = /obj/item/stock_parts/power_store/cell/hyper
+	},
+/obj/effect/decal/cleanable/blood/old,
+/obj/item/restraints/handcuffs/cable/yellow,
 /turf/open/indestructible/plating{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"ip" = (
+"mH" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/portable_atmospherics/scrubber,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"mL" = (
 /obj/item/paperwork,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/indestructible/dark/textured{
@@ -208,120 +251,29 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"iA" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/door/airlock/maintenance_hatch,
-/obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"jk" = (
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"jq" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/door/airlock/engineering,
-/obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"jR" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"lD" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"lO" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/light/red/dim/directional/north,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"lP" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/effect/mapping_helpers/damaged_window,
+"nx" = (
 /obj/structure/cable,
-/obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/plating,
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
 /area/misc/condo)
-"mb" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/machinery/light/red/dim/directional/south,
+"nV" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"mf" = (
-/obj/structure/sign/departments/engineering/directional/west,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"mo" = (
-/obj/structure/closet/secure_closet/personal/cabinet{
-	anchored = 1
-	},
-/obj/machinery/light/red/dim/directional/east,
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"mS" = (
-/obj/structure/table/wood/shuttle_bar,
-/obj/machinery/light/very_dim/directional/east,
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"nf" = (
-/obj/machinery/light/red/dim/directional/south,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"ng" = (
-/obj/item/flashlight,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"nI" = (
+"oe" = (
+/obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"ok" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
 	},
 /area/misc/condo)
-"pt" = (
+"oW" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
@@ -330,17 +282,7 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"qq" = (
-/obj/structure/showcase/machinery/oldpod/used{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/broken_machine,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"qt" = (
+"pz" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /obj/structure/table/wood/shuttle_bar,
@@ -355,59 +297,129 @@
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"qY" = (
-/obj/structure/cable,
+"qg" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"qm" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/indestructible/plating{
+/turf/open/floor/wood/tile{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"rc" = (
-/obj/item/wallframe/firecloset,
-/turf/closed/indestructible/titanium{
+"qp" = (
+/obj/structure/bed/double,
+/obj/item/bedsheet/hop/double,
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"qA" = (
+/obj/structure/closet/secure_closet/personal/cabinet{
+	anchored = 1
+	},
+/obj/machinery/light/red/dim/directional/east,
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"rs" = (
+/obj/structure/cable,
+/turf/closed/indestructible/reinforced,
+/area/misc/condo)
+"rV" = (
+/obj/machinery/vending/hydroseeds,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"rX" = (
+/obj/structure/closet/crate/internals,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"sH" = (
+/turf/closed/indestructible/hoteldoor{
+	icon_state = "closed";
+	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
 	baseturfs = /turf/open/indestructible/plating
 	},
 /area/misc/condo)
-"rS" = (
-/obj/item/stack/rods{
-	amount = 12
+"tb" = (
+/obj/structure/broken_flooring/plating/always_floorplane/directional,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
 	},
+/area/misc/condo)
+"tY" = (
+/obj/structure/grille/broken,
+/turf/open/space/basic,
+/area/misc/condo)
+"ua" = (
+/obj/item/stack/sheet/mineral/titanium{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/effect/mapping_helpers/burnt_floor,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"uG" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/obj/machinery/light/red/dim/directional/west,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"uL" = (
+/obj/item/wallframe/light_fixture{
+	pixel_x = -7;
+	pixel_y = 6
+	},
+/obj/item/stack/cable_coil/cut,
+/obj/item/light/tube/broken,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"uN" = (
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+/turf/open/floor/wood/tile{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"vu" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/light/red/dim/directional/north,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"vI" = (
+/obj/machinery/light/red/dim/directional/west,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"vJ" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/structure/cable,
 /obj/effect/mapping_helpers/damaged_window,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"sc" = (
-/obj/structure/closet/emcloset{
-	anchored = 1
-	},
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"ts" = (
 /obj/structure/cable,
-/obj/machinery/atmospherics/components/tank/air/layer2,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
+/turf/open/indestructible/plating,
 /area/misc/condo)
-"un" = (
-/obj/machinery/hydroponics/constructable,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"uu" = (
+"wn" = (
 /obj/structure/closet/firecloset{
 	anchored = 1
 	},
@@ -416,173 +428,87 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"uv" = (
-/obj/machinery/room_controller/directional/south,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"vg" = (
-/obj/structure/cable,
-/obj/structure/closet,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"vj" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/structure/cable,
-/obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/plating,
-/area/misc/condo)
-"vs" = (
-/obj/structure/sign/poster/official/safety_internals/directional/north,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"vv" = (
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+"wr" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"vw" = (
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"vD" = (
-/obj/machinery/door/airlock/research,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/structure/cable,
 /obj/machinery/door/firedoor/closed,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"wd" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
-/obj/machinery/light/red/dim/directional/south,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"wt" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+"yg" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
 /turf/open/floor/wood/tile{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"wL" = (
+"yT" = (
+/obj/effect/decal/cleanable/blood/splatter,
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/door/airlock/maintenance_hatch,
-/obj/machinery/door/firedoor/closed,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/item/flashlight,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"xg" = (
+"yZ" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/components/tank/air/layer2,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"zG" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Ak" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/turf/open/floor/wood/tile{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Au" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/effect/spawner/random/structure/closet_maintenance,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Ax" = (
+/obj/item/wallframe/firecloset,
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"AA" = (
 /obj/structure/filingcabinet,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"xh" = (
+"Bl" = (
+/obj/machinery/power/smes,
 /obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/turf/closed/indestructible/hoteldoor{
-	icon_state = "closed";
-	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"xN" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/structure/cable,
-/obj/effect/mapping_helpers/damaged_window,
 /turf/open/indestructible/plating{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"yz" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/effect/turf_decal/vg_decals/atmos/air,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"zH" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/turf/open/floor/wood/tile{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"AC" = (
-/obj/structure/dresser,
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Bp" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
+"Bu" = (
+/obj/machinery/door/airlock/rd,
 /obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"BY" = (
-/obj/structure/trash_pile,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Cz" = (
-/obj/machinery/hydroponics/constructable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"CU" = (
-/obj/item/crowbar/large,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"Dq" = (
-/obj/machinery/light/red/dim/directional/west,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"DD" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/vending/dorms,
 /turf/open/indestructible/hotelwood{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"Fv" = (
+"BE" = (
 /obj/structure/table/reinforced/plasmarglass,
 /obj/machinery/recharger,
 /obj/item/paper_bin/carbon{
@@ -602,80 +528,148 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"FO" = (
-/obj/item/stack/sheet/mineral/titanium{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/effect/mapping_helpers/burnt_floor,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"Gm" = (
-/obj/structure/grille/broken,
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Go" = (
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"Gv" = (
+"Cd" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/structure/cable,
 /turf/open/indestructible/plating{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"Hj" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
+"Cq" = (
+/obj/machinery/door/airlock/research,
+/obj/machinery/door/firedoor/closed,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"Hl" = (
-/turf/closed/indestructible/titanium{
-	baseturfs = /turf/open/indestructible/plating
+"CM" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/firedoor/closed,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"Ii" = (
-/obj/effect/mapping_helpers/broken_floor,
+"Dc" = (
+/obj/structure/trash_pile,
 /turf/open/indestructible/plating{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"JF" = (
+"DS" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Ed" = (
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Ew" = (
+/obj/effect/mapping_helpers/burnt_floor,
+/obj/machinery/hydroponics/constructable,
+/obj/effect/mapping_helpers/broken_machine,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"EB" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Fc" = (
+/obj/structure/closet/l3closet/scientist{
+	anchored = 1
+	},
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"FB" = (
+/obj/machinery/light/red/dim/directional/south,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Gq" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/structure/grille/broken,
+/obj/structure/cable,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Ht" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/structure/cable,
+/obj/machinery/light/red/dim/directional/south,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"IN" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/structure/cable,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"IP" = (
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/effect/decal/cleanable/dirt,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"IY" = (
+/obj/item/crowbar/large,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Jr" = (
 /turf/closed/indestructible/titanium,
 /area/misc/condo)
-"JJ" = (
-/obj/structure/cable,
-/turf/open/indestructible/plating{
+"Ju" = (
+/obj/item/clothing/shoes/magboots/advance,
+/obj/item/clothing/shoes/magboots/advance{
+	pixel_x = 4;
+	pixel_y = -8
+	},
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Ka" = (
+/turf/open/indestructible/hotelwood{
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"KM" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/effect/mapping_helpers/damaged_window,
-/obj/structure/cable,
-/turf/open/indestructible/plating,
-/area/misc/condo)
-"Lx" = (
-/obj/structure/cable,
-/turf/closed/indestructible/titanium{
-	baseturfs = /turf/open/indestructible/plating
-	},
-/area/misc/condo)
-"LK" = (
+"KJ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/structure/cable,
@@ -685,7 +679,49 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"LZ" = (
+"Lo" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/door/airlock/engineering,
+/obj/machinery/door/firedoor/closed,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Lz" = (
+/obj/structure/dresser,
+/turf/open/indestructible/hotelwood{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Mc" = (
+/turf/open/space/basic,
+/area/misc/condo)
+"My" = (
+/obj/item/stack/sheet/mineral/titanium{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/structure/cable,
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"ME" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/structure/reagent_dispensers/watertank,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"MK" = (
+/obj/effect/decal/cleanable/dirt,
+/turf/closed/indestructible/hoteldoor{
+	icon_state = "closed";
+	icon = 'modular_skyrat/modules/aesthetics/airlock/icons/airlocks/station2/glass.dmi';
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"Nb" = (
 /obj/item/stack/rods{
 	amount = 8
 	},
@@ -696,86 +732,12 @@
 	force_no_gravity = 1
 	},
 /area/misc/condo)
-"Mg" = (
-/obj/structure/bed/double,
-/obj/item/bedsheet/hop/double,
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"MF" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/effect/spawner/random/structure/closet_maintenance,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"MM" = (
-/obj/machinery/vending/hydroseeds,
-/obj/effect/mapping_helpers/broken_machine,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"MS" = (
-/obj/machinery/power/smes,
-/obj/structure/cable,
-/obj/effect/mapping_helpers/broken_machine,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"MV" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/effect/spawner/random/trash/moisture_trap,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"NN" = (
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Od" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/machinery/firealarm/directional/west{
-	soundloop = /datum/looping_sound/firealarm;
-	appearance_power_state = 0;
-	is_operational = 0
-	},
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"OB" = (
-/obj/machinery/door/airlock/rd,
-/obj/machinery/door/firedoor/closed,
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Px" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/machinery/hydroponics/constructable,
-/obj/effect/mapping_helpers/broken_machine,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"PN" = (
-/obj/structure/broken_flooring/plating/always_floorplane/directional,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"PO" = (
+"Oe" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/effect/mapping_helpers/damaged_window,
 /turf/open/indestructible/plating,
 /area/misc/condo)
-"QL" = (
+"PC" = (
 /obj/machinery/firealarm/directional/north{
 	soundloop = /datum/looping_sound/firealarm;
 	appearance_power_state = 0;
@@ -787,132 +749,21 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"QT" = (
+"PP" = (
+/obj/effect/mapping_helpers/broken_floor,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
 /obj/structure/cable,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"QK" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /turf/closed/indestructible/titanium,
 /area/misc/condo)
-"Rf" = (
-/turf/open/indestructible/dark/textured{
-	icon = 'modular_zubbers/icons/space/space.dmi';
-	icon_state = "space";
-	name = "space"
-	},
-/area/misc/condo)
-"Rz" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"RD" = (
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/structure/cable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"RN" = (
-/obj/effect/mapping_helpers/burnt_floor,
-/obj/machinery/hydroponics/constructable,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"Sr" = (
-/turf/open/space/basic,
-/area/misc/condo)
-"Tp" = (
-/obj/effect/decal/cleanable/blood/splatter,
-/obj/structure/cable,
-/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
-/obj/item/flashlight,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"TC" = (
-/obj/structure/table/wood/shuttle_bar,
-/obj/item/storage/box/matches,
-/obj/item/cigarette/cigar{
-	pixel_x = 7;
-	pixel_y = 10
-	},
-/obj/machinery/firealarm/directional/west{
-	soundloop = /datum/looping_sound/firealarm;
-	appearance_power_state = 0;
-	is_operational = 0
-	},
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"TI" = (
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer4,
-/obj/machinery/light/red/dim/directional/west,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"TJ" = (
-/obj/effect/decal/cleanable/blood/old,
-/obj/item/restraints/handcuffs/cable/yellow,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"TM" = (
-/obj/effect/spawner/structure/window/reinforced/plasma,
-/obj/structure/cable,
-/obj/effect/mapping_helpers/damaged_window,
-/obj/effect/mapping_helpers/damaged_window,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"Ve" = (
-/obj/effect/mapping_helpers/broken_floor,
-/obj/effect/decal/cleanable/glass/plasma,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"VI" = (
-/turf/closed/indestructible/titanium,
-/area/misc/condo)
-"VX" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
-/turf/open/floor/wood/tile{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"WY" = (
-/obj/structure/closet/crate/internals,
-/turf/open/indestructible/dark/textured{
-	force_no_gravity = 1;
-	name = "Dark Tiling"
-	},
-/area/misc/condo)
-"XE" = (
-/obj/structure/girder/reinforced,
-/obj/item/stack/sheet/mineral/titanium{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/effect/mapping_helpers/broken_floor,
-/turf/open/indestructible/plating,
-/area/misc/condo)
-"XF" = (
+"QO" = (
 /obj/machinery/door/airlock/multi_tile/metal,
 /obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
@@ -922,314 +773,472 @@
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"XH" = (
-/obj/structure/cable,
-/turf/closed/indestructible/reinforced,
-/area/misc/condo)
-"XU" = (
-/obj/structure/cable,
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/closet,
-/turf/open/indestructible/plating{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"YA" = (
+"Re" = (
 /obj/effect/mapping_helpers/burnt_floor,
+/obj/machinery/hydroponics/constructable,
 /turf/open/indestructible/dark/textured{
 	force_no_gravity = 1;
 	name = "Dark Tiling"
 	},
 /area/misc/condo)
-"YY" = (
+"Rt" = (
+/turf/closed/indestructible/titanium{
+	baseturfs = /turf/open/indestructible/plating
+	},
+/area/misc/condo)
+"SL" = (
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/turf/open/indestructible/plating,
+/area/misc/condo)
+"Tx" = (
+/obj/structure/girder/reinforced,
+/obj/item/stack/sheet/mineral/titanium{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/indestructible/plating,
+/area/misc/condo)
+"TR" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/machinery/door/airlock/maintenance_hatch,
+/obj/machinery/door/firedoor/closed,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"TY" = (
+/obj/effect/mapping_helpers/broken_floor,
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Ul" = (
+/obj/machinery/hydroponics/constructable,
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/structure/cable,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Uw" = (
+/turf/open/indestructible/dark/textured{
+	icon = 'modular_zubbers/icons/space/space.dmi';
+	icon_state = "space";
+	name = "space"
+	},
+/area/misc/condo)
+"UN" = (
+/obj/structure/cable,
+/obj/structure/closet/secure_closet/engineering_welding{
+	anchored = 1
+	},
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"UO" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/firealarm/directional/west{
+	soundloop = /datum/looping_sound/firealarm;
+	appearance_power_state = 0;
+	is_operational = 0
+	},
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Vh" = (
+/obj/structure/cable,
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/closet/secure_closet/engineering_electrical{
+	anchored = 1
+	},
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Vj" = (
+/obj/effect/spawner/random/trash/grime,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Wd" = (
+/obj/structure/girder/reinforced,
+/obj/item/stack/sheet/mineral/titanium{
+	pixel_x = -7;
+	pixel_y = 5
+	},
+/obj/effect/mapping_helpers/broken_floor,
+/turf/open/indestructible/plating,
+/area/misc/condo)
+"Wm" = (
+/obj/item/flashlight,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"WL" = (
+/obj/machinery/atmospherics/pipe/smart/manifold/scrubbers/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold/supply/hidden/layer2,
+/obj/structure/cable,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Xm" = (
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Xt" = (
+/obj/item/stack/rods{
+	amount = 12
+	},
+/obj/effect/spawner/structure/window/reinforced/plasma,
+/obj/structure/cable,
+/obj/effect/mapping_helpers/damaged_window,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Xy" = (
+/obj/effect/mob_spawn/corpse/human/scientist,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Yh" = (
+/obj/structure/grille/broken,
+/obj/effect/decal/cleanable/glass/plasma,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Yk" = (
+/obj/machinery/hydroponics/constructable,
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"Zf" = (
 /obj/effect/mapping_helpers/broken_floor,
 /obj/effect/decal/cleanable/glass/plasma,
 /obj/structure/frame/machine/secured,
 /turf/open/indestructible/plating,
 /area/misc/condo)
-"Zt" = (
-/obj/structure/chair/comfy/brown{
-	dir = 8
-	},
-/turf/open/indestructible/hotelwood{
-	force_no_gravity = 1
-	},
-/area/misc/condo)
-"ZZ" = (
+"Zh" = (
 /obj/effect/spawner/structure/window/reinforced/plasma,
 /obj/structure/cable,
 /turf/open/indestructible/plating,
 /area/misc/condo)
+"Zk" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer2,
+/turf/open/indestructible/plating{
+	force_no_gravity = 1
+	},
+/area/misc/condo)
+"Zs" = (
+/obj/machinery/gulag_teleporter{
+	is_operational = 0;
+	name = "Cloning Chamber";
+	desc = "A deactivated Cloning Pod designed for the Hydroponics Research Wing."
+	},
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
+"ZQ" = (
+/obj/machinery/cryopod{
+	dir = 1
+	},
+/turf/open/indestructible/dark/textured{
+	force_no_gravity = 1;
+	name = "Dark Tiling"
+	},
+/area/misc/condo)
 
 (1,1,1) = {"
-KM
-KM
-ZZ
-Lx
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
-Sr
-Sr
+vJ
+vJ
+Zh
+nx
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
+Mc
+Mc
 "}
 (2,1,1) = {"
-KM
-ho
-jk
-xg
-hm
-WY
-hu
-Hl
-MS
-Od
-TI
-de
-JF
-xh
-Hl
+vJ
+Zs
+Ju
+AA
+fM
+rX
+Fc
+Rt
+Bl
+UO
+uG
+mH
+QK
+gG
+Rt
 "}
 (3,1,1) = {"
-ZZ
-fK
-ng
-CU
-ip
-nI
-qq
-Hl
-XU
-aa
-lD
-yz
-iA
-vv
-Hl
+Zh
+eM
+Wm
+IY
+mL
+cO
+ZQ
+Rt
+Vh
+EB
+Zk
+kX
+TR
+DS
+Rt
 "}
 (4,1,1) = {"
-Lx
-ag
-jk
-TJ
-Hj
-Tp
-Fv
-Lx
-vg
-JJ
-JJ
-ts
-Lx
-vv
-PO
+nx
+dY
+jp
+mv
+nV
+yT
+BE
+nx
+UN
+lz
+lz
+yZ
+nx
+DS
+SL
 "}
 (5,1,1) = {"
-XH
-Lx
-fv
-XE
-vD
-QT
-Hl
-Hl
-Hl
-jq
-Hl
-Hl
-Hl
-vv
-cr
+rs
+nx
+Wd
+Tx
+Cq
+aG
+Rt
+Rt
+Rt
+Lo
+Rt
+Rt
+Rt
+DS
+Oe
 "}
 (6,1,1) = {"
-Sr
-vj
-cm
-Ii
-Ii
-Bp
-jk
-jk
-Dq
-jk
-mf
-uu
-Hl
-vv
-PO
+Mc
+Zh
+uL
+zG
+zG
+wr
+jp
+jp
+vI
+jp
+ms
+wn
+Rt
+DS
+SL
 "}
 (7,1,1) = {"
-Sr
-lP
-jk
-PN
-RD
-Bp
-jk
-jk
-jk
-jk
-Go
-sc
-Hl
-vv
-Hl
+Mc
+vJ
+Xy
+tb
+WL
+wr
+jp
+jp
+jp
+jp
+Ed
+me
+Rt
+DS
+Rt
 "}
 (8,1,1) = {"
-XH
-Lx
-Gm
-cr
-ok
-VI
-VI
-jk
-jk
-Hl
-Hl
-Hl
-Hl
-vv
-Hl
+rs
+nx
+Yh
+Oe
+IN
+Jr
+Jr
+jp
+jp
+Rt
+Rt
+Rt
+Rt
+DS
+Rt
 "}
 (9,1,1) = {"
-es
-jk
-vw
-jk
-RD
-jk
-VI
-jR
-pt
-wL
-vv
-vv
-dH
-qY
-Hl
+ia
+jp
+Xm
+jp
+WL
+jp
+Jr
+dS
+oW
+CM
+DS
+DS
+IP
+oe
+Rt
 "}
 (10,1,1) = {"
-rc
-MM
-Cz
-jR
-un
-jk
-VI
-QL
-LK
-Hl
-MF
-eN
-MV
-BY
-Hl
+Ax
+rV
+Yk
+dS
+Ul
+jp
+Jr
+PC
+KJ
+Rt
+Au
+Vj
+ay
+Dc
+Rt
 "}
 (11,1,1) = {"
-Hl
-fZ
-gF
-Hj
-un
-nf
-VI
-lO
-RD
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
+Rt
+jK
+Ew
+nV
+Ul
+FB
+Jr
+vu
+WL
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
 "}
 (12,1,1) = {"
-aW
-Ve
-dw
-YA
-Rz
-RD
-XF
-RD
-wd
-el
-DD
-bp
-qt
-TC
-Hl
+My
+TY
+ME
+qg
+PP
+WL
+QO
+WL
+Ht
+kG
+kg
+kg
+pz
+aj
+Rt
 "}
 (13,1,1) = {"
-Gv
-hW
-YY
-Ii
-RN
-YA
-YA
-jk
-jk
-OB
-NN
-VX
-fG
-Zt
-Hl
+Cd
+Gq
+Zf
+zG
+Re
+qg
+qg
+jp
+jp
+Bu
+Ka
+yg
+qm
+eZ
+Rt
 "}
 (14,1,1) = {"
-bM
-rS
-xN
-Ii
-Px
-mb
-VI
-vs
-uv
-Hl
-NN
-wt
-zH
-NN
-Hl
+tY
+Xt
+jV
+aD
+cA
+cK
+Jr
+bl
+gg
+Rt
+Ka
+uN
+Ak
+Ka
+Rt
 "}
 (15,1,1) = {"
-Sr
-Rf
-TM
-LZ
-Ve
-FO
-Hl
-dP
-ai
-Hl
-mo
-AC
-Mg
-mS
-Hl
+Mc
+Uw
+jx
+Nb
+TY
+ua
+Rt
+sH
+MK
+Rt
+qA
+Lz
+qp
+kJ
+Rt
 "}
 (16,1,1) = {"
-Sr
-Sr
-Sr
-Gv
-Gv
-Lx
-Hl
-Sr
-Sr
-Hl
-Hl
-Hl
-Hl
-Hl
-Hl
+Mc
+Mc
+Mc
+Cd
+Cd
+nx
+Rt
+Mc
+Mc
+Rt
+Rt
+Rt
+Rt
+Rt
+Rt
 "}

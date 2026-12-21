@@ -1,12 +1,8 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
-"ba" = (
-/obj/item/toy/figure/secofficer{
-	pixel_y = 16
-	},
-/obj/structure/showcase/fakesec,
-/turf/open/floor/iron/dark/side{
-	dir = 1
-	},
+"av" = (
+/obj/machinery/hydroponics/constructable/fullupgrade,
+/obj/machinery/light/directional/west,
+/turf/open/floor/grass,
 /area/misc/condo)
 "cm" = (
 /obj/machinery/oven/range,
@@ -42,15 +38,6 @@
 "ga" = (
 /obj/machinery/door/airlock,
 /turf/open/floor/iron,
-/area/misc/condo)
-"gm" = (
-/obj/structure/window/reinforced/directional/west,
-/turf/open/floor/iron/checker,
-/area/misc/condo)
-"hf" = (
-/obj/machinery/hydroponics/constructable/fullupgrade,
-/obj/machinery/light/directional/west,
-/turf/open/floor/grass,
 /area/misc/condo)
 "hz" = (
 /obj/item/stack/license_plates/empty/fifty,
@@ -139,6 +126,26 @@
 /obj/machinery/light/floor,
 /turf/open/floor/iron,
 /area/misc/condo)
+"ui" = (
+/obj/structure/window/reinforced/spawner/directional/north,
+/obj/item/shovel/spade{
+	pixel_x = 4;
+	pixel_y = 4
+	},
+/obj/item/hatchet{
+	pixel_x = 10;
+	pixel_y = 5
+	},
+/obj/item/secateurs{
+	pixel_y = 5;
+	pixel_x = -10
+	},
+/obj/item/plant_analyzer{
+	pixel_y = -2
+	},
+/obj/structure/table/glass,
+/turf/open/floor/grass,
+/area/misc/condo)
 "uk" = (
 /obj/effect/turf_decal/trimline/white/filled/line{
 	dir = 6
@@ -163,12 +170,14 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron,
 /area/misc/condo)
-"wP" = (
-/obj/structure/closet,
-/obj/effect/spawner/random/entertainment/coin,
-/obj/effect/spawner/random/entertainment/coin,
-/obj/effect/spawner/random/entertainment/toy_figure,
-/turf/open/floor/iron/dark/side,
+"ws" = (
+/obj/machinery/vending/security/noaccess,
+/obj/item/toy/figure/secofficer{
+	pixel_y = 16
+	},
+/turf/open/floor/iron/dark/side{
+	dir = 1
+	},
 /area/misc/condo)
 "xh" = (
 /obj/structure/chair/greyscale,
@@ -235,11 +244,6 @@
 /obj/item/toy/figure/hos,
 /turf/open/floor/iron,
 /area/misc/condo)
-"Bi" = (
-/obj/machinery/deepfryer,
-/obj/structure/window/reinforced/directional/north,
-/turf/open/floor/iron/checker,
-/area/misc/condo)
 "BT" = (
 /obj/machinery/light/directional/south,
 /turf/open/floor/iron/checker,
@@ -281,11 +285,6 @@
 "CZ" = (
 /obj/structure/sign/poster/contraband/got_wood,
 /turf/closed/indestructible/reinforced,
-/area/misc/condo)
-"DJ" = (
-/obj/structure/window/reinforced/directional/north,
-/obj/structure/closet/secure_closet/freezer/kitchen/all_access,
-/turf/open/floor/iron/checker,
 /area/misc/condo)
 "El" = (
 /turf/open/floor/iron/checker,
@@ -392,12 +391,6 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron,
 /area/misc/condo)
-"QE" = (
-/obj/machinery/room_controller/directional/north,
-/turf/open/floor/iron/dark/side{
-	dir = 1
-	},
-/area/misc/condo)
 "QG" = (
 /obj/effect/turf_decal/trimline/white/filled/line{
 	dir = 1
@@ -416,9 +409,9 @@
 	},
 /turf/open/floor/grass,
 /area/misc/condo)
-"RW" = (
-/obj/machinery/oven/range,
-/obj/structure/window/reinforced/directional/north,
+"Si" = (
+/obj/structure/table/reinforced,
+/obj/machinery/processor,
 /turf/open/floor/iron/checker,
 /area/misc/condo)
 "SZ" = (
@@ -446,25 +439,14 @@
 "Tl" = (
 /turf/open/floor/iron/dark/side,
 /area/misc/condo)
-"Tr" = (
-/obj/structure/window/reinforced/spawner/directional/north,
-/obj/item/shovel/spade{
-	pixel_x = 4;
-	pixel_y = 4
-	},
-/obj/item/hatchet{
-	pixel_x = 10;
-	pixel_y = 5
-	},
-/obj/item/secateurs{
-	pixel_y = 5;
-	pixel_x = -10
-	},
-/obj/item/plant_analyzer{
-	pixel_y = -2
-	},
-/obj/structure/table/glass,
-/turf/open/floor/grass,
+"TT" = (
+/obj/structure/closet,
+/obj/effect/spawner/random/entertainment/coin,
+/obj/effect/spawner/random/entertainment/coin,
+/obj/item/gun/ballistic/automatic/l6_saw/toy,
+/obj/effect/spawner/random/entertainment/toy_figure,
+/obj/item/pen/sleepy,
+/turf/open/floor/iron/dark/side,
 /area/misc/condo)
 "Vt" = (
 /obj/machinery/deepfryer,
@@ -507,6 +489,12 @@
 	},
 /turf/open/floor/iron,
 /area/misc/condo)
+"Zk" = (
+/obj/machinery/room_controller/directional/south,
+/turf/open/floor/iron/dark/side{
+	dir = 10
+	},
+/area/misc/condo)
 
 (1,1,1) = {"
 LV
@@ -534,12 +522,12 @@ NN
 NN
 xI
 Cf
-hf
+av
 zo
 kP
 LV
 cP
-pT
+Zk
 LV
 "}
 (3,1,1) = {"
@@ -567,7 +555,7 @@ CZ
 PR
 NN
 Fp
-Tr
+ui
 Od
 CD
 QJ
@@ -589,7 +577,7 @@ NN
 NN
 NN
 FV
-ba
+ws
 Tl
 LV
 "}
@@ -652,9 +640,9 @@ YN
 NN
 NN
 sv
-pU
-gm
-bn
+VM
+Cm
+Nt
 YR
 LV
 vg
@@ -669,13 +657,13 @@ YN
 NN
 di
 Cx
-Wd
+uC
 El
 El
 El
 LV
-QE
-wP
+vg
+TT
 LV
 "}
 (11,1,1) = {"
@@ -686,7 +674,7 @@ uk
 NN
 NN
 hz
-lh
+og
 El
 ik
 El
@@ -703,9 +691,9 @@ LV
 PR
 di
 Cx
-RW
+cm
 El
-UX
+Si
 BT
 LV
 La
@@ -720,7 +708,7 @@ Fa
 eV
 NN
 sv
-Bi
+Vt
 El
 Md
 El
@@ -737,7 +725,7 @@ LV
 Jq
 Gw
 NN
-DJ
+lD
 El
 El
 El
