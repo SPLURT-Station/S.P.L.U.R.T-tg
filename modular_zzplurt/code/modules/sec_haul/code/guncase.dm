@@ -107,7 +107,12 @@
 	name = "protector gunset"
 
 	weapon_to_spawn = /obj/item/gun/ballistic/revolver/protector_revolver
-	extra_to_spawn = /obj/item/ammo_box/speedloader/c45rt
+	extra_to_spawn = /obj/item/ammo_box/speedloader/splurt_9mm
+
+/obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/protector/PopulateContents()
+	. = ..()
+	new /obj/item/ammo_box/speedloader/splurt_9mm(src)
+	new /obj/item/ammo_box/speedloader/splurt_9mm(src)
 
 /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/energy_pack
 	name = "Hardlight energy pack"
