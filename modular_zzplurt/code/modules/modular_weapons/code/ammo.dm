@@ -240,9 +240,6 @@
 	embed_type = null
 
 /obj/projectile/bullet/c9x17mm/rubber/better
-	name = "9x17mm rubber bullet"
-	icon_state = "pellet"
-	damage = 7
 	stamina = 28
 	ricochets_max = 4
 
