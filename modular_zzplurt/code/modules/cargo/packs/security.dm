@@ -42,3 +42,8 @@
 /datum/supply_pack/goody/protector_revolver_single
 	desc = "A single 'Protector' revolver. Uses 'Security 9mm' ammo, sold separately"
 	cost = PAYCHECK_COMMAND * 5
+
+/datum/supply_pack/goody/protector_revolver_single
+	desc = "A pack of speedloaders for the 'Protector' revolver."
+	cost = PAYCHECK_CREW * 1
+	contains = list(/obj/item/ammo_box/speedloader/splurt_9mm = 3)

@@ -140,6 +140,101 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+// Speedloader
+
+/datum/design/m9x17mm_speedloader
+	name = "9x17mm Speedloader"
+	desc = "A speedloader for loading 9x17mm rounds into a revolver."
+
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 4, /datum/material/plastic = HALF_SHEET_MATERIAL_AMOUNT * 3
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_rubber
+	name = "9x17mm Rubber Speedloader"
+	desc = "A speedloader for loading 9x17mm rubber rounds into a revolver."
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2,
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/rubber
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_ihdf
+	name = "9x17mm Intelligent Dispersal Foam Speedloader"
+	desc = "A speedloader for loading 9x17mm intelligent dispersal foam rounds into a revolver."
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2,
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/ihdf
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_hp
+	name = "9x17mm Hollow-Point Speedloader"
+	desc = "A speedloader for loading 9x17mm hollow-point rounds into a revolver."
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2, /datum/material/silver = HALF_SHEET_MATERIAL_AMOUNT * 1,
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/hp
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_rubber
+	name = "9x17mm Rubber Speedloader"
+	desc = "A speedloader for loading 9x17mm rubber rounds into a revolver."
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2,
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/rubber
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_ap
+	name = "9x17mm Armor Piercing Speedloader"
+	desc = "A speedloader for loading 9x17mm armor-piercing rounds into a revolver."
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 4, /datum/material/titanium = SHEET_MATERIAL_AMOUNT * 4,
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/ap
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
+/datum/design/m9x17mm_speedloader_plus_p
+	name = "9x17mm +P Speedloader"
+	desc = "A speedloader for loading 9x17mm +P rounds into a revolver"
+	build_type = PROTOLATHE | AWAY_LATHE
+	materials = list(
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 4, /datum/material/titanium = HALF_SHEET_MATERIAL_AMOUNT * 8
+	)
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/plus_p
+	category = list(
+		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
+	)
+	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+
 // Misc items
 /datum/design/rt45c
 	name = ".45 Romulus Heavy Revolver Cartridge (Lethal)"

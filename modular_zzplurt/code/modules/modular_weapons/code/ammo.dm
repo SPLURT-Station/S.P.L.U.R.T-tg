@@ -131,6 +131,12 @@
 	projectile_type = /obj/projectile/bullet/c9x17mm/ht
 	advanced_print_req = TRUE
 
+/obj/item/ammo_casing/c9x17mm/plus_p
+	name = "9x17mm +P casing"
+	desc = parent_type::desc + "This one has improved manufacturing standard, increasing overall stopping power and reliability'."
+	projectile_type = /obj/projectile/bullet/c9x17mm/plus_p
+	advanced_print_req = TRUE
+
 // M45A5 CASINGS
 
 /obj/item/ammo_casing/c460rowland
@@ -233,6 +239,19 @@
 	sharpness = NONE
 	embed_type = null
 
+/obj/projectile/bullet/c9x17mm/rubber/better
+	name = "9x17mm rubber bullet"
+	icon_state = "pellet"
+	damage = 7
+	stamina = 28
+	ricochets_max = 4
+
+/obj/projectile/bullet/c9x17mm/plus_p
+	name = "9x17mm +P bullet"
+	damage = 25
+	wound_bonus = 0
+	exposed_wound_bonus = 5
+
 /obj/projectile/bullet/c9x17mm/ht
 	name = "9x17mm holo-targetting bullet"
 	damage = 20
@@ -245,6 +264,18 @@
 	var/mob/living/designated_target = target
 	designated_target.apply_status_effect(/datum/status_effect/designated_target)
 
+//Special Override
+/obj/item/ammo_casing/c9x19mm/rubber/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
+	if(istype(fired_from, /obj/item/gun/ballistic/revolver/protector_revolver))
+		QDEL_NULL(loaded_projectile)
+		loaded_projectile = new /obj/projectile/bullet/c9x17mm/rubber/better(src)
+	return ..()
+
+/obj/item/ammo_casing/c9x19mm/ihdf/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
+	if(istype(fired_from, /obj/item/gun/ballistic/revolver/protector_revolver))
+		QDEL_NULL(loaded_projectile)
+		loaded_projectile = new /obj/projectile/bullet/c9x17mm/rubber/better(src)
+	return ..()
 // Bubber Related Ammo Override
 /obj/item/ammo_casing/c9x17mm/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
 	if(istype(fired_from, /obj/item/gun/ballistic/automatic/pistol/sec_glock/smart))
@@ -322,8 +353,44 @@
 	ammo_type = /obj/item/ammo_casing/c9x17mm
 	max_ammo = 8
 	caliber = CALIBER_9X17MM
-	ammo_band_icon = "+357_ammo_band"
+	ammo_band_icon = "+sl9mm_ammo_band"
 	ammo_band_color = null
+
+/obj/item/ammo_box/speedloader/splurt_9mm/ihdf
+	name = "speed loader (9x17mm Intelligent Dispersal Foam)"
+	desc = "High velocity dispersal foam that causes no actual harm but transfer almost 100% of the kinetic energy into the body in a very efficient manner."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/ihdf
+	ammo_band_color = "#7c50a1"
+
+/obj/item/ammo_box/speedloader/splurt_9mm/ap
+	name = "speed loader (9x17mm Armour Piercing)"
+	desc = "This might hurt, well. if you are shooting it up close anyway."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/ap
+	ammo_band_color = "#f8f8f8"
+
+/obj/item/ammo_box/speedloader/splurt_9mm/hp
+	name = "speed loader (9x17mm Hollow Point)"
+	desc = "Will definitely kill something. Probably."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/hp
+	ammo_band_color = "#df0a14"
+
+/obj/item/ammo_box/speedloader/splurt_9mm/rubber
+	name = "speed loader (9x17mm Rubber)"
+	desc = "Less-Lethal rubber, these will still cause harm but are very unlikely to kill."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/rubber
+	ammo_band_color = "#5c70da"
+
+/obj/item/ammo_box/speedloader/splurt_9mm/holo_targetting
+	name = "speed loader (9x17mm Holo Targetting)"
+	desc = "Holo Targetting munition designed for supporting teammate, these actually hits pretty hard."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/holo_targetting
+	ammo_band_color = "#aa6300"
+
+/obj/item/ammo_box/speedloader/splurt_9mm/plus_p
+	name = "speed loader (9x17mm +P)"
+	desc = "Improved manufacturing standard, increasing overall stopping power and reliability at all range."
+	ammo_type = /obj/item/ammo_casing/c9x17mm/plus_p
+	ammo_band_color = "#aa6300"
 
 //these are only obtainable via illegal tech or traitor uplink
 /obj/item/ammo_box/speedloader/c45rt

@@ -34,8 +34,8 @@
 		ladon_option.info = span_boldnotice("Standard Issue 9x17mm Handgun commonly found in the hands of Romulus Federal Police Force, although considered woefully underpowered for modern armour, many swear by the rapid reload system and double stacked magazine.")
 
 		var/datum/radial_menu_choice/protector_option = new
-		protector_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "rhino")
-		protector_option.info = span_boldnotice("High caliber revolver, comes with 3 speed loader that can be refilled.")
+		protector_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "colourref")
+		protector_option.info = span_boldnotice("Low caliber revolver, comes with 3 speed loader that can be refilled.")
 
 		var/datum/radial_menu_choice/lasgun_option = new
 		lasgun_option.image = image(icon = 'icons/obj/weapons/guns/energy.dmi', icon_state = "laser_pistol")
