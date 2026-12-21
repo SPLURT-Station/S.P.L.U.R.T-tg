@@ -27,11 +27,6 @@
 	unlocked_designs += list(
 		/datum/design/m9x17mm_pmag_hp,
 		/datum/design/m9x17mm_pmag_ap,
-)
-
-/datum/techweb_node/syndicate_basic/New()
-	. = ..()
-	unlocked_designs += list(
 		/datum/design/rt45c_slhv,
 		/datum/design/rt45c_sl,
-	)
+)
