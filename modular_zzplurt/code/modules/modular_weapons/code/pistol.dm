@@ -9,6 +9,12 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/romtech45
 	fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+	can_modify_ammo = TRUE
+	initial_caliber = CALIBER_45RT
+	initial_fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+	alternative_caliber = CALIBER_38
+	alternative_fire_sound = 'sound/items/weapons/gun/revolver/shot_alt.ogg'
+	alternative_ammo_misfires = FALSE
 
 /obj/item/gun/ballistic/revolver/rhino/add_seclight_point()
 	// The revolver's light comes attached but is unremovable.
