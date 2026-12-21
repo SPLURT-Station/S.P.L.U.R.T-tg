@@ -61517,7 +61517,9 @@
 /obj/effect/turf_decal/box/white/corners{
 	dir = 8
 	},
-/turf/open/floor/iron/dark/smooth_large,
+/obj/machinery/computer/cargo{
+	dir = 4
+	},
 /area/station/cargo/lobby)
 "ohZ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -98978,7 +98980,7 @@
 /area/station/maintenance/evac_maintenance)
 "wLG" = (
 /obj/item/radio/intercom/directional/north,
-/obj/machinery/computer/order_console,
+/obj/machinery/computer/cargo,
 /obj/effect/turf_decal/box/white/corners{
 	dir = 4
 	},
