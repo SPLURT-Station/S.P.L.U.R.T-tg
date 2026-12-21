@@ -310,7 +310,22 @@
 	caliber = CALIBER_45RT
 	max_ammo = 6
 
-//speedloader these are only obtainable via illegal tech or traitor uplink
+//speedloader
+//THESE ONE ARE HERE BECAUSE MY  FUCKING SANITY  IS NOT HERE AS I MAKE THIS PR FOR FAR LONGER THAN I SHOULD BE DOING!!!
+/obj/item/ammo_box/speedloader/splurt_9mm
+	name = "speed loader (9x17mm)"
+	desc = "So you have a perfectly viable caliber, and you want to use it in a revolver, better yet. You decided that you also want a speedloader for it. Mahdi you are mad man."
+	icon = 'modular_zzplurt/icons/obj/weapons/guns/misc_ammo.dmi'
+	multiple_sprites = AMMO_BOX_PER_BULLET
+	ammo_box_multiload = (AMMO_BOX_MULTILOAD_IN | AMMO_BOX_MULTILOAD_OUT_LOADED)
+	icon_state = "sl9mm"
+	ammo_type = /obj/item/ammo_casing/c9x17mm
+	max_ammo = 8
+	caliber = CALIBER_9X17MM
+	ammo_band_icon = "+357_ammo_band"
+	ammo_band_color = null
+
+//these are only obtainable via illegal tech or traitor uplink
 /obj/item/ammo_box/speedloader/c45rt
 	name = "speed loader (.45 RT)"
 	desc = "Designed to quickly reload six-chamber .45 Romulus Technology revolver."
