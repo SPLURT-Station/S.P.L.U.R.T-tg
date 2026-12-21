@@ -39,7 +39,7 @@
 
 		var/datum/radial_menu_choice/lasgun_option = new
 		lasgun_option.image = image(icon = 'icons/obj/weapons/guns/energy.dmi', icon_state = "laser_pistol")
-		lasgun_option.info = span_boldnotice("Nanotrasen In-house production! a laser pistol with non-removable cell holding 10 shot, weaker than its full sized counterpart but faster to recharge, comes with a holster that can hold disabler.")
+		lasgun_option.info = span_boldnotice("Nanotrasen In-house production! an upgraded laser pistol with non-removable cell holding 20 shot, weaker than its full sized counterpart but faster to recharge, fits.")
 
 		var/datum/radial_menu_choice/ntsp_option = new
 		ntsp_option.image = image(icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', icon_state = "hardlight_pack_preview")
@@ -63,7 +63,7 @@
 		if("Protector 9x17mm Revolver")
 			spawn_path = /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/protector
 		if("Laser Pistol")
-			spawn_path = /obj/item/storage/belt/holster/energy/laser_pistol
+			spawn_path = /obj/item/gun/energy/laser/pistol/splurtcurity_upgraded
 		if("NT .22 Hardlight Ammo Pack")
 			spawn_path = /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/energy_pack
 		else

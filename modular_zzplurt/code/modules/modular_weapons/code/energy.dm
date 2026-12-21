@@ -148,3 +148,21 @@
 
 /obj/item/gun/energy/modular_laser_rifle/ert
 	cell_type = /obj/item/stock_parts/power_store/cell/upgraded/plus
+
+/obj/item/gun/energy/laser/pistol/splurtcurity_upgraded
+	icon = 'modular_zzplurt/icons/obj/weapons/guns/energy.dmi'
+	cell_type = /obj/item/stock_parts/power_store/cell/laser_pistol
+	ammo_type = list(/obj/item/ammo_casing/energy/lasergun/pistol/splurtcurity_upgraded)
+
+/obj/item/ammo_casing/energy/lasergun/pistol/splurtcurity_upgraded
+	e_cost = LASER_SHOTS(20, STANDARD_CELL_CHARGE)
+
+/obj/item/gun/energy/laser/pistol/splurtcurity_upgraded/Initialize(mapload)
+	. = ..()
+	if(type != /obj/item/gun/energy/laser/pistol)
+		return
+	var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/laser/splurtcurity_laser,)
+	AddElement(
+		/datum/element/slapcrafting,\
+		slapcraft_recipes = slapcraft_recipe_list,\
+	)
