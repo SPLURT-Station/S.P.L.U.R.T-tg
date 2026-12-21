@@ -273,8 +273,7 @@
 
 /obj/item/ammo_casing/c9x19mm/ihdf/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
 	if(istype(fired_from, /obj/item/gun/ballistic/revolver/protector_revolver))
-		QDEL_NULL(loaded_projectile)
-		loaded_projectile = new /obj/projectile/bullet/c9x17mm/rubber/better(src)
+		loaded_projectile.stamina = 30
 	return ..()
 // Bubber Related Ammo Override
 /obj/item/ammo_casing/c9x17mm/ready_proj(atom/target, mob/living/user, quiet, zone_override = "", atom/fired_from)
