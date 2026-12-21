@@ -351,6 +351,7 @@
 	caliber = CALIBER_9X17MM
 	ammo_band_icon = "+sl9mm_ammo_band"
 	ammo_band_color = null
+	w_class = WEIGHT_CLASS_TINY
 
 /obj/item/ammo_box/speedloader/splurt_9mm/ihdf
 	name = "speed loader (9x17mm Intelligent Dispersal Foam)"
