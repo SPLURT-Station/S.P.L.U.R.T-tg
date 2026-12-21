@@ -1,3 +1,6 @@
+/datum/supply_pack/goody/security_maid
+	access_view = FALSE
+
 // ====================
 // GOODY PACK ADDITIONS
 // ====================

@@ -84,3 +84,17 @@
 	name = "Gilded Synth plushie"
 	item_path = /obj/item/toy/plush/aurumplush
 	ckeywhitelist = null
+
+/datum/loadout_item/toys/abductor
+	name = "Abductor Plushie"
+	item_path = /obj/item/toy/plush/abductor
+	ckeywhitelist = null
+
+/datum/loadout_item/toys/abductor/agent
+	name = "Abductor Agent Plushie"
+	item_path = /obj/item/toy/plush/abductor/agent
+
+/datum/loadout_item/toys/toybaton
+	name = "Toy Wonderprod"
+	item_path = /obj/item/foam_baton/abductor
+	ckeywhitelist = null

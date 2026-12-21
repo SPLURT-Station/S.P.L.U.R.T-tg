@@ -44,3 +44,6 @@
 /obj/item/borg/apparatus/bureaucratic_manipulator/Initialize(mapload)
 	update_appearance()
 	return ..()
+
+/obj/item/borg/upgrade/service_cookbook
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 7.5, /datum/material/glass = SMALL_MATERIAL_AMOUNT * 5)
