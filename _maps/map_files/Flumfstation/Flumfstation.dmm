@@ -27188,10 +27188,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron,
 /area/station/common/wrestling)
-"gmb" = (
-/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
-/turf/closed/wall/r_wall,
-/area/station/command/heads_quarters/ce/private)
 "gmc" = (
 /turf/open/openspace,
 /area/station/security/corrections_officer)
@@ -70657,6 +70653,17 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/engine/hull/reinforced,
 /area/station/common/night_club)
+"qiS" = (
+/obj/docking_port/stationary{
+	dheight = 3;
+	dwidth = 8;
+	height = 11;
+	name = "Port Bay 2";
+	shuttle_id = "ferry";
+	width = 20
+	},
+/turf/open/space/openspace,
+/area/space)
 "qiV" = (
 /obj/structure/sink/directional/east,
 /obj/machinery/camera/directional/west{
@@ -86126,6 +86133,10 @@
 /obj/machinery/igniter/incinerator_ordmix,
 /turf/open/floor/engine,
 /area/station/science/ordnance/burnchamber)
+"tNS" = (
+/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
+/turf/closed/wall/r_wall,
+/area/station/command/heads_quarters/ce/private)
 "tNT" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -137733,7 +137744,7 @@ iZQ
 htf
 vNU
 ulI
-gmb
+tNS
 aYq
 akc
 akc
@@ -201750,7 +201761,7 @@ awW
 eMZ
 evg
 bEj
-bEj
+qiS
 evg
 sMI
 tNX
