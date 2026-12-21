@@ -98,6 +98,11 @@
 	weapon_to_spawn = /obj/item/gun/ballistic/automatic/pistol/sec_glock
 	extra_to_spawn = /obj/item/ammo_box/magazine/security
 
+/obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/ladon/PopulateContents()
+	. = ..()
+	new /obj/item/ammo_box/magazine/security/splurt_rubber(src)
+	new /obj/item/ammo_box/magazine/security/splurt_rubber(src)
+
 /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/protector
 	name = "protector gunset"
 
@@ -109,6 +114,8 @@
 	icon = 'modular_zzplurt/icons/obj/weapons/sec_haul/gun_case.dmi'
 	icon_state = "secsidearm_energy"
 /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/energy_pack/PopulateContents()
+	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
+	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
 	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
 	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
 	new /obj/item/ammo_box/magazine/recharge/ntusp(src)
