@@ -4061,7 +4061,8 @@
 /area/station/maintenance/department/chapel)
 "aYq" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
-	dir = 1
+	dir = 1;
+	uid = "engiIncineratorReturn"
 	},
 /turf/open/floor/engine/airless,
 /area/station/maintenance/disposal/incinerator)
@@ -10967,7 +10968,8 @@
 "cDt" = (
 /obj/machinery/atmospherics/components/unary/vent_pump{
 	dir = 1;
-	name = "Chamber Pump"
+	name = "Chamber Pump";
+	uid = "EngieIncinerator"
 	},
 /turf/open/floor/engine/airless,
 /area/station/maintenance/disposal/incinerator)
@@ -24079,7 +24081,8 @@
 	pixel_x = -8;
 	pixel_y = -3;
 	name = "Cargo Shipping Shutters";
-	id = "Cargoshutters"
+	id = "Cargoshutters";
+	req_access = list("cargo")
 	},
 /obj/machinery/light_switch{
 	pixel_y = -4
@@ -27185,6 +27188,10 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron,
 /area/station/common/wrestling)
+"gmb" = (
+/obj/machinery/atmospherics/pipe/smart/simple/scrubbers/visible,
+/turf/closed/wall/r_wall,
+/area/station/command/heads_quarters/ce/private)
 "gmc" = (
 /turf/open/openspace,
 /area/station/security/corrections_officer)
@@ -58605,6 +58612,9 @@
 /obj/structure/transport/linear/public,
 /obj/effect/landmark/start/hangover,
 /obj/effect/landmark/start/nanotrasen_crew_trainer,
+/obj/machinery/elevator_control_panel/directional/east{
+	linked_elevator_id = "ArrivalsELEVATOR"
+	},
 /turf/open/floor/plating/elevatorshaft,
 /area/station/hallway/primary/starboard)
 "nxK" = (
@@ -61508,18 +61518,16 @@
 /area/station/common/wrestling/arena)
 "ohR" = (
 /obj/structure/cable,
-/obj/machinery/computer/order_console{
-	dir = 4
-	},
 /obj/effect/turf_decal/box/white/corners{
 	dir = 1
 	},
 /obj/effect/turf_decal/box/white/corners{
 	dir = 8
 	},
-/obj/machinery/computer/cargo{
+/obj/machinery/computer/cargo/request{
 	dir = 4
 	},
+/turf/open/floor/iron/dark/smooth_large,
 /area/station/cargo/lobby)
 "ohZ" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -72847,9 +72855,6 @@
 /turf/open/floor/iron/large,
 /area/station/service/hydroponics/garden/abandoned)
 "qIq" = (
-/obj/machinery/elevator_control_panel/directional/east{
-	linked_elevator_id = "ArrivalsELEVATOR"
-	},
 /obj/structure/transport/linear/public,
 /obj/effect/landmark/start/hangover,
 /obj/effect/landmark/start/assistant,
@@ -93285,6 +93290,7 @@
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/effect/spawner/random/trash/graffiti,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/aft)
 "vyK" = (
@@ -94662,7 +94668,8 @@
 /area/station/science/xenobiology/hallway)
 "vOG" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber{
-	dir = 4
+	dir = 4;
+	uid = "IncineratorToScrubber"
 	},
 /turf/open/floor/engine/airless,
 /area/station/maintenance/disposal/incinerator)
@@ -137726,7 +137733,7 @@ iZQ
 htf
 vNU
 ulI
-cii
+gmb
 aYq
 akc
 akc
