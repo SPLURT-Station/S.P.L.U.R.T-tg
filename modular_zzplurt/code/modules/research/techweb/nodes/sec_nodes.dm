@@ -1,6 +1,8 @@
 /datum/techweb_node/riot_supression/New()
 	. = ..()
 	unlocked_designs += list(
+		/datum/design/m9x17mm_pmag_hp,
+		/datum/design/m9x17mm_pmag_ap,
 		/datum/design/m9x17mm_mag_ap,
 		/datum/design/m9x17mm_mag_hp,
 		/datum/design/m9x17mm_mag,
@@ -22,11 +24,8 @@
 	unlocked_designs -= /datum/design/m9mm_sec_speedloader
 	unlocked_designs -= /datum/design/m9mm_sec
 
-/datum/techweb_node/exotic_ammo/New()
+/datum/techweb_node/syndicate_basic/New()
 	. = ..()
 	unlocked_designs += list(
-		/datum/design/m9x17mm_pmag_hp,
-		/datum/design/m9x17mm_pmag_ap,
-		/datum/design/rt45c_slhv,
 		/datum/design/rt45c_sl,
-)
+		/datum/design/rt45c_slhv,

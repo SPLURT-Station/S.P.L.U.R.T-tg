@@ -155,8 +155,8 @@
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
 
 /datum/design/rt45c_hv
-	name = ".45 Romulus Heavy Revolver Cartridge (Lethal)"
-	desc = "A cartridge for the all pistols chambered in .45 RT, High velocity projectile yield higher penetration but has reduced stopping power"
+	name = ".45 Romulus High Velocity Revolver Cartridge (Lethal)"
+	desc = "A cartridge for the all pistols chambered in .45 RT, High velocity projectile yield higher penetration but has reduced stopping power."
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 4, /datum/material/silver = SHEET_MATERIAL_AMOUNT * 4
@@ -169,7 +169,7 @@
 
 /datum/design/rt45c_sl
 	name = ".45 Heavy Speedloader (Lethal)"
-	desc = "A speed loader for .45 Romulus Technology Cartridges. For when you really need to fulfill a promise"
+	desc = "A speed loader for .45 Romulus Technology Cartridges. For when you really need to fulfill a promise."
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 6
