@@ -10,5 +10,9 @@
 
 	if(!(GLOB.round_id % rounds_until_storyteller_votable == 0))
 		return FALSE
-		
+
+	#ifdef UNIT_TESTS
+	return FALSE
+	#else
 	return TRUE
+	#endif
