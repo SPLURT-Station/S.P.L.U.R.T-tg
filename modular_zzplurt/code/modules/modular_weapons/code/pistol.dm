@@ -30,9 +30,12 @@
 
 /obj/item/gun/ballistic/revolver/protector_revolver
 	fire_delay = 0
+	caliber = CALIBER_9X17MM
 
 /obj/item/ammo_box/magazine/internal/cylinder/sec9mm
 	max_ammo = 8
+	ammo_type = /obj/item/ammo_casing/c9x17mm
+	caliber = CALIBER_9X17MM
 
 //Taken from https://github.com/ParadiseSS13/Paradise/blob/51e176654c3d86d61707689c9ab218edd36153c3/sound/weapons/gunshots/gunshot_strong.ogg
 //No attribution available for authorship
