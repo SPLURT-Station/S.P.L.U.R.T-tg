@@ -8,7 +8,7 @@
 	desc = "Contains all the necessary parts, components and disposable tools. Feels strangely lightweight despite some of the titanium bits."
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6, /datum/material/titanium = SHEET_MATERIAL_AMOUNT * 5, /datum/material/gold = SHEET_MATERIAL_AMOUNT * 2,)
 
-/datum/crafting_recipe/laser/splurtcurity_laser
+/datum/crafting_recipe/splurtcurity_laser
 	name = "Improved Laser Pistol"
 	result = /obj/item/gun/energy/laser/pistol/splurtcurity_upgraded
 	reqs = list(

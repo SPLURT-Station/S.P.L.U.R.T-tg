@@ -36,3 +36,9 @@
 		/datum/design/rt45c_slhv,
 		/datum/design/m9x17mm_speedloader_plus_p,
 	)
+
+/datum/techweb_node/beam_weapons/New()
+	. = ..()
+	unlocked_designs += list(
+		/datum/design/laser_pistol_upgrade,
+	)
