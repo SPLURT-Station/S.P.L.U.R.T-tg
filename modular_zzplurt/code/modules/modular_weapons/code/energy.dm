@@ -150,6 +150,7 @@
 	cell_type = /obj/item/stock_parts/power_store/cell/upgraded/plus
 
 /obj/item/gun/energy/laser/pistol/splurtcurity_upgraded
+	desc = parent_type::desc + "It appears this particular model has been refitted with an improved capacitor and will holds more charge"
 	icon = 'modular_zzplurt/icons/obj/weapons/guns/energy.dmi'
 	cell_type = /obj/item/stock_parts/power_store/cell/laser_pistol
 	ammo_type = list(/obj/item/ammo_casing/energy/lasergun/pistol/splurtcurity_upgraded)
@@ -161,7 +162,7 @@
 	. = ..()
 	if(type != /obj/item/gun/energy/laser/pistol)
 		return
-	var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/laser/splurtcurity_laser,)
+	var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/splurtcurity_laser,)
 	AddElement(
 		/datum/element/slapcrafting,\
 		slapcraft_recipes = slapcraft_recipe_list,\
