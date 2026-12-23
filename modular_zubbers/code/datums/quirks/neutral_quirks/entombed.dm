@@ -92,11 +92,30 @@
 
 	// set all of our customization stuff from prefs, if we have it
 	var/modsuit_skin = client_source?.prefs.read_preference(/datum/preference/choiced/entombed_skin)
+	var/modsuit_hardlight = client_source?.prefs.read_preference(/datum/preference/choiced/entombed_hardlight_theme)
 
 	if (modsuit_skin == NONE)
 		modsuit_skin = "civilian"
 
 	modsuit.skin = LOWER_TEXT(modsuit_skin)
+
+	var/static/list/hardlight_display_names = list(
+		"Standard Blue" = STANDARD_BLUE,
+		"Alert Amber" = ALERT_AMBER,
+		"Contractor Red" = CONTRACTOR_RED,
+		"Extrashield Green" = EXTRASHIELD_GREEN,
+		"Evil Green" = EVIL_GREEN,
+		"Royal Purple" = ROYAL_PURPLE,
+		"Hazard Orange" = HAZARD_ORANGE,
+		"Cosmic Blue" = COSMIC_BLUE,
+		"Survival Orange" = SURVIVAL_ORANGE,
+		"PSC Green" = PSC_GREEN,
+	)
+
+	// themes are shared singletons, so the choice goes on this suit only
+	if (modsuit_hardlight != NONE)
+		modsuit.hardlight_color_override = hardlight_display_names[modsuit_hardlight]
+
 	add_unique_skin()
 
 	var/modsuit_name = client_source?.prefs.read_preference(/datum/preference/text/entombed_mod_name)
@@ -131,6 +150,18 @@
 	if (modsuit.skin == "lustwish")
 		skin_override = 'modular_zubbers/icons/obj/clothing/modsuit/mod_lustwish.dmi'
 		mob_override = 'modular_zubbers/icons/mob/clothing/modsuit/mod_lustwish.dmi'
+	if (modsuit.skin == "frontier")
+		skin_override = 'modular_skyrat/modules/kahraman_equipment/icons/modsuits/mod.dmi'
+		mob_override = 'modular_skyrat/modules/kahraman_equipment/icons/modsuits/mod_worn.dmi'
+	if (modsuit.skin == "frontline")
+		skin_override = 'modular_skyrat/modules/novaya_ert/icons/mod.dmi'
+		mob_override = 'modular_skyrat/modules/novaya_ert/icons/wornmod.dmi'
+	if (modsuit.skin == "voskhod")
+		skin_override = 'modular_zubbers/icons/obj/clothing/modsuit/mod_clothing.dmi'
+		mob_override = 'modular_zubbers/icons/mob/clothing/modsuit/mod_clothing.dmi'
+	if (modsuit.skin == "marine")
+		skin_override = 'modular_skyrat/modules/marines/icons/mod.dmi'
+		mob_override = 'modular_skyrat/modules/marines/icons/wornmod.dmi'
 
 	if(isnull(skin_override) || isnull(mob_override))
 		return
@@ -169,6 +200,7 @@
 	associated_typepath = /datum/quirk/equipping/entombed
 	customization_options = list(
 		/datum/preference/choiced/entombed_skin,
+		/datum/preference/choiced/entombed_hardlight_theme,
 		/datum/preference/text/entombed_mod_desc,
 		/datum/preference/text/entombed_mod_name,
 		/datum/preference/text/entombed_mod_prefix,
@@ -196,7 +228,40 @@
 		"Mining",
 		"Prototype",
 		"Security",
-		"Lustwish"
+		"Lustwish",
+		"Frontier",
+		"Frontline",
+		"Voskhod",
+		"Marine"
+	)
+
+/datum/preference/choiced/entombed_hardlight_theme
+	category = PREFERENCE_CATEGORY_MANUALLY_RENDERED
+	savefile_key = "entombed_hardlight_theme"
+	savefile_identifier = PREFERENCE_CHARACTER
+	can_randomize = FALSE
+
+/datum/preference/choiced/entombed_hardlight_theme/apply_to_human(mob/living/carbon/human/target, value)
+	return
+
+/datum/preference/choiced/entombed_hardlight_theme/is_accessible(datum/preferences/preferences)
+	if (!..())
+		return FALSE
+
+	return "Entombed" in preferences.all_quirks
+
+/datum/preference/choiced/entombed_hardlight_theme/init_possible_values()
+	return list(
+		"Standard Blue",
+		"Alert Amber",
+		"Contractor Red",
+		"Extrashield Green",
+		"Evil Green",
+		"Royal Purple",
+		"Hazard Orange",
+		"Cosmic Blue",
+		"Frontier Orange",
+		"PSC Green",
 	)
 
 /datum/preference/choiced/entombed_skin/create_default_value()

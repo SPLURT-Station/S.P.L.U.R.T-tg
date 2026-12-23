@@ -32,3 +32,19 @@
 	suffix = "foreclosed_warehouse.dmm"
 	name = "Foreclosed Warehouse"
 	description = "A derelict warehouse that has been abandoned and left to rot. It appears to have a complex internal structure."
+
+/datum/map_template/ruin/space/infested_frigate
+	prefix = "_maps/RandomRuins/SpaceRuins/splurt/" // TG Map Edit
+
+/datum/map_template/ruin/space/splurt/abandoned_pirate_ship
+	id = "abandoned_pirate_ship"
+	prefix = "_maps/RandomRuins/SpaceRuins/splurt/"
+	suffix = "abandoned_pirate_ship.dmm"
+	name = "Abandoned Pirate Ship"
+	description = "A derelict pirate vessel that has been abandoned and left to rot. Seems to be free of threats."
+
+/datum/map_template/ruin/space/asteroid1
+	prefix = "_maps/RandomRuins/SpaceRuins/splurt/" // Skyrat Map edit.
+
+/datum/map_template/ruin/space/listeningstation
+	prefix = "_maps/RandomRuins/SpaceRuins/splurt/" // TG Map Edit

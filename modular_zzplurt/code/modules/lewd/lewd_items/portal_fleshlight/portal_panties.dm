@@ -14,6 +14,9 @@
 	/// Whether the panties' wearer is anonymous
 	var/anonymous = FALSE
 
+/obj/item/clothing/sextoy/portal_panties/create_moth_snack()
+	return null
+
 /obj/item/clothing/sextoy/portal_panties/Initialize(mapload)
 	. = ..()
 	register_context()

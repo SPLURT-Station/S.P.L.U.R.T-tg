@@ -4,20 +4,38 @@
 	More frequent events than Low Chaos, but less frequent events than High Chaos. Best for an average, varied experience."
 	welcome_text = "If I chopped you up in a meat grinder..."
 	antag_divisor = 8
+	votable = TRUE
+
+	track_data = list(
+		EVENT_TRACK_MUNDANE = 1200,
+		EVENT_TRACK_MODERATE = 1800,
+		EVENT_TRACK_MAJOR = 7000,
+		EVENT_TRACK_CREWSET = 2400,
+		EVENT_TRACK_GHOSTSET = 6000,
+	)
 
 	tag_multipliers = list(
 		TAG_LOW = 1,
 		TAG_MEDIUM = 1,
 		TAG_HIGH = 0
-		)
+	)
+
 	storyteller_type = STORYTELLER_TYPE_INTENSE
 
 /datum/storyteller/medium/opfor
-	name = "Freeform Chaos (OPFOR)"
-	desc = "Random events at a moderate pace and antagonists will be player generated."
-	welcome_text = span_bold(" (Open an OPFOR application if you're interested in becoming an antagonist for this round!)")
+	name = "Freeform Chaos (Events/No Antag Rolls)"
+	desc = "Random events come at a moderate pace and antagonists come from space or player generation (OPFORs) rather than from random generation."
+	welcome_text = "Crew-based antagonists will not be randomly rolled this round, use the Opposing Force verb to work out an idea with online event admins."
+	antag_divisor = 0
+	votable = TRUE
 
-	track_data = /datum/storyteller_data/tracks/medium/opfor
+	track_data = list(
+		EVENT_TRACK_MUNDANE = 1200,
+		EVENT_TRACK_MODERATE = 1800,
+		EVENT_TRACK_MAJOR = 7000,
+		EVENT_TRACK_CREWSET = INFINITY,
+		EVENT_TRACK_GHOSTSET = INFINITY,
+	)
 
 	guarantees_roundstart_crewset = FALSE
 
@@ -27,8 +45,4 @@
 		TAG_HIGH = 0,
 		TAG_OPFOR_ONLY = 0
 	)
-	storyteller_type = STORYTELLER_TYPE_ALWAYS_AVAILABLE
-
-/datum/storyteller_data/tracks/medium/opfor
-	threshold_crewset = INFINITY
-	threshold_ghostset = INFINITY
+	storyteller_type = STORYTELLER_TYPE_CALM

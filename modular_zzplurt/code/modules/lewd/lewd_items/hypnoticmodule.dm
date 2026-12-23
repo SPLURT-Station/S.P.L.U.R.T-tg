@@ -21,7 +21,6 @@
 
 /datum/design/borg_hypnotic
 	name = "Cyborg Hypnotic Optics Module"
-	id = "hypnoticmodule"
 	build_type = MECHFAB
 	build_path = /obj/item/borg/upgrade/hypnoticmodule
 	materials = list(
@@ -118,10 +117,4 @@
 	custom_materials = list(
 		/datum/material/iron = SHEET_MATERIAL_AMOUNT,
 		/datum/material/glass = SHEET_MATERIAL_AMOUNT,
-	)
-
-/datum/techweb_node/augmentation/New()
-	. = ..()
-	design_ids += list(
-		"hypnoticmodule",
 	)

@@ -299,6 +299,13 @@ export const body_size: FeatureNumeric = {
   component: FeatureNumberInput,
 };
 
+// SPLURT ADDITION START - Silicon body size
+export const cyborg_size: FeatureNumeric = {
+  name: 'Cyborg Body Size',
+  component: FeatureNumberInput,
+};
+// SPLURT ADDITION END - Silicon body size
+
 export const erp_status_pref: FeatureChoiced = {
   name: 'ERP Status',
   description:
@@ -331,4 +338,22 @@ export const erp_status_pref_mechanics: FeatureChoiced = {
 export const erp_free_use: FeatureToggle = {
   name: 'ERP Free Use Status',
   component: CheckboxInput,
+};
+
+export const oviparity_eggs_max: Feature<number> = {
+  name: 'Ovulation Max',
+  description: 'Maximum number of eggs your character can store at once.',
+  component: FeatureNumberInput,
+};
+
+export const oviparity_eggs_rate: Feature<number> = {
+  name: 'Ovulation Period',
+  description: 'Number of seconds between each produced egg.',
+  component: FeatureNumberInput,
+};
+
+export const oviparity_egglaying_rate: Feature<number> = {
+  name: 'Oviposition Period',
+  description: 'Number of seconds it takes to lay an egg.',
+  component: FeatureNumberInput,
 };

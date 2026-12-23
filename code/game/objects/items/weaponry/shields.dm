@@ -44,7 +44,7 @@
 /obj/item/shield/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/disarm_attack)
-	AddElement(/datum/element/cuffable_item)
+	//AddElement(/datum/element/cuffable_item) //BUBBER EDIT - No cuffing shields. Bootleg nodrop at no real cost.
 
 /obj/item/shield/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK, damage_type = BRUTE)
 	var/effective_block_chance = final_block_chance
@@ -377,6 +377,7 @@
 		balloon_alert(user, active ? "activated" : "deactivated")
 	playsound(src, active ? 'sound/items/weapons/saberon.ogg' : 'sound/items/weapons/saberoff.ogg', 35, TRUE)
 	is_bashable = !is_bashable
+	set_light_on(active) // SPLURT ADDITION
 	return COMPONENT_NO_DEFAULT_MESSAGE
 
 /obj/item/shield/energy/proc/can_disarm_attack(datum/source, mob/living/victim, mob/living/user, send_message = TRUE)

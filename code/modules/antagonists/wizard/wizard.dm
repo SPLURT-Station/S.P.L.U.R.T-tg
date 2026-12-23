@@ -94,6 +94,7 @@ GLOBAL_LIST_EMPTY(wizard_spellbook_purchases_by_key)
 	owner.add_traits(list(TRAIT_MAGICALLY_GIFTED, TRAIT_SEE_BLESSED_TILES), REF(src))
 	for(var/datum/atom_hud/alternate_appearance/basic/blessed_aware/blessed_hud in GLOB.active_alternate_appearances)
 		blessed_hud.check_hud(owner.current)
+	owner.set_assigned_role(SSjob.get_job_type(/datum/job/space_wizard))
 
 /datum/antagonist/wizard/Destroy()
 	QDEL_NULL(ritual)
@@ -120,8 +121,8 @@ GLOBAL_LIST_EMPTY(wizard_spellbook_purchases_by_key)
 
 /// Initialises the grand ritual action for this mob
 /datum/antagonist/wizard/proc/assign_ritual()
-	ritual = new(src)
-	RegisterSignal(ritual, COMSIG_GRAND_RITUAL_FINAL_COMPLETE, PROC_REF(on_ritual_complete))
+	// ritual = new(src) // SPLURT EDIT - No ritual quest
+	// RegisterSignal(ritual, COMSIG_GRAND_RITUAL_FINAL_COMPLETE, PROC_REF(on_ritual_complete)) // SPLURT EDIT - No ritual quest
 
 /datum/antagonist/wizard/proc/send_to_lair()
 	// And now we ensure that its loaded

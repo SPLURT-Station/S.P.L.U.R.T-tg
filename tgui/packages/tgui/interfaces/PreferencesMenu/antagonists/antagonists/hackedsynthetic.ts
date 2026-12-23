@@ -1,4 +1,4 @@
-// This is a splurt UI file
+// This is a Bubber UI file
 import { type Antagonist, Category } from '../base';
 
 const HackedSynthetic: Antagonist = {

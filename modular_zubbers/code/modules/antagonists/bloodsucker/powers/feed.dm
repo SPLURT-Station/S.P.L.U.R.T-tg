@@ -129,7 +129,7 @@
 
 	owner.balloon_alert(owner, "feeding off [feed_target]...")
 	owner.face_atom(feed_target)
-	if(!do_after(owner, get_feed_start_time(), feed_target, hidden = TRUE))
+	if(!do_after(owner, get_feed_start_time(), feed_target, cog_icon = null))
 		owner.balloon_alert(owner, "feed stopped")
 		target_ref = null
 		return FALSE
@@ -145,7 +145,7 @@
 	else
 		aggressive_feed = FALSE
 		// Only people who AREN'T the target will notice this action.
-		var/dead_message = feed_target.stat != DEAD ? " <i>[feed_target.p_they(TRUE)] looks dazed, and will not notice this.</i>" : ""
+		var/dead_message = feed_target.stat != DEAD ? " <i>[feed_target.p_they()] look[feed_target.p_s()] dazed, and will not notice this.</i>" : ""
 		owner.visible_message(
 			span_warning("[owner] puts [feed_target]'s wrist up to [owner.p_their()] mouth."),
 			span_notice("You slip your fangs into [feed_target]'s wrist.[dead_message]"),
@@ -210,7 +210,7 @@
 	var/feed_strength_mult = 0.3
 	if(aggressive_feed)
 		feed_strength_mult = 1
-	if(bloodsuckerdatum_power?.frenzied)
+	if(bloodsuckerdatum_power?.is_frenzied())
 		feed_strength_mult *= 2
 
 	var/already_drunk = targets_and_blood[target_ref] || 0
@@ -229,13 +229,13 @@
 
 	if(!IS_BLOODSUCKER(feed_target))
 		if(feed_target.blood_volume <= BLOOD_VOLUME_BAD && warning_target_bloodvol > BLOOD_VOLUME_BAD)
-			owner.balloon_alert(owner, "your victim's blood is fatally low!")
+			owner.balloon_alert(owner, "victim's blood fatally low!")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_OKAY && warning_target_bloodvol > BLOOD_VOLUME_OKAY)
-			owner.balloon_alert(owner, "your victim's blood is dangerously low.")
+			owner.balloon_alert(owner, "victim's blood dangerously low.")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_SAFE && warning_target_bloodvol > BLOOD_VOLUME_SAFE)
-			owner.balloon_alert(owner, "your victim's blood is at an unsafe level.")
+			owner.balloon_alert(owner, "victim's blood at an unsafe level.")
 		else if(feed_target.blood_volume <= BLOOD_VOLUME_SAFE && owner.pulling != feed_target)
-			owner.balloon_alert(owner, "you cannot drink more without first getting a better grip!.")
+			owner.balloon_alert(owner, "cannot drink more without first getting a better grip.")
 			DeactivatePower()
 			return
 		warning_target_bloodvol = feed_target.blood_volume
@@ -327,12 +327,12 @@
 		return TRUE
 	if(safe_set_target(owner.pulledby))
 		return TRUE
-	if(bloodsuckerdatum_power?.frenzied)
-		owner.balloon_alert(owner, "beast active! must grab someone to feed!")
+	if(bloodsuckerdatum_power?.is_frenzied())
+		owner.balloon_alert(owner, "must grab someone to feed!")
 		return FALSE
 	var/mob/living/carbon/carbon = owner
 	if(iscarbon(carbon) && carbon.handcuffed)
-		owner.balloon_alert(owner, "you cannot stealthily feed while handcuffed!")
+		owner.balloon_alert(owner, "cannot stealthily feed while handcuffed!")
 		return FALSE
 	var/list/close_living_mobs = list()
 	var/list/close_dead_mobs = list()
@@ -413,7 +413,7 @@
 /datum/action/cooldown/bloodsucker/feed/proc/can_drink_from_mindless(mob/living/target)
 	if(!bloodsuckerdatum_power?.my_clan)
 		return TRUE
-	if(snobby_drinking_check() && !bloodsuckerdatum_power.frenzied)
+	if(snobby_drinking_check() && !bloodsuckerdatum_power.is_frenzied())
 		return FALSE
 	return TRUE
 
@@ -423,7 +423,7 @@
 /datum/action/cooldown/bloodsucker/feed/proc/get_feed_start_time()
 	var/bloodsucker_level_divider = 1.25 * (bloodsuckerdatum_power?.GetRank() || 1)
 	var/feed_time = FEED_DEFAULT_TIMER / bloodsucker_level_divider
-	if(bloodsuckerdatum_power?.frenzied)
+	if(bloodsuckerdatum_power?.is_frenzied())
 		feed_time *= 0.5
 	var/mob/living/carbon/carbon = owner
 	if(iscarbon(carbon) && carbon.handcuffed)
@@ -438,7 +438,7 @@
 	if (!COOLDOWN_FINISHED(src, feed_movement_notify_cooldown))
 		return
 	COOLDOWN_START(src, feed_movement_notify_cooldown, 3 SECONDS)
-	owner.balloon_alert(owner, "you cannot move while feeding! Click the power to stop.")
+	owner.balloon_alert(owner, "cannot move while feeding. Click the power to stop.")
 
 /datum/action/cooldown/bloodsucker/feed/proc/modify_blood_drunk(amount = 0)
 	for(var/datum/weakref/weakref as anything in targets_and_blood)

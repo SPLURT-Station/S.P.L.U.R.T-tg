@@ -1,3 +1,16 @@
+/obj/item/toy/plush //SPLURT EDIT - What are you doing cutting a hole in that plushie?!
+	plappable = TRUE
+
+/obj/item/toy/plush/attack_self(mob/user)
+	. = ..()
+	if(stuffed)
+		if(HAS_TRAIT(user, TRAIT_MONOPHOBIA))
+			to_chat(user, span_notice("You feel your heart warm up... You don't feel so alone."))
+
+	else
+		if(HAS_TRAIT(user, TRAIT_MONOPHOBIA))
+			to_chat(user, span_warning("You remember that even stitched companions can't stop the solitude building up inside your heart..."))
+
 /obj/item/toy/plush/chaotic_toaster
 	name = "Chaotic toaster"
 	desc = "You arent sure if this plushie want a hug, or harvest your organs, or both."
@@ -45,6 +58,7 @@
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
 	inhand_icon_state = "bigdeer"
+	plappable = FALSE //SPLURT EDIT - Too real to plap
 
 /obj/item/toy/plush/bubbledragon
 	name = "bubbledragon plushie"
@@ -124,6 +138,7 @@
 	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
 	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
 	inhand_icon_state = "tunafish"
+	plappable = FALSE //SPLURT EDIT - Too real to plap
 
 /obj/item/toy/plush/secoff
 	name = "GalFed Secoff"
@@ -143,6 +158,7 @@
 	attack_verb_simple = list("slap", "plap", "smear")
 	gender = FEMALE
 	squeak_override = list('sound/misc/soggy.ogg'=1)
+	plappable = FALSE //SPLURT EDIT - Already can plap
 
 /obj/item/toy/plush/cescrewsplush/examine(mob/user)
 	. = ..()
@@ -188,6 +204,7 @@
 		'modular_skyrat/modules/emotes/sound/voice/scream_m1.ogg' = 1,
 		'modular_skyrat/modules/emotes/sound/voice/scream_m2.ogg' = 1,
 	)
+	plappable = FALSE //SPLURT EDIT - Too real to plap
 
 /obj/item/toy/plush/cat_annoying/attackby(obj/item/I, mob/living/user, params)
 	if(istype(I, /obj/item/toy/plush))
@@ -219,6 +236,7 @@
 	gender = FEMALE
 	squeak_override = list('modular_skyrat/modules/emotes/sound/emotes/dwoop.ogg' = 1)
 	var/lewd = FALSE
+	plappable = FALSE //SPLURT EDIT - Doesn't want
 
 /obj/item/toy/plush/suspicious_protogen/Initialize(mapload)
 	. = ..()
@@ -346,6 +364,7 @@
 	attack_verb_simple = list("mothroach", "moth", "roach")
 	gender = MALE
 	squeak_override = list( 'sound/mobs/humanoids/moth/scream_moth.ogg' = 1, )
+	plappable = FALSE //SPLURT EDIT - Too real to plap
 
 /obj/item/toy/plush/moth/lovers
 	name = "lovers moth plushie"
@@ -372,6 +391,7 @@
 	var/going_hard = FALSE
 	/// Whether or not this goat has been flattened like a funny pancake
 	var/splat = FALSE
+	plappable = FALSE //SPLURT EDIT - Underage maybe ovO
 
 /obj/item/toy/plush/goatplushie/Initialize(mapload)
 	. = ..()
@@ -527,6 +547,59 @@
 	update_light()
 	return ..()
 
+//Plushie for thebonezone66 by EmiAne of "Hyutopi Accrea"
+/obj/item/toy/plush/hyutopi_plush
+	name = "moonshine moth plush"
+	desc = "A burnt-smelling stuffed plush bearing the resemblance of a Berry Donk Pocket devouring, perpetually exhausted, twitchy Mothman.\
+	The plushie, much like the real deal, will also likely struggle to actually love you back when you give it affection."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "hyutopi-plush"
+	inhand_icon_state = "hyuplush"
+	slot_flags = ITEM_SLOT_BELT
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "hyuplushworn"
+	attack_verb_continuous = list("tackles", "tickles", "bolas", "handcuffs", "spears", "missiles", "twitches", "slaps", "kisses", "hugs", "wheezes")
+	attack_verb_simple = list("tackle", "tickle", "bola", "handcuff", "spear", "missile", "twitch", "slap", "kiss", "hug", "wheeze")
+	gender = MALE
+	squeak_override = list(
+		'sound/mobs/humanoids/moth/moth_chitter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_flutter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_squeak.ogg' = 3,
+		'sound/mobs/humanoids/moth/scream_moth.ogg' = 2,
+		'sound/effects/spray.ogg' = 2,
+		'sound/items/weapons/egloves.ogg' = 1,
+		)
+
+////Plushie by and for EmiAne, "Astra"
+/obj/item/toy/plush/astra_plush
+	name = "stardust moth plush"
+	desc = "A plush bearing the resemblance of a certain Mothwoman, always open to lend an antenna for when you need someone to listen.\
+	It appears to be covered in a glitter like substance that rubs off and gets everywhere."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	lefthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_lefthand.dmi'
+	righthand_file = 'modular_zubbers/icons/mob/inhands/items/plushes_righthand.dmi'
+	icon_state = "astra-plush"
+	inhand_icon_state = "astraplush"
+	slot_flags = ITEM_SLOT_BELT
+	worn_icon = 'modular_zubbers/icons/mob/clothing/belts/belts.dmi'
+	worn_icon_state = "astraplushworn"
+	attack_verb_continuous = list("dazzles", "photographs", "baps", "hugs", "swats", "smacks", "judges")
+	attack_verb_simple = list("dazzle", "photograph", "bap", "hug", "swat", "smack", "judge")
+	gender = FEMALE
+	squeak_override = list(
+		'sound/mobs/humanoids/moth/moth_chitter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_flutter.ogg' = 3,
+		'sound/mobs/humanoids/moth/moth_squeak.ogg' = 3,
+		'sound/mobs/humanoids/moth/scream_moth.ogg' = 2,
+		'sound/items/handling/drinkglass_drop.ogg' = 2,
+		'sound/items/polaroid/polaroid2.ogg' = 1,
+		SFX_LIQUID_POUR = 1,
+		SFX_DEFAULT_LIQUID_SLOSH = 1,
+		)
+
+
 // Plushie coded and sprited by Mathilde.
 // Props to Seijan-Etroix for helping with the design!
 /obj/item/toy/plush/tian_plush
@@ -621,7 +694,7 @@
 	if(.)
 		return
 
-	if(usr.stat != CONSCIOUS || HAS_TRAIT(usr, TRAIT_HANDS_BLOCKED))
+	if(!IS_UNCONSCIOUS_OR_CRIT(usr) || HAS_TRAIT(usr, TRAIT_HANDS_BLOCKED))
 		return
 
 	switch(action)
@@ -879,6 +952,14 @@
 	icon_state = "milky"
 	inhand_icon_state = "milky"
 
+/obj/item/toy/plush/fox_protogen
+	name = "\improper Silly Protogen plushie"
+	desc = "A silly looking fox protogen made to be extremly squishable with folding tails, the inside being fluffier then the outside, seems to pair wonderfully with the Suspicious Protogen Plushie."
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "foxproot"
+	gender = FEMALE
+	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/foxgecker.ogg' = 1)
+
 //Plush for Slicerv
 /obj/item/toy/plush/tangerine
 	name = "\improper Citrus teshari plushie"
@@ -900,6 +981,7 @@
 	icon_state = "nobl2"
 	squeak_override = list('modular_zubbers/sound/misc/dog_toy.ogg' = 1)
 	var/clothed = TRUE
+	plappable = FALSE //SPLURT EDIT - Already can plap
 
 /obj/item/toy/plush/noble/Initialize(mapload)
 	. = ..()
@@ -991,6 +1073,7 @@
 	var/static/list/contained_item = list(
 		/obj/item/clothing/sextoy/dildo,
 	)
+	plappable = FALSE //SPLURT EDIT - Already can plap
 
 /obj/item/toy/plush/protective_protogen/Initialize(mapload)
 	. = ..()
@@ -1071,3 +1154,14 @@
 	. = proxy.attack(target, user)
 	playsound(user, 'modular_skyrat/modules/emotes/sound/emotes/dwoop.ogg', 50, TRUE)
 	qdel(proxy)
+
+// Plush for Sharkoink
+/obj/item/toy/plush/myra
+	name = "\improper Noble dragon-shark plushie"
+	desc = "Here to relieve you of your worries <b>and</b> your job!"
+	icon = 'modular_zubbers/icons/obj/toys/plushes.dmi'
+	icon_state = "myra" // sprited by xPokee
+	attack_verb_simple = list("attack", "lay down the law to", "prbts!")
+	attack_verb_continuous = list("attacks", "lays down the law to", "prbts!")
+	squeak_override = list('modular_zubbers/code/modules/emotes/sound/voice/prbt.ogg' = 1)
+	gender = FEMALE

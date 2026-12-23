@@ -69,6 +69,9 @@
 		)
 	)
 
+/obj/item/clothing/sextoy/portal_fleshlight/create_moth_snack()
+	return null
+
 /obj/item/clothing/sextoy/portal_fleshlight/Initialize(mapload)
 	. = ..()
 	update_appearance()

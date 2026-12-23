@@ -238,7 +238,8 @@
 
 /datum/map_template/ruin/space/listeningstation
 	id = "listeningstation"
-	suffix = "listeningstation.dmm"
+	prefix = "_maps/RandomRuins/SpaceRuins/bubberstation/" //BUBBER ADDITION
+	suffix = "listeningstation_bubber.dmm" //BUBBER EDIT - ORIGINAL: listeningstation.dmm
 	name = "Space-Ruin Syndicate Listening Station"
 	description = "Listening stations form the backbone of the syndicate's information-gathering operations. \
 	Assignment to these stations is dreaded by most agents, as it entails long and lonely shifts listening to nearby stations chatter incessantly about the most meaningless things."
@@ -489,11 +490,13 @@ BUBBERSTATION REMOVAL END */
 	name = "Space-Ruin calebs krazy clothing outlet"
 	description = "A decrepit clothing store built into an asteroid. It appears long since abandoned and has fallen into disrepair."
 
+/* BUBBER EDIT REMOVAL BEGIN - We have our own modified copy of this
 /datum/map_template/ruin/space/infested_frigate
 	id = "infested_frigate"
 	suffix = "infested_frigate.dmm"
 	name = "Space-Ruin SYN-C Brutus"
 	description = "This wasn't an outbreak, this was a repelled attack."
+*/// BUBBER EDIT REMOVAL END
 
 /datum/map_template/ruin/space/garbagetruck1
 	id = "garbagetruck1"

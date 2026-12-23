@@ -309,11 +309,13 @@ SUBSYSTEM_DEF(job)
 			job_debug("GRJ: Skipping command role, Player: [player], Job: [job]")
 			continue
 
-		//SKYRAT EDIT ADDITION
+		//SPLURT EDIT ADDITION
+		/*
 		if(job.departments_bitflags & DEPARTMENT_BITFLAG_CENTRAL_COMMAND) //If you want a CC position, select it!
 			job_debug("GRJ skipping Central Command role, Player: [player], Job: [job]")
 			continue
-		//SKYRAT EDIT END
+		*/
+		//SPLURT EDIT END
 
 		// This check handles its own output to job_debug.
 		if(check_job_eligibility(player, job, "GRJ", add_job_to_log = TRUE) != JOB_AVAILABLE)
@@ -545,6 +547,13 @@ SUBSYSTEM_DEF(job)
 	for(var/mob/dead/new_player/player in unassigned) //Players that wanted to back out but couldn't because they're antags (can you feel the edge case?)
 		if(!give_random_job(player))
 			if(!assign_role(player, get_job_type(overflow_role))) //If everything is already filled, make them an assistant
+				// BUBBER EDIT ADDITION BEGIN - STORYTELLER
+				// reject the player if they aren't actually valid to roll the antag
+				SSgamemode.drop_pending_antag(player.mind)
+				try_reject_player(player)
+				if(!(player in unassigned))
+					continue
+				// BUBBER EDIT ADDITION END - STORYTELLER
 				job_debug("DO: Forced antagonist could not be assigned any random job or the overflow role. divide_occupations failed.")
 				job_debug("---------------------------------------------------")
 				run_divide_occupation_pure = FALSE
@@ -602,17 +611,17 @@ SUBSYSTEM_DEF(job)
 
 //Gives the player the stuff he should have with his rank
 /datum/controller/subsystem/job/proc/equip_rank(mob/living/equipping, datum/job/job, client/player_client)
-	// SKYRAT EDIT ADDITION BEGIN - ALTERNATIVE_JOB_TITLES
+	// BUBBER EDIT ADDITION BEGIN - ALTERNATIVE_JOB_TITLES
 	// The alt job title, if user picked one, or the default
 	var/alt_title = player_client?.prefs.alt_job_titles?[job.title] || job.title
-	// SKYRAT EDIT ADDITION END
+	// BUBBER EDIT ADDITION END
 	equipping.job = job.title
 
 	SEND_SIGNAL(equipping, COMSIG_JOB_RECEIVED, job)
 
-	equipping.mind?.set_assigned_role_with_greeting(job, player_client, alt_title) // SKYRAT EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: equipping.mind?.set_assigned_role_with_greeting(job, player_client)
+	equipping.mind?.set_assigned_role_with_greeting(job, player_client, alt_title) // BUBBER EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: equipping.mind?.set_assigned_role_with_greeting(job, player_client)
 	equipping.on_job_equipping(job, player_client)
-	job.announce_job(equipping, alt_title) // SKYRAT EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: job.announce_job(equipping)
+	job.announce_job(equipping, alt_title) // BUBBER EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: job.announce_job(equipping)
 
 	if(player_client?.holder)
 		if(CONFIG_GET(flag/auto_deadmin_always) || (player_client.prefs?.toggles & DEADMIN_ALWAYS))
@@ -620,7 +629,7 @@ SUBSYSTEM_DEF(job)
 		else
 			handle_auto_deadmin_roles(player_client, job.title)
 
-	setup_alt_job_items(equipping, job, player_client) // SKYRAT EDIT ADDITION - ALTERNATIVE_JOB_TITLES
+	setup_alt_job_items(equipping, job, player_client) // BUBBER EDIT ADDITION - ALTERNATIVE_JOB_TITLES
 	job.after_spawn(equipping, player_client)
 
 /datum/controller/subsystem/job/proc/handle_auto_deadmin_roles(client/C, rank)
@@ -722,6 +731,12 @@ SUBSYSTEM_DEF(job)
 		if(player.mind in ruleset.selected_minds)
 			job_debug("RJCT: Player unable to be rejected due to being selected by dynamic, Player: [player], Ruleset: [ruleset]")
 			return FALSE
+
+	// BUBBER EDIT ADDITION BEGIN - STORYTELLER
+	if(SSgamemode.is_pending_antag(player.mind))
+		job_debug("RJCT: Player unable to be rejected due to being selected by the storyteller, Player: [player]")
+		return FALSE
+	// BUBBER EDIT ADDITION END - STORYTELLER
 
 	job_debug("RJCT: Player rejected, Player: [player]")
 	unassigned -= player
