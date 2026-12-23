@@ -33,8 +33,3 @@
 /obj/item/card/id/advanced/quirk/rad_fiend
 	name = "rad fiend identification card"
 	trim = /datum/id_trim/quirk/rad_fiend
-
-// Quirk: Werewolf
-/obj/item/card/id/advanced/quirk/werewolf
-	name = "werewolf identification card"
-	trim = /datum/id_trim/quirk/werewolf
