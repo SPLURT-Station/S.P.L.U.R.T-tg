@@ -51,6 +51,7 @@
 		"Command Protection Officer",
 		"Henchman",
 	)
+	tgui_icon = FA_ICON_SHIELD
 
 /datum/outfit/job/blueshield
 	name = "Blueshield"
