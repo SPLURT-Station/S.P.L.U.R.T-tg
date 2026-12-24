@@ -54,7 +54,7 @@
 	name = "ID-Less Skeleton Syndicate Agent"
 	id = null
 	id_trim = null
-  
+
 /obj/effect/mob_spawn/corpse/human/syndicateguard
 	name = "Syndicate Guard"
 	hairstyle = "Bald"
