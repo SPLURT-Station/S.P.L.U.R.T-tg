@@ -38,11 +38,11 @@
 		/obj/item/storage/toolbox/guncase/wt550,
 		/obj/item/autosurgeon/syndicate/hackerman/bitrunning,
 		/obj/item/clothing/head/helmet,
-		/obj/item/melee/energy/sword/saber/blue,
+		/obj/item/melee/energy/sword/saber/green, // desword is always green this one should be too
 		/obj/item/storage/medkit/expeditionary,
-		/obj/item/katana,
+		/obj/item/storage/belt/sheath/katana,
 		/obj/item/shield/riot/tele,
-		/obj/item/gun/energy/modular_laser_rifle/carbine,
+		/obj/item/gun/energy/modular_laser_rifle/carbine/recharging/ert,
 		/obj/item/syndicate_contacts,
 	)
 
@@ -53,7 +53,7 @@
 	)
 	selectable_items += list(
 		/obj/item/autosurgeon/syndicate/nodrop/bitrunning,
-		/obj/item/gun/energy/modular_laser_rifle,
+		/obj/item/gun/energy/modular_laser_rifle/ert,
 		/obj/item/minigunpack,
 	)
 
