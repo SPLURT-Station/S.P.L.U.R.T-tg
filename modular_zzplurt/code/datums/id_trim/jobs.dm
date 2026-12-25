@@ -123,15 +123,15 @@
 	department_access = list(
 		ACCESS_SERVICE,
 		ACCESS_BAR,
-	)
-	elevated_access = list(
-		ACCESS_AUX_BASE,
 		ACCESS_KITCHEN,
 		ACCESS_HYDROPONICS,
 		ACCESS_CHAPEL_OFFICE,
+	)
+	elevated_access = list(
+		ACCESS_AUX_BASE,
 		ACCESS_BARBER,
 		ACCESS_THEATRE,
 		ACCESS_LIBRARY,
 		ACCESS_JANITOR,
 	)
-	patrol_type = /datum/bounty/patrol/science
+	patrol_type = /datum/bounty/patrol/service

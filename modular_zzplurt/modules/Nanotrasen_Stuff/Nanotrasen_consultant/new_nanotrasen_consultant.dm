@@ -86,6 +86,7 @@ GLOBAL_VAR_INIT(ntc_safe_combo, generate_safe_combo())
 	human_authority = JOB_AUTHORITY_HUMANS_ONLY
 
 	voice_of_god_power = 1.4 //Command staff has authority
+	tgui_icon = FA_ICON_CLIPBOARD
 
 /datum/job/nanotrasen_consultant/get_captaincy_announcement(mob/living/captain)
 	return "Due to severe staffing shortages, Nanotrasen Consultant [captain.real_name] will act as Acting Captain until a real suitor arrives!"
