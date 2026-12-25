@@ -1,3 +1,5 @@
+#define COMPANY_ROMSYN "It has <b>[span_red("Sword of Romulus")]</b> stamped onto it."
+
 //Pistol as in anything that is compact and fired one handed
 /obj/item/gun/ballistic/revolver/rom_rhino
 	name = "\improper 'Rhino' Revolver"
@@ -27,7 +29,7 @@
 		light_overlay = "niimpocketrevolver_light")
 
 /obj/item/gun/ballistic/revolver/rhino/give_manufacturer_examine()
-	AddElement(/datum/element/manufacturer_examine, COMPANY_ROMTECH)
+	AddElement(/datum/element/manufacturer_examine, COMPANY_ROMSYN)
 
 /obj/item/gun/ballistic/revolver/rom_rhino/examine(mob/user)
 	. = ..()

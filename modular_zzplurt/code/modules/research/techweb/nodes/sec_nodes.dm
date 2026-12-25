@@ -44,3 +44,16 @@
 	unlocked_designs += list(
 		/datum/design/laser_pistol_upgrade,
 	)
+
+// LONG TERM MAINTENANCE READ ME!!  this exists for the sake of dumping things we don't use anymore but need to exists so the code doesnt scream at us
+/datum/techweb_node/splurt_modular_removed_things
+	display_name = "Cancelled Modular Research"
+	description = "Things that should not exists but has been brought back into service. Somehow!"
+	unlocked_designs = list(
+		/datum/design/m9mm_sec,
+		/datum/design/m9mm_sec_speedloader,
+	)
+	research_costs = list(TECHWEB_POINT_TYPE_GENERIC = TECHWEB_TIER_1_POINTS)
+	announce_channels = list(RADIO_CHANNEL_COMMON)
+	abstract_type = /datum/techweb_node/bepis
+	node_flags = parent_type::node_flags | TECHWEB_NODE_HIDDEN

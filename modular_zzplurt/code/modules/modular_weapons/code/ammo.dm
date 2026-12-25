@@ -428,6 +428,7 @@
 	icon_state = "magnum"
 	caliber = CALIBER_45RT
 	projectile_type = /obj/projectile/bullet/c45rt
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 	var/lead_or_nuh = "lead"
 
 /obj/item/ammo_casing/c45rt/hv

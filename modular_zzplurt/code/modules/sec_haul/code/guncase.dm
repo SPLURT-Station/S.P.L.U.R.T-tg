@@ -128,6 +128,7 @@
 
 /obj/item/storage/toolbox/guncase/skyrat/pistol/security/splurt/rhino
 	name = "rhino gunset"
+	icon_state = "idmasidearm"
 
 	weapon_to_spawn = /obj/item/gun/ballistic/revolver/rom_rhino
 	extra_to_spawn = /obj/item/ammo_box/speedloader/c45rt
