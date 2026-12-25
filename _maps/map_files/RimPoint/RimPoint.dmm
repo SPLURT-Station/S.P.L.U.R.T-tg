@@ -50637,8 +50637,12 @@
 /turf/open/floor/wood/rimpoint,
 /area/taeloth/outdoors)
 "ttO" = (
-/obj/machinery/atmospherics/pipe/multiz/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/multiz/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/multiz/supply/hidden/layer4{
+	dir = 8
+	},
+/obj/machinery/atmospherics/pipe/multiz/scrubbers/hidden/layer2{
+	dir = 8
+	},
 /obj/structure/cable/multilayer/multiz,
 /obj/machinery/power/apc/auto_name/directional/north,
 /obj/structure/closet{
