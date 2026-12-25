@@ -30,7 +30,7 @@
 
 /obj/item/gun/ballistic/revolver/protector_revolver
 	fire_delay = 0
-	caliber = CALIBER_9X17MM
+	initial_caliber = CALIBER_9X17MM
 
 /obj/item/ammo_box/magazine/internal/cylinder/sec9mm
 	max_ammo = 8
