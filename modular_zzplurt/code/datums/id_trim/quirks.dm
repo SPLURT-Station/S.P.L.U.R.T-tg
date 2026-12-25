@@ -45,11 +45,3 @@
 	assignment = "Rad Fiend"
 	intern_alt_name = "Radspawn"
 	subdepartment_color = "#14FF67" // Matches radiation outline
-
-// Quirk: Werewolf
-/datum/id_trim/quirk/werewolf
-	trim_state = "trim_moon"
-	assignment = "Werewolf"
-	intern_alt_name = "Puppy"
-	subdepartment_color = "#F6F1D5" // Named "Moon Color"
-	threat_modifier = 2 // Equal to dress code violation
