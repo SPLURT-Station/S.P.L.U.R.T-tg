@@ -130,3 +130,14 @@
 	base_name = "robotics airlock"
 	glass_type = /obj/machinery/door/airlock/robotics/glass
 	airlock_type = /obj/machinery/door/airlock/robotics
+
+/obj/machinery/door/airlock/syndicate
+	icon = 'modular_zzplurt/icons/obj/doors/airlocks/syndicate/syndicate.dmi'
+	assemblytype = /obj/structure/door_assembly/door_assembly_syndicate
+	normal_integrity = 650
+	security_level = 1
+
+/obj/machinery/door/airlock/syndicate/glass
+	normal_integrity = 600
+	opacity = FALSE
+	glass = TRUE
