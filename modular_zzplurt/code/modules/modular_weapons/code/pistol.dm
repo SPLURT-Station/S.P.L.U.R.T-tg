@@ -12,6 +12,8 @@
 	can_modify_ammo = TRUE
 	initial_caliber = CALIBER_45RT
 	initial_fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+//Taken from https://github.com/ParadiseSS13/Paradise/blob/51e176654c3d86d61707689c9ab218edd36153c3/sound/weapons/gunshots/gunshot_strong.ogg
+//No attribution available for authorship
 	alternative_caliber = CALIBER_38
 	alternative_fire_sound = 'sound/items/weapons/gun/revolver/shot_alt.ogg'
 	alternative_ammo_misfires = FALSE
@@ -39,9 +41,6 @@
 	max_ammo = 8
 	ammo_type = /obj/item/ammo_casing/c9x17mm
 	caliber = CALIBER_9X17MM
-
-//Taken from https://github.com/ParadiseSS13/Paradise/blob/51e176654c3d86d61707689c9ab218edd36153c3/sound/weapons/gunshots/gunshot_strong.ogg
-//No attribution available for authorship
 
 //Hey, so if you ever read this and wondered, Why this rework? Well, because I couldn't stand the idea of someone who can go on and crush other people's dreams.
 // When me and anne worked together on all sorts of PR, primarily anything that involve sec balances. We remind ourselves who are we coding for

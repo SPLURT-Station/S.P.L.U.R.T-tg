@@ -25,6 +25,8 @@
 		/datum/design/m9x17mm_speedloader_hp,
 		/datum/design/m9x17mm_speedloader_ap,
 		/datum/design/m9x17mm_speedloader,
+		/datum/design/rt45c,
+		/datum/design/rt45c_hv,
 	)
 	unlocked_designs -= /datum/design/m9mm_sec_speedloader
 	unlocked_designs -= /datum/design/m9mm_sec
