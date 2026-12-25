@@ -24,9 +24,12 @@
 		light_overlay_icon = 'modular_zubbers/icons/obj/weapons/guns/ballistic.dmi', \
 		light_overlay = "niimpocketrevolver_light")
 
+/obj/item/gun/ballistic/revolver/rhino/give_manufacturer_examine()
+	AddElement(/datum/element/manufacturer_examine, COMPANY_ROMTECH)
+
 /obj/item/gun/ballistic/revolver/rom_rhino/examine(mob/user)
 	. = ..()
-	. += "This revolver can also use .38 rounds by applying wrench to the barrel should you not have access to ammunition bench."
+	. += "This revolver can also use .38 rounds by applying wrench to the barrel should you lack access to ammunition bench."
 
 /obj/item/gun/ballistic/revolver/protector_revolver
 	fire_delay = 0
