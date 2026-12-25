@@ -428,7 +428,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/extinguisher_cabinet/directional/east,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "aiH" = (
 /obj/structure/chair/sofa/bench/left{
 	dir = 1
@@ -1154,7 +1154,7 @@
 "azl" = (
 /obj/effect/landmark/atmospheric_sanity/ignore_area,
 /turf/closed/wall,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "azq" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -5691,7 +5691,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/structure/cable,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "ckx" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -6981,6 +6981,10 @@
 	},
 /turf/open/floor/iron,
 /area/station/commons/toilet/restrooms)
+"cGe" = (
+/obj/effect/spawner/structure/window,
+/turf/open/floor/plating,
+/area/station/commons/vacant_room)
 "cGq" = (
 /turf/open/floor/glass/reinforced,
 /area/station/command/heads_quarters/hop)
@@ -7198,6 +7202,10 @@
 	dir = 8
 	},
 /obj/machinery/light/directional/north,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 4
+	},
 /turf/open/floor/wood,
 /area/station/commons/storage)
 "cKZ" = (
@@ -8909,7 +8917,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/item/radio/intercom/directional/west,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "dyI" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/catwalk_floor/iron_dark,
@@ -14792,7 +14800,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "fAs" = (
 /obj/structure/disposalpipe/segment{
 	dir = 6
@@ -19350,6 +19358,9 @@
 /obj/effect/baseturf_helper/reinforced_plating/ceiling,
 /turf/closed/wall/r_wall,
 /area/station/security/evidence)
+"hnz" = (
+/turf/open/floor/wood,
+/area/station/commons/vacant_room)
 "hnH" = (
 /obj/effect/turf_decal/tile/dark_blue/full,
 /obj/machinery/status_display/ai/directional/south,
@@ -19430,7 +19441,7 @@
 "hpN" = (
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "hpO" = (
 /obj/structure/cable,
 /obj/machinery/airalarm/directional/west,
@@ -21698,6 +21709,7 @@
 	name = "Vacant Office"
 	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/landmark/navigate_destination/autoname,
 /turf/open/floor/wood/large,
 /area/station/commons/vacant_room/office)
 "ilF" = (
@@ -24188,6 +24200,18 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/small,
 /area/station/engineering/main)
+"jkV" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
+	dir = 1
+	},
+/turf/open/floor/wood,
+/area/station/commons/storage)
 "jla" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 1
@@ -27260,7 +27284,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/light_switch/directional/north,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "kqY" = (
 /obj/machinery/holopad,
 /turf/open/floor/wood,
@@ -27745,7 +27769,7 @@
 "kAL" = (
 /obj/effect/mapping_helpers/engraving,
 /turf/closed/wall,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "kBe" = (
 /obj/structure/dresser,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -31873,7 +31897,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/machinery/digital_clock/directional/east,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "mhC" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 6
@@ -35536,6 +35560,9 @@
 	},
 /turf/open/floor/iron/dark/textured_large,
 /area/station/engineering/supermatter/room)
+"nCn" = (
+/turf/closed/wall,
+/area/station/commons/vacant_room)
 "nCx" = (
 /obj/effect/turf_decal/stripes/line{
 	dir = 6
@@ -35835,9 +35862,6 @@
 /area/taeloth/outdoors)
 "nHr" = (
 /obj/effect/mapping_helpers/broken_floor,
-/obj/machinery/door/airlock/service/glass{
-	name = "Vacant Office"
-	},
 /obj/effect/turf_decal/siding/wood,
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -35845,8 +35869,11 @@
 /obj/structure/cable,
 /obj/machinery/door/firedoor,
 /obj/effect/landmark/navigate_destination/autoname,
+/obj/machinery/door/airlock/glass{
+	name = "Vacant Room"
+	},
 /turf/open/floor/wood/large,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "nHz" = (
 /obj/effect/turf_decal/trimline/blue/warning,
 /obj/effect/turf_decal/siding/thinplating_new/light,
@@ -37330,7 +37357,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/firealarm/directional/north,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "ooC" = (
 /obj/structure/disposalpipe/segment{
 	dir = 8
@@ -37646,7 +37673,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "ovK" = (
 /obj/effect/spawner/random/structure/tank_holder,
 /obj/structure/railing,
@@ -39670,7 +39697,7 @@
 /obj/effect/mapping_helpers/broken_floor,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "plb" = (
 /obj/machinery/light_switch/directional/north,
 /turf/open/floor/catwalk_floor/iron,
@@ -42651,7 +42678,7 @@
 "qqL" = (
 /obj/effect/spawner/random/structure/girder,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "qqN" = (
 /obj/structure/disposalpipe/segment,
 /obj/structure/cable,
@@ -42897,7 +42924,7 @@
 /obj/effect/spawner/structure/window,
 /obj/effect/mapping_helpers/damaged_window,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "qwd" = (
 /obj/machinery/holopad,
 /obj/effect/turf_decal/box/white,
@@ -44120,6 +44147,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
 	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/wood,
 /area/station/commons/storage)
 "qTE" = (
@@ -46150,7 +46178,7 @@
 /obj/effect/mapping_helpers/broken_floor,
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "rFM" = (
 /obj/machinery/solarlight/camera_installed{
 	c_tag = "Exterior - Lake Trail, West"
@@ -47291,8 +47319,7 @@
 	dir = 1
 	},
 /obj/machinery/camera/directional/north{
-	c_tag = "Service - Hydroponics, East";
-	dir = 9
+	c_tag = "Service - Hydroponics, East"
 	},
 /obj/machinery/digital_clock/directional/north,
 /turf/open/floor/iron/herringbone,
@@ -47354,7 +47381,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/cable,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "seO" = (
 /obj/effect/turf_decal/trimline/yellow/arrow_ccw{
 	dir = 6
@@ -49914,7 +49941,7 @@
 /obj/machinery/airalarm/directional/east,
 /obj/machinery/light/warm/no_nightlight/directional/east,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "tdF" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -50527,7 +50554,7 @@
 /obj/effect/mapping_helpers/broken_floor,
 /obj/machinery/newscaster/directional/west,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "tsf" = (
 /turf/open/openspace,
 /area/station/security/brig/entrance)
@@ -51694,7 +51721,7 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/wood,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "tTC" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -52492,7 +52519,7 @@
 /obj/effect/mapping_helpers/apc/no_charge,
 /obj/machinery/light/warm/no_nightlight/directional/west,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "uhl" = (
 /obj/machinery/light/small/blacklight/directional/east,
 /obj/structure/sign/poster/official/random/directional/east,
@@ -53126,7 +53153,7 @@
 /area/taeloth/outdoors)
 "uuP" = (
 /turf/closed/wall/rust,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "uuY" = (
 /obj/structure/closet/secure_closet/psychology,
 /obj/effect/turf_decal/siding/wood{
@@ -54064,6 +54091,10 @@
 "uLy" = (
 /turf/closed/wall/r_wall,
 /area/station/security/armory)
+"uLD" = (
+/obj/effect/landmark/atmospheric_sanity/ignore_area,
+/turf/open/floor/plating,
+/area/station/engineering/supermatter)
 "uLP" = (
 /obj/effect/turf_decal/siding/purple{
 	dir = 10
@@ -55298,12 +55329,12 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
 	},
-/obj/machinery/door/airlock/service/glass{
-	name = "Vacant Office"
-	},
 /obj/machinery/door/firedoor,
+/obj/machinery/door/airlock/glass{
+	name = "Vacant Room"
+	},
 /turf/open/floor/wood/large,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "vkS" = (
 /obj/effect/spawner/structure/window,
 /obj/structure/cable,
@@ -57019,7 +57050,7 @@
 "vVp" = (
 /obj/effect/spawner/random/structure/grille,
 /turf/open/floor/plating,
-/area/station/commons/vacant_room/office)
+/area/station/commons/vacant_room)
 "vVK" = (
 /obj/effect/turf_decal/trimline/dark/line{
 	dir = 4
@@ -71054,7 +71085,7 @@ abe
 aUR
 cKR
 qTC
-qTC
+jkV
 nHK
 rQL
 rQL
@@ -96035,7 +96066,7 @@ xTA
 dWm
 oqO
 jhC
-oqO
+uLD
 dWm
 xSX
 iVs
@@ -111563,10 +111594,10 @@ mdU
 bSY
 rnQ
 uuP
-ejK
+nCn
 uuP
 uuP
-ejK
+nCn
 abe
 abe
 abe
@@ -111819,11 +111850,11 @@ voj
 bSY
 sYV
 pyE
-ejK
+nCn
 dyF
 uhk
 trS
-ejK
+nCn
 azl
 abe
 abe
@@ -112076,7 +112107,7 @@ yip
 xAu
 krc
 kll
-ejK
+nCn
 kqS
 seI
 tTA
@@ -112338,7 +112369,7 @@ ckq
 fzC
 ovD
 rFI
-rsB
+cGe
 vSj
 vSj
 abe
@@ -113107,9 +113138,9 @@ fhC
 uuP
 oow
 ovD
-sHL
+hnz
 pla
-ejK
+nCn
 vSj
 abe
 abe
@@ -113366,7 +113397,7 @@ aiE
 tdE
 mhq
 kAL
-ejK
+nCn
 abe
 abe
 abe
@@ -113618,11 +113649,11 @@ bdW
 alo
 xpw
 caU
-ejK
-ejK
+nCn
+nCn
 uuP
 uuP
-ejK
+nCn
 abe
 abe
 abe
