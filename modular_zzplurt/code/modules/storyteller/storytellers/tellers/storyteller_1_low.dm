@@ -5,7 +5,13 @@
 	welcome_text = "If you vote for this storyteller on Ice Box, you have no originality."
 	votable = TRUE
 
-	track_data = /datum/storyteller_data/tracks/chill
+	track_data = list(
+		EVENT_TRACK_MUNDANE = 1800,
+		EVENT_TRACK_MODERATE = 2700,
+		EVENT_TRACK_MAJOR = 16000,
+		EVENT_TRACK_CREWSET = 3200,
+		EVENT_TRACK_GHOSTSET = 20000,
+	)
 
 	guarantees_roundstart_crewset = FALSE
 	tag_multipliers = list(
