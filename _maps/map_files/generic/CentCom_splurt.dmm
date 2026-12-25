@@ -10141,6 +10141,7 @@
 /obj/effect/turf_decal/siding/wood{
 	dir = 5
 	},
+/obj/effect/baseturf_helper/asteroid/snow,
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/cabin)
 "wd" = (
@@ -12226,6 +12227,13 @@
 /obj/effect/turf_decal/trimline/red/real_red/filled/corner,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/prison/security)
+"AG" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
+	},
+/obj/effect/baseturf_helper/asteroid/snow,
+/turf/open/floor/wood/parquet,
+/area/centcom/tdome/observation/observation)
 "AH" = (
 /obj/structure/flora/tree/stump,
 /turf/open/misc/asteroid/snow/standard_air,
@@ -14627,6 +14635,10 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/supply/bay)
+"Ga" = (
+/obj/effect/baseturf_helper/asteroid/snow,
+/turf/closed/indestructible/riveted,
+/area/centcom/central_command_areas/prison/cells)
 "Gb" = (
 /obj/effect/turf_decal/trimline/dark_green/filled/warning{
 	dir = 1
@@ -14819,6 +14831,7 @@
 /obj/effect/turf_decal/trimline/red/real_red/filled/line{
 	dir = 9
 	},
+/obj/effect/baseturf_helper/asteroid/snow,
 /turf/open/floor/iron/dark/side{
 	dir = 9
 	},
@@ -64357,7 +64370,7 @@ KP
 Lw
 xG
 qE
-KX
+AG
 KL
 Os
 cL
@@ -66847,7 +66860,7 @@ aa
 aa
 aa
 YG
-il
+Ga
 il
 il
 il
@@ -67874,7 +67887,7 @@ aa
 aa
 aa
 aa
-YG
+oh
 OR
 ZO
 GN
