@@ -352,6 +352,7 @@
 	ammo_band_icon = "+sl9mm_ammo_band"
 	ammo_band_color = null
 	w_class = WEIGHT_CLASS_TINY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /obj/item/ammo_box/speedloader/splurt_9mm/ihdf
 	name = "speed loader (9x17mm Intelligent Dispersal Foam)"
@@ -401,7 +402,7 @@
 	caliber = CALIBER_45RT
 	ammo_band_icon = "+45_ammo_band"
 	ammo_band_color = null
-	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 3)
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /obj/item/ammo_box/speedloader/c45rt/hv
 	name = "speed loader (.45 RT High Velocity)"
