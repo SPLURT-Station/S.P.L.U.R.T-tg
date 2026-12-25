@@ -7,6 +7,7 @@
 	name = "Fluffy Coat"
 	item_path = /obj/item/clothing/suit/hooded/wintercoat/fluffy_coat
 	ckeywhitelist = list("zelont")
+	donator_only = FALSE
 
 /datum/loadout_item/gloves/donator/rutt_ring
 	name = "r.u.t.t. ring"
