@@ -1217,7 +1217,6 @@
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 1
 	},
-/obj/machinery/light/directional/south,
 /obj/structure/sign/poster/official/random/directional/south,
 /obj/structure/bookcase/random,
 /turf/open/floor/iron/dark,
@@ -6804,8 +6803,8 @@
 /turf/open/floor/iron,
 /area/station/cargo/lobby)
 "cDk" = (
-/turf/closed/wall/mineral/wood/nonmetal,
-/area/taeloth/outdoors/unexplored)
+/turf/open/lava/smooth,
+/area/taeloth/underground)
 "cDl" = (
 /obj/machinery/door/airlock/asylum{
 	name = "Isolation"
@@ -13887,11 +13886,9 @@
 /turf/open/floor/plating,
 /area/station/maintenance/radshelter/sci)
 "fkK" = (
-/obj/structure/table{
-	color = "#616161"
-	},
 /obj/item/modular_computer/laptop/preset/civilian,
 /obj/machinery/status_display/ai/directional/north,
+/obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "fkM" = (
@@ -18759,10 +18756,17 @@
 /area/station/service/library)
 "hbW" = (
 /obj/structure/table/reinforced,
-/obj/machinery/recharger,
+/obj/machinery/recharger{
+	pixel_x = 6;
+	pixel_y = 3
+	},
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /obj/structure/cable,
+/obj/item/storage/fancy/coffee_cart_rack{
+	pixel_x = -4;
+	pixel_y = 2
+	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/station/command/bridge)
 "hbX" = (
@@ -20025,10 +20029,10 @@
 "hCh" = (
 /obj/structure/cable/multilayer/multiz,
 /obj/machinery/atmospherics/pipe/multiz/supply/hidden/layer4{
-	dir = 4
+	dir = 1
 	},
 /obj/machinery/atmospherics/pipe/multiz/scrubbers/hidden/layer2{
-	dir = 4
+	dir = 1
 	},
 /obj/structure/disposalpipe/trunk/multiz/down{
 	dir = 4
@@ -20511,9 +20515,6 @@
 /turf/open/floor/iron/kitchen/herringbone,
 /area/station/service/kitchen)
 "hKM" = (
-/obj/structure/table{
-	color = "#616161"
-	},
 /obj/item/paper_bin{
 	pixel_y = 3;
 	pixel_x = 4
@@ -20528,6 +20529,7 @@
 	pixel_x = -3;
 	pixel_y = 14
 	},
+/obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "hKT" = (
@@ -25341,6 +25343,7 @@
 /obj/item/hand_labeler{
 	pixel_x = 2
 	},
+/obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/security/lockers)
 "jHb" = (
@@ -30781,15 +30784,13 @@
 /turf/open/floor/engine/hull/reinforced/taeloth,
 /area/taeloth/outdoors)
 "lMT" = (
-/obj/structure/table{
-	color = "#616161"
-	},
 /obj/machinery/computer/security/telescreen/entertainment/directional/east,
 /obj/structure/sign/poster/official/random/directional/north,
 /obj/item/flashlight/lamp{
 	pixel_y = 2;
 	pixel_x = -2
 	},
+/obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "lNc" = (
@@ -31038,7 +31039,6 @@
 "lRj" = (
 /obj/machinery/power/shieldwallgen,
 /obj/effect/turf_decal/delivery/blue,
-/obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/textured_large,
 /area/station/command/teleporter)
 "lRv" = (
@@ -33442,6 +33442,7 @@
 	dir = 8
 	},
 /obj/machinery/light_switch/directional/south,
+/obj/machinery/light/directional/south,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/command/teleporter)
 "mJJ" = (
@@ -45645,7 +45646,11 @@
 /area/station/engineering/atmos/hfr_room)
 "rxD" = (
 /obj/structure/table/reinforced,
-/obj/machinery/cell_charger,
+/obj/machinery/coffeemaker/impressa,
+/obj/item/storage/box/coffeepack,
+/obj/item/storage/box/coffeepack/robusta{
+	pixel_x = 6
+	},
 /turf/open/floor/catwalk_floor/iron_dark,
 /area/station/command/bridge)
 "rxF" = (
@@ -50114,9 +50119,9 @@
 /turf/open/floor/wood/large,
 /area/taeloth/outdoors)
 "thB" = (
-/obj/structure/table/reinforced,
 /obj/structure/reagent_dispensers/servingdish,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
+/obj/structure/table,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/security/prison/mess)
 "thF" = (
@@ -52556,9 +52561,6 @@
 /turf/open/floor/iron/white/side,
 /area/station/medical/treatment_center)
 "ujp" = (
-/obj/structure/table{
-	color = "#616161"
-	},
 /obj/item/reagent_containers/cup/glass/waterbottle{
 	pixel_y = 12;
 	pixel_x = -7
@@ -52569,6 +52571,7 @@
 /obj/item/disk/computer/ordnance{
 	pixel_x = -2
 	},
+/obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/iron/dark,
 /area/station/command/heads_quarters/rd)
 "ujF" = (
@@ -56827,10 +56830,10 @@
 /turf/open/openspace,
 /area/taeloth/outdoors)
 "vPj" = (
-/obj/structure/table/reinforced,
 /obj/structure/reagent_dispensers/servingdish,
 /obj/effect/turf_decal/siding/wideplating_new/dark,
 /obj/machinery/airalarm/directional/north,
+/obj/structure/table,
 /turf/open/floor/iron/dark/herringbone,
 /area/station/security/prison/mess)
 "vPw" = (
@@ -61118,6 +61121,7 @@
 /obj/structure/bed/double,
 /obj/item/bedsheet/hop/double,
 /obj/machinery/status_display/evac/directional/east,
+/obj/machinery/light/directional/east,
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/hop)
 "xvm" = (
@@ -73661,7 +73665,7 @@ abe
 abe
 abe
 abe
-cDk
+xtP
 abe
 abe
 abe
@@ -89250,8 +89254,8 @@ rCE
 rCE
 rCE
 ybK
-cbZ
-cbZ
+cDk
+cDk
 ybK
 fGk
 fGk
@@ -89502,14 +89506,14 @@ wKe
 wKe
 ybK
 ybK
-cbZ
-cbZ
+cDk
+cDk
 rCE
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
 fGk
 wUL
 stD
@@ -89758,15 +89762,15 @@ ebI
 wKe
 wKe
 ybK
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
 fGk
 ctv
 kEf
@@ -90014,12 +90018,12 @@ ebI
 ebI
 dCY
 ybK
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
 iNI
 tfL
 mnb
@@ -90271,11 +90275,11 @@ ebI
 ebI
 ebI
 ebI
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
 iNI
 tfL
 mAW
@@ -90529,9 +90533,9 @@ wKe
 ebI
 ebI
 ebI
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
 iNI
 iNI
 wHi
@@ -90786,8 +90790,8 @@ wKe
 wKe
 dCY
 ybK
-cbZ
-cbZ
+cDk
+cDk
 tfL
 tfL
 fgL
@@ -91043,8 +91047,8 @@ wKe
 ebI
 hYO
 ebI
-cbZ
-cbZ
+cDk
+cDk
 iNI
 aPr
 wmV
@@ -91300,8 +91304,8 @@ wKe
 wKe
 ebI
 ybK
-cbZ
-cbZ
+cDk
+cDk
 aIb
 qcx
 hHv
@@ -91557,8 +91561,8 @@ wKe
 wKe
 ybK
 ybK
-cbZ
-cbZ
+cDk
+cDk
 tfL
 efG
 wmV
@@ -91813,9 +91817,9 @@ rCE
 rCE
 wKe
 ebI
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
 tfL
 tfL
 sRM
@@ -92070,10 +92074,10 @@ rCE
 rCE
 rCE
 rCE
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
 iNI
 iNI
 qHF
@@ -92328,10 +92332,10 @@ rCE
 rCE
 rCE
 rCE
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
 iNI
 tfL
 afr
@@ -92587,9 +92591,9 @@ rCE
 rCE
 ybK
 ybK
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
 iNI
 iNI
 mnb
@@ -92845,12 +92849,12 @@ rCE
 rCE
 ybK
 ybK
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
+cDk
 aWQ
 lfZ
 kzi
@@ -93103,11 +93107,11 @@ rCE
 rCE
 rCE
 rCE
-cbZ
-cbZ
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
+cDk
+cDk
 wDW
 xQg
 gsE
@@ -93361,9 +93365,9 @@ rCE
 rCE
 rCE
 ybK
-cbZ
-cbZ
-cbZ
+cDk
+cDk
+cDk
 ybK
 aWQ
 aWQ
