@@ -2,7 +2,7 @@
 	name = ".45 Romulus Heavy Revolver Cartridge (Lethal)"
 	build_type = AUTOLATHE
 	materials = list(
-		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 4
+		/datum/material/iron = SHEET_MATERIAL_AMOUNT * 2
 	)
 	build_path = /obj/item/ammo_casing/c45rt
 	category = list(

@@ -580,5 +580,5 @@
 	atom_storage.max_specific_storage = WEIGHT_CLASS_SMALL
 	atom_storage.max_total_storage = 24
 	atom_storage.max_slots = 24
-	atom_storage.numerical_stacking = FALSE
+	atom_storage.numerical_stacking = TRUE
 	atom_storage.can_hold = typecacheof(list( /obj/item/ammo_casing/c357, /obj/item/ammo_casing/c38, /obj/item/ammo_casing/c45rt))
