@@ -1,6 +1,93 @@
+#define COMPANY_ROMSYN "It has <b>[span_red("Sword of Romulus")]</b> stamped onto it."
+
 //Pistol as in anything that is compact and fired one handed
+/obj/item/gun/ballistic/revolver/rom_rhino
+	name = "\improper 'Rhino' Revolver"
+
+	desc = "A ceremonial revolver issued to Romulus Federation's officers. Ceremonial does not mean props. As these revolver are fully functional and chambered in uncommon .45 RT"
+	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
+	fire_delay = 5
+	icon_state = "rhino"
+	w_class = WEIGHT_CLASS_NORMAL
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/romtech45
+	fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+	can_modify_ammo = TRUE
+	initial_caliber = CALIBER_45RT
+	initial_fire_sound = 'modular_zzplurt/sound/items/weapons/gun/gunshot_strong.ogg'
+//Taken from https://github.com/ParadiseSS13/Paradise/blob/51e176654c3d86d61707689c9ab218edd36153c3/sound/weapons/gunshots/gunshot_strong.ogg
+//No attribution available for authorship
+	alternative_caliber = CALIBER_38
+	alternative_fire_sound = 'sound/items/weapons/gun/revolver/shot_alt.ogg'
+	alternative_ammo_misfires = FALSE
+
+/obj/item/gun/ballistic/revolver/rhino/add_seclight_point()
+	// The revolver's light comes attached but is unremovable.
+	AddComponent(/datum/component/seclite_attachable, \
+		starting_light = new /obj/item/flashlight/seclite(src), \
+		is_light_removable = FALSE, \
+		light_overlay_icon = 'modular_zubbers/icons/obj/weapons/guns/ballistic.dmi', \
+		light_overlay = "niimpocketrevolver_light")
+
+/obj/item/gun/ballistic/revolver/rhino/give_manufacturer_examine()
+	AddElement(/datum/element/manufacturer_examine, COMPANY_ROMSYN)
+
+/obj/item/gun/ballistic/revolver/rom_rhino/examine(mob/user)
+	. = ..()
+	. += "This revolver can also use .38 rounds by applying wrench to the barrel should you lack access to ammunition bench."
+
 /obj/item/gun/ballistic/revolver/protector_revolver
-	fire_delay = 4 //Remove this if the upstream ever bothers to address it.
+	fire_delay = 0
+	initial_caliber = CALIBER_9X17MM
+
+/obj/item/ammo_box/magazine/internal/cylinder/sec9mm
+	max_ammo = 8
+	ammo_type = /obj/item/ammo_casing/c9x17mm
+	caliber = CALIBER_9X17MM
+
+//Hey, so if you ever read this and wondered, Why this rework? Well, because I couldn't stand the idea of someone who can go on and crush other people's dreams.
+// When me and anne worked together on all sorts of PR, primarily anything that involve sec balances. We remind ourselves who are we coding for
+//I think there's nothing more harmful than the clique that lead to the murphy becoming a thing, even more so it was allowed to exist in this state for so long.
+/obj/item/gun/ballistic/automatic/pistol/sec_glock
+	name = "\improper 'Ladon' Security Pistol"
+	desc = "A well built all rounder standard sidearm of Nanotrasen station security force chambered in 9x17mm. It comes with a revolutionary quick-reload system. Now in high capacity and with 2-round bursts!"
+	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
+	icon_state = "ladon"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/security
+	fire_sound = 'modular_zubbers/sound/weapons/gun/lock/shot.ogg'
+	fire_delay = 0
+	burst_delay = 4
+	burst_size = 2
+	suppressor_x_offset = 5
+	can_suppress = TRUE
+	actions_types = list(/datum/action/item_action/toggle_firemode)
+
+/obj/item/gun/ballistic/automatic/pistol/sec_glock/add_seclight_point()
+	// The revolver's light comes attached but is unremovable.
+	AddComponent(/datum/component/seclite_attachable, \
+		light_overlay_icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi', \
+		light_overlay = "niimpocketrevolver_light")
+
+//This is because we're already overriding other bits anyway,  so i'm not feeling like touching that unless cato does.
+/obj/item/gun/ballistic/automatic/pistol/sec_glock/smart
+	icon = 'modular_zzplurt/icons/obj/weapons/guns/ballistic_40x32.dmi'
+	projectile_damage_multiplier = 1
+	burst_delay = 0
+	burst_size = 1
+	actions_types = list()
+
+/*
+Kali Note
+I should note that during testing the gun could honest to god have it's fire delay as low as 0
+And it would still not be kinda eh. main issue is caused by server ticklag
+The differences now is that this actually scales with the round tech
+as opposed to "I literally do not have anything else and I cannot melee it" I don't like that
+Because the majority of the antagonist ran on this server can be shoved down or stunned.
+Which make the murphy paradoxically awful for security
+Because it make them do things they shouldn't while also being a gun that is objectively worse than nothing.
+This is neither, this is actually better than nothing. While being balanced around mid to late round antagonist with the weaker starting ammo (That you switch out to HP or AP)
+Less Damage, more Ammo. It keeps armour actually relevant for antagonist, HP ammo for simple mob and unarmoured target. AP Ammo for mid to late round against armoured thraet (But with notably less damage per hit)
+This is fair and nice.
+*/
 
 /obj/item/gun/ballistic/automatic/pistol/m1911/gold
 	name = "Gold-Trimmed M1911"
@@ -93,3 +180,5 @@
 	Executives needed something that was not only effective, but symbolic. In which the Viceroy was manufactured."
 
 	return .
+
+#undef COMPANY_ROMSYN
