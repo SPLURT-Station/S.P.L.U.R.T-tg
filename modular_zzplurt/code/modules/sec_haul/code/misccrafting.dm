@@ -7,4 +7,4 @@
 	)
 	time = 5 SECONDS
 	category = CAT_EQUIPMENT
-	crafting_flags = parent_type::crafting_flags | CRAFT_COLLECT_REQUIREMENTS
+	crafting_flags = parent_type::crafting_flags | CRAFT_COLLECT_REQUIREMENTS | CRAFT_SKIP_MATERIALS_PARITY
