@@ -12,7 +12,7 @@
 			var/obj/structure/cable/found_cable = powernets.cables[1]
 			//Check if they're a station area
 			var/area/cable_area = get_area(found_cable)
-			if(!(cable_area.type in GLOB.the_station_areas) || !cable_area.requires_power)
+			if(cable_area && (!(cable_area.type in GLOB.the_station_areas) || !cable_area.requires_power)) // SPLURT EDIT - Fix null area runtime in test
 				continue
 			TEST_FAIL("[powernets] found with no nodes connected ([found_cable.x], [found_cable.y], [found_cable.z])).")
 
@@ -23,7 +23,7 @@
 			var/obj/machinery/power/found_machine = powernets.nodes[1]
 			//Check if they're a station area
 			var/area/machine_area = get_area(found_machine)
-			if(!(machine_area.type in GLOB.the_station_areas) || !machine_area.requires_power)
+			if(machine_area && (!(machine_area.type in GLOB.the_station_areas) || !machine_area.requires_power)) // SPLURT EDIT - Fix null area runtime in test
 				continue
 			TEST_FAIL("[powernets] found with no cables connected ([found_machine.x], [found_machine.y], [found_machine.z]).")
 
@@ -31,6 +31,6 @@
 			var/obj/structure/cable/random_cable = powernets.cables[1]
 			//Check if they're a station area
 			var/area/cable_area = get_area(random_cable)
-			if(!(cable_area.type in GLOB.the_station_areas) || !cable_area.requires_power)
+			if(cable_area && (!(cable_area.type in GLOB.the_station_areas) || !cable_area.requires_power)) // SPLURT EDIT - Fix null area runtime in test
 				continue
 			TEST_FAIL("[powernets] found with no power roundstart, connected to a cable at ([random_cable.x], [random_cable.y], [random_cable.z]).")
