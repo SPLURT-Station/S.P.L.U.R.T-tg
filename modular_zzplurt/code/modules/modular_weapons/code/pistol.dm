@@ -181,3 +181,4 @@ This is fair and nice.
 
 	return .
 
+#undef COMPANY_ROMSYN
