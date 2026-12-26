@@ -43,6 +43,7 @@
 	. = ..()
 	unlocked_designs += list(
 		/datum/design/laser_pistol_upgrade,
+		/datum/design/m9x17mm_speedloader_holo_targetting,
 	)
 
 // LONG TERM MAINTENANCE READ ME!!  this exists for the sake of dumping things we don't use anymore but need to exists so the code doesnt scream at us

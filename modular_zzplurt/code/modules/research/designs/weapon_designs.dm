@@ -149,7 +149,7 @@
 // Speedloader
 
 /datum/design/m9x17mm_speedloader
-	name = "9x17mm Speedloader"
+	name = "9x17mm Speedloader (Lethal)"
 	desc = "A speedloader for loading 9x17mm rounds into a revolver."
 
 	build_type = PROTOLATHE | AWAY_LATHE
@@ -164,8 +164,8 @@
 	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_rubber
-	name = "9x17mm Rubber Speedloader"
-	desc = "A speedloader for loading 9x17mm rubber rounds into a revolver."
+	name = "9x17mm Rubber Speedloader (Less-Lethal)"
+	desc = "A speedloader for loading 9x17mm rubber rounds into a revolver. Very effective when necessary!"
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
 		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2,
@@ -178,7 +178,7 @@
 	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_ihdf
-	name = "9x17mm Intelligent Dispersal Foam Speedloader"
+	name = "9x17mm Intelligent Dispersal Foam Speedloader (Non-Lethal)"
 	desc = "A speedloader for loading 9x17mm intelligent dispersal foam rounds into a revolver."
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
@@ -192,7 +192,7 @@
 	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_hp
-	name = "9x17mm Hollow-Point Speedloader"
+	name = "9x17mm Hollow-Point Speedloader (Very-Lethal)"
 	desc = "A speedloader for loading 9x17mm hollow-point rounds into a revolver."
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
@@ -205,14 +205,14 @@
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
 	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
-/datum/design/m9x17mm_speedloader_rubber
-	name = "9x17mm Rubber Speedloader"
-	desc = "A speedloader for loading 9x17mm rubber rounds into a revolver."
+/datum/design/m9x17mm_speedloader_holo_targetting
+	name = "9x17mm Holo-Targetting Speedloader"
+	desc = "A speedloader for loading 9x17mm holo-targetting rounds into a revolver. These hits harder than standard load and mark target for easier follow up shot"
 	build_type = PROTOLATHE | AWAY_LATHE
 	materials = list(
-		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2,
+		/datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT * 2, /datum/material/silver = HALF_SHEET_MATERIAL_AMOUNT * 1, /datum/material/gold = HALF_SHEET_MATERIAL_AMOUNT * 2,
 	)
-	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/rubber
+	build_path = /obj/item/ammo_box/speedloader/splurt_9mm/holo_targetting
 	category = list(
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
