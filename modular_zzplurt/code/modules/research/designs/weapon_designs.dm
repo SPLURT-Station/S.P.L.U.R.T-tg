@@ -84,6 +84,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_pmag_rubber
 	name = "9x17mm Rubber Handgun Magazine (Less-Lethal)"
@@ -98,6 +99,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_pmag_ihdf
 	name = "9x17mm Intelligent Dispersal Foam Handgun Magazine (Non-Lethal)"
@@ -112,6 +114,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_pmag_hp
 	name = "9x17mm Hollow-Point Pistol Magazine (Very Lethal)"
@@ -126,6 +129,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_pmag_ap
 	name = "9x17mm Armor Piercing Pistol Magazine (Lethal)"
@@ -140,6 +144,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 // Speedloader
 
@@ -156,6 +161,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_rubber
 	name = "9x17mm Rubber Speedloader"
@@ -169,6 +175,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_ihdf
 	name = "9x17mm Intelligent Dispersal Foam Speedloader"
@@ -182,6 +189,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_hp
 	name = "9x17mm Hollow-Point Speedloader"
@@ -195,6 +203,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_rubber
 	name = "9x17mm Rubber Speedloader"
@@ -208,6 +217,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_ap
 	name = "9x17mm Armor Piercing Speedloader"
@@ -221,6 +231,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/m9x17mm_speedloader_plus_p
 	name = "9x17mm +P Speedloader"
@@ -234,6 +245,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 // Misc items
 /datum/design/rt45c
@@ -248,6 +260,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/rt45c_hv
 	name = ".45 Romulus High Velocity Revolver Cartridge (Lethal)"
@@ -261,6 +274,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/rt45c_sl
 	name = ".45 Heavy Speedloader (Lethal)"
@@ -274,6 +288,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 /datum/design/rt45c_slhv
 	name = ".45 High Velocity Speedloader (Lethal)"
@@ -287,6 +302,7 @@
 		RND_CATEGORY_WEAPONS + RND_SUBCATEGORY_WEAPONS_AMMO
 	)
 	departmental_flags = DEPARTMENT_BITFLAG_SECURITY
+	inherit_materials = DESIGN_DONT_INHERIT_MATS
 
 // Special Weapon Kit
 
