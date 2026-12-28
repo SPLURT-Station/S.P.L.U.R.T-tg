@@ -48,6 +48,7 @@
 	name = "Plastic Vampire Fangs"
 	desc = "This accessory makes for a fun halloween prank!  Spook your friends, terrify the local clown, get your head blown off by sec! Truly an all in one experience!"
 	icon = 'modular_zzplurt/icons/obj/clothing/masks.dmi'
+	icon_state = "fakefangs"
 	worn_icon = 'modular_zzplurt/icons/mob/clothing/mask.dmi'
 	worn_icon_state = "fakefangs"
 	post_init_icon_state = "fakefangs"
