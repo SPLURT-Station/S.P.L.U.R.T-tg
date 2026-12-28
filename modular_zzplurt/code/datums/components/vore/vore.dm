@@ -43,3 +43,7 @@
 		return FALSE
 	L.transform = L.transform.Scale(multiplier)
 	return TRUE
+
+/// On-mob belly overlay helper (Rogue Star Bellies.dmi / Taur_Bellies.dmi)
+/datum/component/vore/proc/get_belly_overlay_icon(taur = FALSE)
+	return taur ? 'modular_zzplurt/icons/mob/Taur_Bellies.dmi' : 'modular_zzplurt/icons/mob/Bellies.dmi'

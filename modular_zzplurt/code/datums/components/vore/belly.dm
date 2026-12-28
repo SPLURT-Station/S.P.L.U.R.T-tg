@@ -12,6 +12,11 @@
 	var/contamination_color = "green"
 	var/contamination_flavor = "Generic"
 
+	// Multi-reagent belly settings (Rogue Star / CHOMPStation)
+	var/reagent_chosen = "Water"
+	var/list/reagent_choices = list("Water" = /datum/reagent/water, "Acid" = /datum/reagent/toxin/acid)
+	var/reagent_mode_flags = 0
+
 	// Fullscreen colorized overlays (Rogue Star)
 	var/belly_fullscreen = ""
 	var/belly_fullscreen_color = "#823232"
