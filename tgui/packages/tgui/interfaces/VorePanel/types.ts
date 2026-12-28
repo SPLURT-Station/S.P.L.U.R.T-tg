@@ -18,10 +18,17 @@ export enum DigestMode {
   Selective = 'Selective',
   Numbing = 'Numbing',
   Steal = 'Steal',
+  Shrink = 'Shrink',
+  Grow = 'Grow',
   SizeSteal = 'Size Steal',
   Egg = 'Egg',
   // SPLURT MODULAR EDIT END
 }
+
+export const REAGENT_MODE_NUTRI = 1 << 0;
+export const REAGENT_MODE_DIGEST = 1 << 1;
+export const REAGENT_MODE_ABSORB = 1 << 2;
+export const REAGENT_MODE_DRAIN = 1 << 3;
 
 export type Belly = {
   index: number;
@@ -34,19 +41,41 @@ export type Belly = {
   brute_damage: number;
   oxy_damage?: number;
   tox_damage?: number;
-  clone_damage?: number;
   nutrition_percent?: number;
+  selective_preference?: string;
+  shrink_grow_size?: number;
+  leave_remains?: BooleanLike;
+  egg_type?: string;
+  egg_name?: string;
   contaminates?: BooleanLike;
   contamination_color?: string;
   contamination_flavor?: string;
+  reagentbellymode?: BooleanLike;
+  reagent_mode_flags?: number;
+  reagent_chosen?: string;
+  reagent_volume?: number;
+  reagent_max_volume?: number;
+  custom_max_volume?: number;
+  custom_reagentcolor?: string;
+  custom_reagentalpha?: number;
+  gen_time?: number;
+  liquid_overlay?: BooleanLike;
+  max_liquid_level?: number;
+  mush_overlay?: BooleanLike;
+  mush_color?: string;
+  mush_alpha?: number;
+  max_mush?: number;
+  min_mush?: number;
+  reagent_touches?: BooleanLike;
   belly_fullscreen?: string;
   belly_fullscreen_color?: string;
   belly_fullscreen_color2?: string;
   belly_fullscreen_color3?: string;
-  belly_fullscreen_color4?: string;
   belly_fullscreen_alpha?: number;
   colorization_enabled?: BooleanLike;
-  rs_fullscreen_states?: string[];
+  belly_sprite_enabled?: BooleanLike;
+  belly_sprite_state?: string;
+  belly_sprite_color?: string;
   emote_active?: BooleanLike;
   emote_time?: number;
   autotransfer_enabled?: BooleanLike;
@@ -54,6 +83,13 @@ export type Belly = {
   autotransfer_target_name?: string | null;
   autotransfer_delay?: number;
   autotransfer_chance?: number;
+  rs_fullscreen_states?: string[];
+  rs_contamination_colors?: string[];
+  rs_contamination_flavors?: string[];
+  rs_egg_types?: string[];
+  rs_reagent_choices?: string[];
+  rs_selective_choices?: string[];
+  rs_belly_sprite_states?: string[];
   can_taste: BooleanLike;
   insert_verb: string;
   release_verb: string;
@@ -115,9 +151,11 @@ export const digestModeToPreyMode = {
     color: 'warning',
   },
   [DigestMode.Heal]: { text: 'being healed.', color: 'good' },
-  [DigestMode.Selective]: { text: 'being selectively digested.', color: 'bad' },
+  [DigestMode.Selective]: { text: 'being selectively processed.', color: 'bad' },
   [DigestMode.Numbing]: { text: 'being numbed.', color: 'purple' },
   [DigestMode.Steal]: { text: 'having their energy stolen.', color: 'warning' },
+  [DigestMode.Shrink]: { text: 'being shrunk.', color: 'warning' },
+  [DigestMode.Grow]: { text: 'being grown.', color: 'good' },
   [DigestMode.SizeSteal]: { text: 'having their size drained.', color: 'warning' },
   [DigestMode.Egg]: { text: 'being encased in an egg.', color: 'good' },
   // SPLURT MODULAR EDIT END

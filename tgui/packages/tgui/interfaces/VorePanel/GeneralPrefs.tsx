@@ -83,6 +83,33 @@ export const PrefBinary = (props: {
   );
 };
 
+const SELECTIVE_MODES = ['Default', 'Digest', 'Absorb', 'Drain'];
+
+export const PrefSelective = (props: {
+  key: string;
+  name: string;
+  value: string;
+}) => {
+  const { act } = useBackend();
+  const { key, name, value } = props;
+  const idx = SELECTIVE_MODES.indexOf(value);
+  const next = SELECTIVE_MODES[(idx + 1) % SELECTIVE_MODES.length];
+
+  return (
+    <Button
+      fluid
+      icon="sliders-h"
+      textAlign="center"
+      tooltipPosition="bottom"
+      onClick={() => act('set_pref', { key, value: next })}
+      tooltip="Preferred action when inside a Selective belly"
+      selected={value !== 'Default'}
+    >
+      {name} - {value || 'Default'}
+    </Button>
+  );
+};
+
 export const PREF_TYPE_MAP = {
   prey_toggle: { component: PrefTrinary, name: 'Prey Toggle' },
   pred_toggle: { component: PrefTrinary, name: 'Pred Toggle' },
@@ -91,12 +118,21 @@ export const PREF_TYPE_MAP = {
   belch_noises: { component: PrefBinary, name: 'Belch Noises' },
   digestion_allowed: { component: PrefBinary, name: 'Take Digestion Damage' },
   qdel_allowed: { component: PrefBinary, name: 'Deleted After Digestion' },
-  // SPLURT MODULAR EDIT - CHOMPStation Drain mode preference
   drain_allowed: { component: PrefBinary, name: 'Drain Allowed' },
   absorb_allowed: { component: PrefBinary, name: 'Absorption Allowed' },
   fullscreen_overlays_allowed: {
     component: PrefBinary,
     name: 'Fullscreen Overlays',
   },
-  cyborg_sleepers: { component: PrefBinary, name: 'Cyborg Sleepers' }, // SPLURT ADDITION - CYBORGS - Cyborg sleepers
+  cyborg_sleepers: { component: PrefBinary, name: 'Cyborg Sleepers' },
+  // Rogue Star preferences
+  selective_preference: { component: PrefSelective, name: 'Selective Pref' },
+  allow_spont_slipvore: { component: PrefBinary, name: 'Slip Vore' },
+  allow_spont_stumblevore: { component: PrefBinary, name: 'Stumble Vore' },
+  allow_spont_vertical_nom: { component: PrefBinary, name: 'Vertical Nom' },
+  allow_resize_vore: { component: PrefBinary, name: 'Resize Vore' },
+  allow_egg_vore: { component: PrefBinary, name: 'Egg Vore' },
+  liquidbelly_visuals: { component: PrefBinary, name: 'Liquid Visuals' },
+  vore_health_bars: { component: PrefBinary, name: 'Chat Healthbars' },
+  show_belly_sprite: { component: PrefBinary, name: 'Belly Sprites' },
 };
