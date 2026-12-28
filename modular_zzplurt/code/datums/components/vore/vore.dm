@@ -19,3 +19,27 @@
 
 /datum/component/vore/proc/try_vertical_nom(mob/living/target)
 	return try_slipvore(target)
+
+/datum/component/vore/proc/on_stumble_bump(datum/source, atom/movable/hit_atom)
+	SIGNAL_HANDLER
+	if(!isliving(hit_atom))
+		return
+	var/mob/living/pred = parent
+	if(!istype(pred) || pred.stat != 0)
+		return
+	try_stumblevore(hit_atom)
+
+/// Side module helpers (Rogue Star: resizing & weight)
+/datum/component/vore/proc/set_belly_weight(new_weight)
+	var/mob/living/L = parent
+	if(!istype(L))
+		return FALSE
+	L.adjust_nutrition(new_weight)
+	return TRUE
+
+/datum/component/vore/proc/adjust_size_scale(multiplier = 1)
+	var/mob/living/L = parent
+	if(!istype(L) || multiplier <= 0)
+		return FALSE
+	L.transform = L.transform.Scale(multiplier)
+	return TRUE

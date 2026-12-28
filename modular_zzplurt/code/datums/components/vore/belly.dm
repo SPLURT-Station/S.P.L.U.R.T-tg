@@ -264,8 +264,21 @@
 /obj/vore_belly/proc/generate_belly_reagents(amount = 1)
 	if(!reagents)
 		return FALSE
-	reagents.add_reagent(/datum/reagent/water, amount)
+	var/reagent_type = /datum/reagent/water
+	if(contamination_flavor == "Acid")
+		reagent_type = /datum/reagent/toxin/acid
+	reagents.add_reagent(reagent_type, amount)
 	return TRUE
+
+/obj/vore_belly/proc/extract_belly_reagents(obj/item/reagent_containers/container, amount = 10)
+	if(!reagents || !istype(container) || !container.reagents)
+		return FALSE
+	return reagents.trans_to(container, amount)
+
+/obj/vore_belly/proc/spawn_item_in_belly(item_path)
+	if(!ispath(item_path, /obj/item))
+		return null
+	return new item_path(src)
 
 /obj/vore_belly/proc/export_belly_json()
 	return json_encode(serialize())
