@@ -42,20 +42,42 @@
 	.["belly_fullscreen_alpha"] = belly_fullscreen_alpha
 	.["colorization_enabled"] = colorization_enabled
 
-	// On-mob belly sprite settings
+	// On-mob belly sprite & RS fullness weight settings (belly_obj_rs.dm)
 	.["belly_sprite_enabled"] = belly_sprite_enabled
 	.["belly_sprite_state"] = belly_sprite_state
 	.["belly_sprite_color"] = belly_sprite_color
+	.["affects_vore_sprites"] = affects_vore_sprites
+	.["count_absorbed_prey_for_sprite"] = count_absorbed_prey_for_sprite
+	.["absorbed_multiplier"] = absorbed_multiplier
+	.["count_liquid_for_sprite"] = count_liquid_for_sprite
+	.["liquid_multiplier"] = liquid_multiplier
+	.["count_nutrition_for_sprite"] = count_nutrition_for_sprite
+	.["nutrition_multiplier"] = nutrition_multiplier
+	.["count_items_for_sprite"] = count_items_for_sprite
+	.["item_multiplier"] = item_multiplier
+	.["health_impacts_size"] = health_impacts_size
+	.["size_factor_for_sprite"] = size_factor_for_sprite
+
+	// Rogue Star visual healthbar & RS belly behaviors
+	.["belly_healthbar_overlay_theme"] = belly_healthbar_overlay_theme
+	.["belly_healthbar_overlay_color"] = belly_healthbar_overlay_color
+	.["allow_external_feeding"] = allow_external_feeding
+	.["escapechance_absorbed"] = escapechance_absorbed
+	.["transferlocation_absorb"] = transferlocation_absorb
+	.["belly_overall_mult"] = belly_overall_mult
+	.["vore_unconcious_eject_chance"] = vore_unconcious_eject_chance
 
 	// Idle belly emotes
 	.["emote_active"] = emote_active
 	.["emote_time"] = emote_time
 
-	// Auto-transfer settings
+	// Auto-transfer settings (primary + RS secondary)
 	.["autotransfer_enabled"] = autotransfer_enabled
 	.["autotransfer_delay"] = autotransfer_delay
 	.["autotransfer_chance"] = autotransfer_chance
 	.["autotransfer_target_name"] = autotransfer_target ? autotransfer_target.name : autotransfer_target_name
+	.["autotransfer_chance_secondary"] = autotransfer_chance_secondary
+	.["autotransfer_target_secondary_name"] = autotransfer_target_secondary ? autotransfer_target_secondary.name : autotransfer_target_secondary_name
 
 /obj/vore_belly/deserialize(list/data)
 	. = ..()
@@ -119,6 +141,34 @@
 	if(istext(data["belly_sprite_state"]) && (data["belly_sprite_state"] in GLOB.rs_belly_sprite_states))
 		belly_sprite_state = data["belly_sprite_state"]
 	belly_sprite_color = sanitize_hexcolor(data["belly_sprite_color"], default = "#ffffff")
+	affects_vore_sprites = isnum(data["affects_vore_sprites"]) ? !!data["affects_vore_sprites"] : TRUE
+	count_absorbed_prey_for_sprite = isnum(data["count_absorbed_prey_for_sprite"]) ? !!data["count_absorbed_prey_for_sprite"] : TRUE
+	if(isnum(data["absorbed_multiplier"]))
+		absorbed_multiplier = clamp(data["absorbed_multiplier"], 0, 5)
+	count_liquid_for_sprite = isnum(data["count_liquid_for_sprite"]) ? !!data["count_liquid_for_sprite"] : FALSE
+	if(isnum(data["liquid_multiplier"]))
+		liquid_multiplier = clamp(data["liquid_multiplier"], 0, 5)
+	count_nutrition_for_sprite = isnum(data["count_nutrition_for_sprite"]) ? !!data["count_nutrition_for_sprite"] : FALSE
+	if(isnum(data["nutrition_multiplier"]))
+		nutrition_multiplier = clamp(data["nutrition_multiplier"], 0, 5)
+	count_items_for_sprite = isnum(data["count_items_for_sprite"]) ? !!data["count_items_for_sprite"] : FALSE
+	if(isnum(data["item_multiplier"]))
+		item_multiplier = clamp(data["item_multiplier"], 0, 5)
+	health_impacts_size = isnum(data["health_impacts_size"]) ? !!data["health_impacts_size"] : TRUE
+	if(isnum(data["size_factor_for_sprite"]))
+		size_factor_for_sprite = clamp(data["size_factor_for_sprite"], 0.1, 5)
+
+	if(istext(data["belly_healthbar_overlay_theme"]))
+		if(data["belly_healthbar_overlay_theme"] == "" || (data["belly_healthbar_overlay_theme"] in GLOB.rs_healthbar_themes))
+			belly_healthbar_overlay_theme = data["belly_healthbar_overlay_theme"]
+	belly_healthbar_overlay_color = sanitize_hexcolor(data["belly_healthbar_overlay_color"], default = "#ffffff")
+	allow_external_feeding = isnum(data["allow_external_feeding"]) ? !!data["allow_external_feeding"] : TRUE
+	escapechance_absorbed = sanitize_integer(data["escapechance_absorbed"], 0, 100, 0)
+	if(istext(data["transferlocation_absorb"]))
+		transferlocation_absorb = permissive_sanitize_name(data["transferlocation_absorb"])
+	if(isnum(data["belly_overall_mult"]))
+		belly_overall_mult = clamp(data["belly_overall_mult"], 0.1, 5)
+	vore_unconcious_eject_chance = sanitize_integer(data["vore_unconcious_eject_chance"], 0, 100, 0)
 
 	emote_active = isnum(data["emote_active"]) ? !!data["emote_active"] : FALSE
 	emote_time = sanitize_integer(data["emote_time"], 150, 6000, 600)
@@ -128,6 +178,9 @@
 	autotransfer_chance = sanitize_integer(data["autotransfer_chance"], 1, 100, 100)
 	if(istext(data["autotransfer_target_name"]))
 		autotransfer_target_name = permissive_sanitize_name(data["autotransfer_target_name"])
+	autotransfer_chance_secondary = sanitize_integer(data["autotransfer_chance_secondary"], 0, 100, 0)
+	if(istext(data["autotransfer_target_secondary_name"]))
+		autotransfer_target_secondary_name = permissive_sanitize_name(data["autotransfer_target_secondary_name"])
 
 /// Imports Rogue Star / VOREStation VRDB belly fields in addition to base bubber mapping
 /obj/vore_belly/deserialize_vrdb(list/data)
@@ -194,6 +247,36 @@
 		autotransfer_chance = clamp(round(data["autotransferchance"]), 1, 100)
 	if(istext(data["autotransferlocation"]))
 		autotransfer_target_name = permissive_sanitize_name(data["autotransferlocation"])
+	if(isnum(data["autotransferchance_secondary"]))
+		autotransfer_chance_secondary = clamp(round(data["autotransferchance_secondary"]), 0, 100)
+	if(istext(data["autotransferlocation_secondary"]))
+		autotransfer_target_secondary_name = permissive_sanitize_name(data["autotransferlocation_secondary"])
+	if(istext(data["transferlocation_absorb"]))
+		transferlocation_absorb = permissive_sanitize_name(data["transferlocation_absorb"])
+	if(isnum(data["allow_external_feeding"]))
+		allow_external_feeding = !!data["allow_external_feeding"]
+	if(isnum(data["escapechance_absorbed"]))
+		escapechance_absorbed = clamp(round(data["escapechance_absorbed"]), 0, 100)
+	if(isnum(data["belly_overall_mult"]))
+		belly_overall_mult = clamp(data["belly_overall_mult"], 0.1, 5)
+	if(istext(data["belly_healthbar_overlay_theme"]) && (data["belly_healthbar_overlay_theme"] in GLOB.rs_healthbar_themes))
+		belly_healthbar_overlay_theme = data["belly_healthbar_overlay_theme"]
+	if(istext(data["belly_healthbar_overlay_color"]))
+		belly_healthbar_overlay_color = sanitize_hexcolor(data["belly_healthbar_overlay_color"], default = "#ffffff")
+	if(isnum(data["affects_vore_sprites"]))
+		affects_vore_sprites = !!data["affects_vore_sprites"]
+	if(isnum(data["count_absorbed_prey_for_sprite"]))
+		count_absorbed_prey_for_sprite = !!data["count_absorbed_prey_for_sprite"]
+	if(isnum(data["count_liquid_for_sprite"]))
+		count_liquid_for_sprite = !!data["count_liquid_for_sprite"]
+	if(isnum(data["count_nutrition_for_sprite"]))
+		count_nutrition_for_sprite = !!data["count_nutrition_for_sprite"]
+	if(isnum(data["count_items_for_sprite"]))
+		count_items_for_sprite = !!data["count_items_for_sprite"]
+	if(isnum(data["health_impacts_size"]))
+		health_impacts_size = !!data["health_impacts_size"]
+	if(isnum(data["size_factor_for_sprite"]))
+		size_factor_for_sprite = clamp(data["size_factor_for_sprite"], 0.1, 5)
 
 	if(isnum(data["reagentbellymode"]))
 		reagentbellymode = !!data["reagentbellymode"]

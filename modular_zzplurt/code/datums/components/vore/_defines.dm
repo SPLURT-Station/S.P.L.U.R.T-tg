@@ -52,6 +52,24 @@
 #define BELLY_FULLSCREEN_LAYER_2 2.2
 #define BELLY_FULLSCREEN_LAYER_3 2.3
 #define BELLY_FULLSCREEN_REAGENT_LAYER 2.4
+#define BELLY_HEALTHBAR_LAYER 2.5
+
+// Rogue Star visual vore_healthbar.dmi themes (code/rs_ui/rs_ui.dm)
+GLOBAL_LIST_INIT(rs_healthbar_themes, list(
+	"Inside",
+	"Stomach",
+	"Churn",
+	"Tight",
+	"Mouth",
+	"Tube",
+	"Tunnel",
+	"Womb",
+	"Between",
+	"Pocket",
+	"Hand",
+	"Fist",
+	"D-Pet",
+))
 
 // Safe bounds for vore resizing via /mob/living/update_transform()
 #define VORE_MIN_SIZE 0.25

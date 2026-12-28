@@ -38,18 +38,31 @@
 	. = ..()
 	resolve_autotransfer_targets()
 
-/// Re-links autotransfer_target references from saved autotransfer_target_name after load/import
+/// Re-links autotransfer_target references (primary + RS secondary) from saved names after load/import
 /datum/component/vore/proc/resolve_autotransfer_targets()
 	for(var/obj/vore_belly/B as anything in vore_bellies)
-		if(!B.autotransfer_target_name)
-			continue
 		B.autotransfer_target = null
-		for(var/obj/vore_belly/candidate as anything in vore_bellies)
-			if(candidate != B && candidate.name == B.autotransfer_target_name)
-				B.autotransfer_target = candidate
-				break
+		B.autotransfer_target_secondary = null
+		if(B.autotransfer_target_name)
+			for(var/obj/vore_belly/candidate as anything in vore_bellies)
+				if(candidate != B && candidate.name == B.autotransfer_target_name)
+					B.autotransfer_target = candidate
+					break
+		if(B.autotransfer_target_secondary_name)
+			for(var/obj/vore_belly/candidate as anything in vore_bellies)
+				if(candidate != B && candidate.name == B.autotransfer_target_secondary_name)
+					B.autotransfer_target_secondary = candidate
+					break
 
-/// Clears all 5 Rogue Star fullscreen overlay layers after preview timer expires
+/// Respects Rogue Star allow_external_feeding on the target pred's selected belly
+/datum/component/vore/feed_other_to_other(mob/living/pred, mob/living/prey)
+	var/datum/component/vore/pred_comp = istype(pred) ? pred.GetComponent(/datum/component/vore) : null
+	if(pred_comp?.selected_belly && !pred_comp.selected_belly.allow_external_feeding)
+		to_chat(parent, span_warning("[pred]'s [LOWER_TEXT(pred_comp.selected_belly.name)] does not allow external feeding."))
+		return
+	return ..()
+
+/// Clears all 5 Rogue Star fullscreen overlay layers and visual healthbar after preview timer expires
 /datum/component/vore/reset_vore_fullscreen()
 	var/mob/living/living_parent = parent
 	if(!istype(living_parent))
@@ -59,6 +72,7 @@
 	living_parent.clear_fullscreen("vore_l2", 1 SECONDS)
 	living_parent.clear_fullscreen("vore_nc", 1 SECONDS)
 	living_parent.clear_fullscreen("vore_reagents", 1 SECONDS)
+	living_parent.clear_fullscreen("vore_healthbar", 1 SECONDS)
 
 /// Safe resizing helper using SPLURT's real /mob/living/update_transform() + current_size
 /datum/component/vore/proc/vore_resize_mob(mob/living/target, new_size)
@@ -89,7 +103,7 @@
 		if(!islist(entry))
 			continue
 		var/list/stages = entry["stages"]
-		var/stage_idx = clamp(fullness, 1, LAZYLEN(stages))
+		var/stage_idx = clamp(CEILING(fullness, 1), 1, LAZYLEN(stages))
 		var/mutable_appearance/MA = mutable_appearance(entry["icon"], stages[stage_idx])
 		MA.color = B.belly_sprite_color
 		overlays += MA

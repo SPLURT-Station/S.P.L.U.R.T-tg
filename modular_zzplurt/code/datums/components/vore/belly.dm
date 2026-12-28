@@ -314,20 +314,43 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	var/belly_fullscreen_alpha = 255
 	var/colorization_enabled = TRUE
 
-	// On-mob belly sprite overlay (Bellies.dmi / Taur_Bellies.dmi)
+	// On-mob belly sprite overlay (Bellies.dmi / Taur_Bellies.dmi + belly_obj_rs.dm fullness weights)
 	var/belly_sprite_enabled = FALSE
 	var/belly_sprite_state = "Human (Belly)"
 	var/belly_sprite_color = "#ffffff"
+	var/affects_vore_sprites = TRUE
+	var/count_absorbed_prey_for_sprite = TRUE
+	var/absorbed_multiplier = 1
+	var/count_liquid_for_sprite = FALSE
+	var/liquid_multiplier = 1
+	var/count_nutrition_for_sprite = FALSE
+	var/nutrition_multiplier = 1
+	var/count_items_for_sprite = FALSE
+	var/item_multiplier = 1
+	var/health_impacts_size = TRUE
+	var/size_factor_for_sprite = 1
+
+	// Rogue Star visual vore_healthbar.dmi overlay & RS belly behaviors
+	var/belly_healthbar_overlay_theme = ""
+	var/belly_healthbar_overlay_color = "#ffffff"
+	var/allow_external_feeding = TRUE
+	var/escapechance_absorbed = 0
+	var/transferlocation_absorb = null
+	var/belly_overall_mult = 1
+	var/vore_unconcious_eject_chance = 0
 
 	// Idle belly emotes
 	var/emote_active = FALSE
 	var/emote_time = 60 SECONDS
 	var/emote_timer = 0
 
-	// Auto-transfer settings
+	// Auto-transfer settings (primary + RS secondary)
 	var/autotransfer_enabled = FALSE
 	var/obj/vore_belly/autotransfer_target = null
 	var/autotransfer_target_name = null
+	var/obj/vore_belly/autotransfer_target_secondary = null
+	var/autotransfer_target_secondary_name = null
+	var/autotransfer_chance_secondary = 0
 	var/autotransfer_delay = 60 SECONDS
 	var/autotransfer_chance = 100
 	var/autotransfer_timer = 0
@@ -342,6 +365,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	handle_autotransfer(seconds_per_tick)
 	handle_idle_emotes(seconds_per_tick)
 	HandleBellyReagents(seconds_per_tick)
+	handle_unconscious_eject()
 
 /obj/vore_belly/ui_data(mob/user)
 	. = ..()
@@ -388,6 +412,25 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	.["belly_sprite_enabled"] = belly_sprite_enabled
 	.["belly_sprite_state"] = belly_sprite_state
 	.["belly_sprite_color"] = belly_sprite_color
+	.["affects_vore_sprites"] = affects_vore_sprites
+	.["count_absorbed_prey_for_sprite"] = count_absorbed_prey_for_sprite
+	.["absorbed_multiplier"] = absorbed_multiplier
+	.["count_liquid_for_sprite"] = count_liquid_for_sprite
+	.["liquid_multiplier"] = liquid_multiplier
+	.["count_nutrition_for_sprite"] = count_nutrition_for_sprite
+	.["nutrition_multiplier"] = nutrition_multiplier
+	.["count_items_for_sprite"] = count_items_for_sprite
+	.["item_multiplier"] = item_multiplier
+	.["health_impacts_size"] = health_impacts_size
+	.["size_factor_for_sprite"] = size_factor_for_sprite
+
+	.["belly_healthbar_overlay_theme"] = belly_healthbar_overlay_theme
+	.["belly_healthbar_overlay_color"] = belly_healthbar_overlay_color
+	.["allow_external_feeding"] = allow_external_feeding
+	.["escapechance_absorbed"] = escapechance_absorbed
+	.["transferlocation_absorb"] = transferlocation_absorb
+	.["belly_overall_mult"] = belly_overall_mult
+	.["vore_unconcious_eject_chance"] = vore_unconcious_eject_chance
 
 	.["emote_active"] = emote_active
 	.["emote_time"] = emote_time / 10
@@ -395,6 +438,8 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	.["autotransfer_enabled"] = autotransfer_enabled
 	.["autotransfer_target"] = autotransfer_target ? REF(autotransfer_target) : null
 	.["autotransfer_target_name"] = autotransfer_target ? autotransfer_target.name : autotransfer_target_name
+	.["autotransfer_target_secondary_name"] = autotransfer_target_secondary ? autotransfer_target_secondary.name : autotransfer_target_secondary_name
+	.["autotransfer_chance_secondary"] = autotransfer_chance_secondary
 	.["autotransfer_delay"] = autotransfer_delay / 10
 	.["autotransfer_chance"] = autotransfer_chance
 
@@ -413,6 +458,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 		sprite_keys += k
 
 	.["rs_fullscreen_states"] = colorization_enabled ? GLOB.rs_belly_fullscreen_colorized_states : GLOB.rs_belly_fullscreen_states
+	.["rs_healthbar_themes"] = GLOB.rs_healthbar_themes
 	.["rs_contamination_colors"] = GLOB.rs_contamination_colors
 	.["rs_contamination_flavors"] = flavor_keys
 	.["rs_egg_types"] = egg_keys
@@ -561,7 +607,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 				belly_fullscreen = ""
 			refresh_fullscreen = TRUE
 
-		// On-mob belly sprite
+		// On-mob belly sprite & RS fullness weights (belly_obj_rs.dm)
 		if("belly_sprite_enabled")
 			belly_sprite_enabled = !belly_sprite_enabled
 			refresh_sprite = TRUE
@@ -574,6 +620,66 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 			if(new_col)
 				belly_sprite_color = new_col
 				refresh_sprite = TRUE
+		if("affects_vore_sprites")
+			affects_vore_sprites = !affects_vore_sprites
+			refresh_sprite = TRUE
+		if("count_absorbed_prey_for_sprite")
+			count_absorbed_prey_for_sprite = !count_absorbed_prey_for_sprite
+			refresh_sprite = TRUE
+		if("absorbed_multiplier")
+			absorbed_multiplier = clamp(text2num(value) || 0, 0, 5)
+			refresh_sprite = TRUE
+		if("count_liquid_for_sprite")
+			count_liquid_for_sprite = !count_liquid_for_sprite
+			refresh_sprite = TRUE
+		if("liquid_multiplier")
+			liquid_multiplier = clamp(text2num(value) || 0, 0, 5)
+			refresh_sprite = TRUE
+		if("count_nutrition_for_sprite")
+			count_nutrition_for_sprite = !count_nutrition_for_sprite
+			refresh_sprite = TRUE
+		if("nutrition_multiplier")
+			nutrition_multiplier = clamp(text2num(value) || 0, 0, 5)
+			refresh_sprite = TRUE
+		if("count_items_for_sprite")
+			count_items_for_sprite = !count_items_for_sprite
+			refresh_sprite = TRUE
+		if("item_multiplier")
+			item_multiplier = clamp(text2num(value) || 0, 0, 5)
+			refresh_sprite = TRUE
+		if("health_impacts_size")
+			health_impacts_size = !health_impacts_size
+			refresh_sprite = TRUE
+		if("size_factor_for_sprite")
+			size_factor_for_sprite = clamp(text2num(value) || 1, 0.1, 5)
+			refresh_sprite = TRUE
+
+		// Rogue Star visual vore_healthbar.dmi overlay & RS belly behaviors
+		if("belly_healthbar_overlay_theme")
+			if(istext(value) && (value == "" || (value in GLOB.rs_healthbar_themes)))
+				belly_healthbar_overlay_theme = value
+				refresh_fullscreen = TRUE
+		if("belly_healthbar_overlay_color")
+			var/new_col = tgui_color_picker(usr, "Pick belly healthbar overlay color", "Healthbar Color", belly_healthbar_overlay_color)
+			if(new_col)
+				belly_healthbar_overlay_color = new_col
+				refresh_fullscreen = TRUE
+		if("allow_external_feeding")
+			allow_external_feeding = !allow_external_feeding
+		if("escapechance_absorbed")
+			escapechance_absorbed = clamp(round(text2num(value) || 0), 0, 100)
+		if("belly_overall_mult")
+			belly_overall_mult = clamp(text2num(value) || 1, 0.1, 5)
+		if("vore_unconcious_eject_chance")
+			vore_unconcious_eject_chance = clamp(round(text2num(value) || 0), 0, 100)
+		if("transferlocation_absorb")
+			var/list/belly_choices = list("None" = "")
+			for(var/obj/vore_belly/belly as anything in owner.vore_bellies)
+				if(belly != src)
+					belly_choices[belly.name] = belly.name
+			var/choice = tgui_input_list(usr, "Move prey to which belly when absorbed?", "Absorb Transfer Target", belly_choices)
+			if(!isnull(choice))
+				transferlocation_absorb = belly_choices[choice] || null
 
 		// Idle emotes
 		if("emote_active")
@@ -586,7 +692,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 				emote_time = new_time * 10
 				emote_timer = 0
 
-		// Auto-transfer settings
+		// Auto-transfer settings (primary + RS secondary)
 		if("autotransfer_enabled")
 			autotransfer_enabled = !autotransfer_enabled
 			if(!autotransfer_enabled)
@@ -607,6 +713,19 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 					autotransfer_target_name = autotransfer_target.name
 			else
 				to_chat(usr, span_warning("You need at least one other belly to set as a transfer target!"))
+		if("autotransfer_target_secondary")
+			var/list/belly_choices = list("None" = null)
+			for(var/obj/vore_belly/belly as anything in owner.vore_bellies)
+				if(belly != src)
+					belly_choices[belly.name] = belly
+			var/choice = tgui_input_list(usr, "Select secondary auto-transfer belly", "Secondary Auto-Transfer", belly_choices)
+			if(!isnull(choice))
+				autotransfer_target_secondary = belly_choices[choice]
+				autotransfer_target_secondary_name = autotransfer_target_secondary ? autotransfer_target_secondary.name : null
+		if("autotransfer_chance_secondary")
+			var/new_chance = tgui_input_number(usr, "Secondary auto-transfer chance (0-100%)", "Secondary Transfer Chance", autotransfer_chance_secondary, 100, 0)
+			if(!isnull(new_chance))
+				autotransfer_chance_secondary = new_chance
 		if("autotransfer_delay")
 			var/new_delay = tgui_input_number(usr, "Transfer delay in seconds", "Auto-Transfer Delay", autotransfer_delay / 10, 300, 5)
 			if(new_delay)
@@ -637,7 +756,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 		var/mob/living/pred = owner.parent
 		pred.update_appearance(UPDATE_OVERLAYS)
 
-/// Clears all 5 Rogue Star fullscreen overlay layers
+/// Clears all 5 Rogue Star fullscreen overlay layers + visual healthbar HUD
 /obj/vore_belly/proc/clear_vore_fullscreen(mob/M, animated = 10)
 	if(!istype(M))
 		return
@@ -646,6 +765,43 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	M.clear_fullscreen("vore_l2", animated)
 	M.clear_fullscreen("vore_nc", animated)
 	M.clear_fullscreen("vore_reagents", animated)
+	M.clear_fullscreen("vore_healthbar", animated)
+
+/// Updates Rogue Star's visual vore_healthbar.dmi HUD overlay for a prey mob
+/obj/vore_belly/proc/update_healthbar_hud(mob/M)
+	if(!istype(M) || !belly_healthbar_overlay_theme || !(belly_healthbar_overlay_theme in GLOB.rs_healthbar_themes))
+		M?.clear_fullscreen("vore_healthbar", FALSE)
+		return
+	var/atom/movable/screen/fullscreen/carrier/vore/HB = M.overlay_fullscreen("vore_healthbar", /atom/movable/screen/fullscreen/carrier/vore)
+	if(!HB)
+		return
+	HB.icon = 'modular_zzplurt/icons/mob/vore_healthbar.dmi'
+	HB.icon_state = "circle"
+	HB.screen_loc = "LEFT+1:8,CENTER:0"
+	HB.layer = BELLY_HEALTHBAR_LAYER
+	HB.cut_overlays()
+	var/list/states = icon_states('modular_zzplurt/icons/mob/vore_healthbar.dmi')
+	var/under_state = "[belly_healthbar_overlay_theme]_under"
+	if(under_state in states)
+		var/mutable_appearance/U = mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', under_state)
+		U.color = belly_healthbar_overlay_color
+		HB.add_overlay(U)
+	var/main_state = "[belly_healthbar_overlay_theme]_0"
+	if(main_state in states)
+		var/mutable_appearance/O = mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', main_state)
+		O.color = belly_healthbar_overlay_color
+		HB.add_overlay(O)
+	var/mode = isliving(M) ? return_effective_d_mode(M) : DIGEST_MODE_SAFE
+	if(isliving(M) && HAS_TRAIT_FROM(M, TRAIT_RESTRAINED, TRAIT_SOURCE_VORE))
+		HB.add_overlay(mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', "tag_absorbed"))
+	else if(mode == DIGEST_MODE_DIGEST)
+		HB.add_overlay(mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', "tag_digesting"))
+	else if(mode == DIGEST_MODE_ABSORB)
+		HB.add_overlay(mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', "tag_absorbing"))
+	else if(mode == DIGEST_MODE_DRAIN)
+		HB.add_overlay(mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', "tag_draining"))
+	else if(mode == DIGEST_MODE_HEAL)
+		HB.add_overlay(mutable_appearance('modular_zzplurt/icons/mob/vore_healthbar.dmi', "tag_healing"))
 
 /// Multi-layer fullscreen overlay renderer (Rogue Star vore_fx)
 /obj/vore_belly/show_fullscreen(mob/M)
@@ -741,6 +897,8 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	else
 		M.clear_fullscreen("vore_reagents", FALSE)
 
+	update_healthbar_hud(M)
+
 /obj/vore_belly/Entered(atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	. = ..()
 	if(isliving(owner?.parent))
@@ -775,15 +933,49 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 			continue
 		to_chat(L, span_notice(get_struggle_messages_inside(L)))
 
-/// Auto-transfer with fixed decisecond timer AND fixed play_vore_sound() signature
+/// Rogue Star escapechance_absorbed support (allows absorbed prey to roll to escape)
+/obj/vore_belly/escapable(mob/living/user)
+	if(HAS_TRAIT_FROM(user, TRAIT_RESTRAINED, TRAIT_SOURCE_VORE))
+		if(escapechance_absorbed > 0 && prob(escapechance_absorbed))
+			return TRUE
+		return FALSE
+	return ..()
+
+/// Rogue Star transferlocation_absorb support (moves prey to target belly when absorbed)
+/obj/vore_belly/absorb(mob/living/L)
+	. = ..()
+	if(!. || !transferlocation_absorb || !owner)
+		return
+	for(var/obj/vore_belly/B as anything in owner.vore_bellies)
+		if(B != src && B.name == transferlocation_absorb)
+			L.forceMove(B)
+			to_chat(owner.parent, span_notice("Your absorbed prey [L] shifts into your [LOWER_TEXT(B.name)]."))
+			to_chat(L, span_notice("You drift deeper into [owner.parent]'s [LOWER_TEXT(B.name)]."))
+			clear_vore_fullscreen(L, FALSE)
+			B.show_fullscreen(L)
+			break
+
+/// Rogue Star living_rs.dm unconscious eject chance
+/obj/vore_belly/proc/handle_unconscious_eject()
+	if(vore_unconcious_eject_chance <= 0 || !LAZYLEN(contents))
+		return
+	for(var/mob/living/L in contents)
+		if(L.stat != SOFT_CRIT && L.stat != HARD_CRIT)
+			continue
+		if(prob(vore_unconcious_eject_chance))
+			to_chat(L, span_notice("As you slip into unconsciousness, [owner.parent]'s [LOWER_TEXT(name)] squeezes you back out to safety!"))
+			release(L)
+
+/// Auto-transfer with fixed decisecond timer, RS secondary target, AND fixed play_vore_sound() signature
 /obj/vore_belly/proc/handle_autotransfer(seconds_per_tick)
-	if(!autotransfer_enabled || !autotransfer_target)
+	if(!autotransfer_enabled || (!autotransfer_target && !autotransfer_target_secondary))
 		return
-	if(!istype(autotransfer_target) || autotransfer_target.owner != owner)
-		autotransfer_enabled = FALSE
+	if(autotransfer_target && (!istype(autotransfer_target) || autotransfer_target.owner != owner || autotransfer_target == src))
 		autotransfer_target = null
-		return
-	if(autotransfer_target == src)
+	if(autotransfer_target_secondary && (!istype(autotransfer_target_secondary) || autotransfer_target_secondary.owner != owner || autotransfer_target_secondary == src))
+		autotransfer_target_secondary = null
+	if(!autotransfer_target && !autotransfer_target_secondary)
+		autotransfer_enabled = FALSE
 		return
 
 	autotransfer_timer += seconds_per_tick SECONDS
@@ -791,7 +983,15 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 		return
 	autotransfer_timer = 0
 
-	if(!prob(autotransfer_chance) || !LAZYLEN(contents))
+	if(!LAZYLEN(contents))
+		return
+
+	var/obj/vore_belly/dest = null
+	if(autotransfer_target_secondary && autotransfer_chance_secondary > 0 && prob(autotransfer_chance_secondary))
+		dest = autotransfer_target_secondary
+	else if(autotransfer_target && prob(autotransfer_chance))
+		dest = autotransfer_target
+	if(!dest)
 		return
 
 	var/atom/movable/prey = contents[1]
@@ -801,19 +1001,19 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 			return
 
 	var/mob/living/living_parent = owner.parent
-	prey.forceMove(autotransfer_target)
+	prey.forceMove(dest)
 
 	if(ismob(prey))
-		to_chat(living_parent, span_notice("You feel [prey] slide from your [name] into your [autotransfer_target.name]."))
-		to_chat(prey, span_notice("You slide from [living_parent]'s [name] into their [autotransfer_target.name]!"))
+		to_chat(living_parent, span_notice("You feel [prey] slide from your [name] into your [dest.name]."))
+		to_chat(prey, span_notice("You slide from [living_parent]'s [name] into their [dest.name]!"))
 
 	owner.play_vore_sound(get_release_sound(), VORE_SOUND_VOLUME)
-	autotransfer_target.owner.play_vore_sound(autotransfer_target.get_insert_sound(), VORE_SOUND_VOLUME)
+	dest.owner.play_vore_sound(dest.get_insert_sound(), VORE_SOUND_VOLUME)
 
 	if(ismob(prey))
 		var/mob/M = prey
 		clear_vore_fullscreen(M, FALSE)
-		autotransfer_target.show_fullscreen(M)
+		dest.show_fullscreen(M)
 
 /// Contaminates an item exiting the belly using real sludgeoverlay_vr.dmi & flavor lists
 /obj/vore_belly/proc/contaminate_atom(atom/movable/AM)
@@ -980,5 +1180,26 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 		return TRUE
 	return FALSE
 
+/// Weighted fullness calculation matching Rogue Star belly_obj_rs.dm
 /obj/vore_belly/proc/get_fullness()
-	return LAZYLEN(contents)
+	if(!affects_vore_sprites)
+		return 0
+	var/fullness = 0
+	for(var/mob/living/M in src)
+		var/absorbed = HAS_TRAIT_FROM(M, TRAIT_RESTRAINED, TRAIT_SOURCE_VORE)
+		if(count_absorbed_prey_for_sprite || !absorbed)
+			var/add = max(M.current_size, 0.25)
+			if(absorbed)
+				add *= absorbed_multiplier
+			if(health_impacts_size && M.maxHealth > 0)
+				add *= clamp(M.health / M.maxHealth, 0.1, 1.5)
+			fullness += add
+	if(count_liquid_for_sprite && reagents)
+		fullness += (reagents.total_volume / 100) * liquid_multiplier
+	if(count_nutrition_for_sprite && isliving(owner?.parent))
+		var/mob/living/pred = owner.parent
+		fullness += (pred.nutrition / 400) * nutrition_multiplier
+	if(count_items_for_sprite)
+		for(var/obj/item/I in src)
+			fullness += (max(I.w_class, 1) * 0.15) * item_multiplier
+	return fullness * size_factor_for_sprite

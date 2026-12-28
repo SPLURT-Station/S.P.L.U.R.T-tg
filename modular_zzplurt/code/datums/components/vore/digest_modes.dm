@@ -65,21 +65,22 @@
 
 		var/old_health = L.health
 		var/total_damage = 0
+		var/overall = max(vore_belly.belly_overall_mult, 0)
 
 		if(vore_belly.brute_damage > 0)
-			var/dmg = vore_belly.brute_damage * seconds_per_tick
+			var/dmg = vore_belly.brute_damage * seconds_per_tick * overall
 			L.adjust_brute_loss(dmg)
 			total_damage += dmg
 		if(vore_belly.burn_damage > 0)
-			var/dmg = vore_belly.burn_damage * seconds_per_tick
+			var/dmg = vore_belly.burn_damage * seconds_per_tick * overall
 			L.adjust_fire_loss(dmg)
 			total_damage += dmg
 		if(vore_belly.oxy_damage > 0)
-			var/dmg = vore_belly.oxy_damage * seconds_per_tick
+			var/dmg = vore_belly.oxy_damage * seconds_per_tick * overall
 			L.adjust_oxy_loss(dmg)
 			total_damage += dmg * 0.5
 		if(vore_belly.tox_damage > 0)
-			var/dmg = vore_belly.tox_damage * seconds_per_tick
+			var/dmg = vore_belly.tox_damage * seconds_per_tick * overall
 			L.adjust_tox_loss(dmg)
 			total_damage += dmg
 
@@ -275,20 +276,21 @@
 					continue
 				var/old_health = L.health
 				var/total_damage = 0
+				var/overall = max(vore_belly.belly_overall_mult, 0)
 				if(vore_belly.brute_damage > 0)
-					var/dmg = vore_belly.brute_damage * seconds_per_tick
+					var/dmg = vore_belly.brute_damage * seconds_per_tick * overall
 					L.adjust_brute_loss(dmg)
 					total_damage += dmg
 				if(vore_belly.burn_damage > 0)
-					var/dmg = vore_belly.burn_damage * seconds_per_tick
+					var/dmg = vore_belly.burn_damage * seconds_per_tick * overall
 					L.adjust_fire_loss(dmg)
 					total_damage += dmg
 				if(vore_belly.oxy_damage > 0)
-					var/dmg = vore_belly.oxy_damage * seconds_per_tick
+					var/dmg = vore_belly.oxy_damage * seconds_per_tick * overall
 					L.adjust_oxy_loss(dmg)
 					total_damage += dmg * 0.5
 				if(vore_belly.tox_damage > 0)
-					var/dmg = vore_belly.tox_damage * seconds_per_tick
+					var/dmg = vore_belly.tox_damage * seconds_per_tick * overall
 					L.adjust_tox_loss(dmg)
 					total_damage += dmg
 				if(total_damage > 0)
