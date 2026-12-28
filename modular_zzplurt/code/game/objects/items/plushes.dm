@@ -302,7 +302,7 @@
 	icon_state = "sampleplush"
 	attack_verb_simple = list("bark", "woof", "smacks")
 	attack_verb_continuous = list("barks", "woofs", "smacks")
-	squeak_override = list('modular_zzplurt/sound/misc/bonk.ogg')
+	squeak_override = list('modular_zzplurt/sound/misc/bonk.ogg' = 1)
 
 /obj/item/toy/plush/jamletplush
 	name = "\improper Republic Jamlet Commander"
