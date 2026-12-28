@@ -74,3 +74,85 @@
 				to_chat(living_parent, span_notice(vore_belly.get_heal_messages_owner(L)))
 				to_chat(L, span_notice(vore_belly.get_heal_messages_prey(L)))
 				vore_belly.message_timers[REF(L)] = world.time + 10 SECONDS
+
+/// Rogue Star / VOREStation extra digestion modes
+
+/datum/digest_mode/selective
+	name = DIGEST_MODE_SELECTIVE
+	gurgle_noises = TRUE
+
+/datum/digest_mode/selective/handle_belly(obj/vore_belly/vore_belly, seconds_per_tick)
+	var/mob/living/living_parent = vore_belly.owner.parent
+	var/nutri_mult = vore_belly.nutrition_percent / 100
+
+	for(var/mob/living/L in vore_belly)
+		if(!L.vore_can_digest())
+			continue
+		if(L.stat == DEAD)
+			if(L.vore_can_qdel())
+				vore_belly.digestion_death(L)
+			continue
+		if(vore_belly.brute_damage > 0)
+			L.adjust_brute_loss(vore_belly.brute_damage * seconds_per_tick)
+			living_parent.adjust_nutrition(NUTRITION_PER_DAMAGE * vore_belly.brute_damage * seconds_per_tick * nutri_mult)
+		if(vore_belly.burn_damage > 0)
+			L.adjust_fire_loss(vore_belly.burn_damage * seconds_per_tick)
+			living_parent.adjust_nutrition(NUTRITION_PER_DAMAGE * vore_belly.burn_damage * seconds_per_tick * nutri_mult)
+		if(vore_belly.oxy_damage > 0)
+			L.adjust_oxy_loss(vore_belly.oxy_damage * seconds_per_tick)
+			living_parent.adjust_nutrition(NUTRITION_PER_DAMAGE * vore_belly.oxy_damage * seconds_per_tick * 0.5 * nutri_mult)
+		if(vore_belly.tox_damage > 0)
+			L.adjust_tox_loss(vore_belly.tox_damage * seconds_per_tick)
+			living_parent.adjust_nutrition(NUTRITION_PER_DAMAGE * vore_belly.tox_damage * seconds_per_tick * nutri_mult)
+
+/datum/digest_mode/numb
+	name = DIGEST_MODE_NUMB
+	gurgle_noises = TRUE
+
+/datum/digest_mode/numb/handle_belly(obj/vore_belly/vore_belly, seconds_per_tick)
+	for(var/mob/living/L in vore_belly)
+		if(L.stat == DEAD)
+			continue
+		L.adjust_stamina_loss(2 * seconds_per_tick)
+
+/datum/digest_mode/steal
+	name = DIGEST_MODE_STEAL
+	gurgle_noises = TRUE
+
+/datum/digest_mode/steal/handle_belly(obj/vore_belly/vore_belly, seconds_per_tick)
+	var/mob/living/living_parent = vore_belly.owner.parent
+	for(var/mob/living/L in vore_belly)
+		if(!L.vore_can_drain() || L.stat == DEAD)
+			continue
+		if(L.nutrition > ABSORB_NUTRITION_BARRIER)
+			var/nutrition_drain = NUTRITION_PER_DAMAGE * 2 * seconds_per_tick * (vore_belly.nutrition_percent / 100)
+			L.adjust_nutrition(-nutrition_drain)
+			living_parent.adjust_nutrition(nutrition_drain)
+
+/datum/digest_mode/size_steal
+	name = DIGEST_MODE_SIZE_STEAL
+	gurgle_noises = TRUE
+
+/datum/digest_mode/size_steal/handle_belly(obj/vore_belly/vore_belly, seconds_per_tick)
+	var/mob/living/living_parent = vore_belly.owner.parent
+	for(var/mob/living/L in vore_belly)
+		if(!L.vore_can_drain() || L.stat == DEAD)
+			continue
+		if(L.nutrition > ABSORB_NUTRITION_BARRIER)
+			var/nutrition_drain = NUTRITION_PER_DAMAGE * 1.5 * seconds_per_tick * (vore_belly.nutrition_percent / 100)
+			L.adjust_nutrition(-nutrition_drain)
+			living_parent.adjust_nutrition(nutrition_drain)
+
+/datum/digest_mode/egg
+	name = DIGEST_MODE_EGG
+	gurgle_noises = TRUE
+
+/datum/digest_mode/egg/handle_belly(obj/vore_belly/vore_belly, seconds_per_tick)
+	if(gurgle_noises)
+		vore_belly.try_play_gurgle_sound()
+	for(var/mob/living/L in vore_belly)
+		if(L.stat == DEAD)
+			continue
+		if(!vore_belly.message_timers[REF(L)] || vore_belly.message_timers[REF(L)] <= world.time)
+			to_chat(L, span_notice("A warm, smooth layer forms around you inside [vore_belly.owner.parent]'s [vore_belly.name]."))
+			vore_belly.message_timers[REF(L)] = world.time + 20 SECONDS

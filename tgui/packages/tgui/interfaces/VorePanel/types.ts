@@ -12,9 +12,14 @@ export enum DigestMode {
   Digest = 'Digest',
   Absorb = 'Absorb',
   Unabsorbed = 'Unabsorb',
-  // SPLURT MODULAR EDIT START - Add Drain/Heal digest modes
+  // SPLURT MODULAR EDIT START - Add Drain/Heal and Rogue Star digest modes
   Drain = 'Drain',
   Heal = 'Heal',
+  Selective = 'Selective',
+  Numbing = 'Numbing',
+  Steal = 'Steal',
+  SizeSteal = 'Size Steal',
+  Egg = 'Egg',
   // SPLURT MODULAR EDIT END
 }
 
@@ -27,6 +32,28 @@ export type Belly = {
   digest_mode: DigestMode;
   burn_damage: number;
   brute_damage: number;
+  oxy_damage?: number;
+  tox_damage?: number;
+  clone_damage?: number;
+  nutrition_percent?: number;
+  contaminates?: BooleanLike;
+  contamination_color?: string;
+  contamination_flavor?: string;
+  belly_fullscreen?: string;
+  belly_fullscreen_color?: string;
+  belly_fullscreen_color2?: string;
+  belly_fullscreen_color3?: string;
+  belly_fullscreen_color4?: string;
+  belly_fullscreen_alpha?: number;
+  colorization_enabled?: BooleanLike;
+  rs_fullscreen_states?: string[];
+  emote_active?: BooleanLike;
+  emote_time?: number;
+  autotransfer_enabled?: BooleanLike;
+  autotransfer_target?: string | null;
+  autotransfer_target_name?: string | null;
+  autotransfer_delay?: number;
+  autotransfer_chance?: number;
   can_taste: BooleanLike;
   insert_verb: string;
   release_verb: string;
@@ -82,12 +109,17 @@ export const digestModeToPreyMode = {
   [DigestMode.Digest]: { text: 'being digested.', color: 'bad' },
   [DigestMode.Absorb]: { text: 'being absorbed.', color: 'purple' },
   [DigestMode.Unabsorbed]: { text: 'being reformed.', color: 'good' },
-  // SPLURT MODULAR EDIT START - Add Drain/Heal digest mode text
+  // SPLURT MODULAR EDIT START - Add Drain/Heal and Rogue Star digest mode text
   [DigestMode.Drain]: {
     text: 'having their nutrition drained.',
     color: 'warning',
   },
   [DigestMode.Heal]: { text: 'being healed.', color: 'good' },
+  [DigestMode.Selective]: { text: 'being selectively digested.', color: 'bad' },
+  [DigestMode.Numbing]: { text: 'being numbed.', color: 'purple' },
+  [DigestMode.Steal]: { text: 'having their energy stolen.', color: 'warning' },
+  [DigestMode.SizeSteal]: { text: 'having their size drained.', color: 'warning' },
+  [DigestMode.Egg]: { text: 'being encased in an egg.', color: 'good' },
   // SPLURT MODULAR EDIT END
 };
 

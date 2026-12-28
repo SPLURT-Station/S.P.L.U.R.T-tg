@@ -1,24 +1,77 @@
 /obj/vore_belly
 	var/list/message_timers = list() // Per-prey message cooldowns for digest modes
 
+	// Extra damage types (Rogue Star)
+	var/oxy_damage = 0
+	var/tox_damage = 0
+	var/clone_damage = 0
+	var/nutrition_percent = 100
+
+	// Contamination settings (Rogue Star)
+	var/contaminates = FALSE
+	var/contamination_color = "green"
+	var/contamination_flavor = "Generic"
+
+	// Fullscreen colorized overlays (Rogue Star)
+	var/belly_fullscreen = ""
+	var/belly_fullscreen_color = "#823232"
+	var/belly_fullscreen_color2 = "#ffffff"
+	var/belly_fullscreen_color3 = "#823232"
+	var/belly_fullscreen_color4 = "#ffffff"
+	var/belly_fullscreen_alpha = 255
+	var/colorization_enabled = TRUE
+
+	// Idle belly emotes (Rogue Star)
+	var/emote_active = FALSE
+	var/emote_time = 60 SECONDS
+	var/emote_timer = 0
+
 	// Auto-transfer settings
 	var/autotransfer_enabled = FALSE
 	var/obj/vore_belly/autotransfer_target = null
 	var/autotransfer_delay = 60 SECONDS // How long before transfer
-	var/autotransfer_timer = 0 // Current timer for each prey
+	var/autotransfer_chance = 100 // Percent chance to transfer when timer fires
+	var/autotransfer_timer = 0 // Current timer in deciseconds
 
 /obj/vore_belly/process(seconds_per_tick)
 	. = ..()
 	handle_autotransfer(seconds_per_tick)
+	handle_idle_emotes(seconds_per_tick)
 
 /obj/vore_belly/ui_data(mob/user)
 	. = ..()
+
+	// Extra damage & nutrition settings (Rogue Star)
+	.["oxy_damage"] = oxy_damage
+	.["tox_damage"] = tox_damage
+	.["clone_damage"] = clone_damage
+	.["nutrition_percent"] = nutrition_percent
+
+	// Contamination settings (Rogue Star)
+	.["contaminates"] = contaminates
+	.["contamination_color"] = contamination_color
+	.["contamination_flavor"] = contamination_flavor
+
+	// Fullscreen overlay settings (Rogue Star)
+	.["belly_fullscreen"] = belly_fullscreen
+	.["belly_fullscreen_color"] = belly_fullscreen_color
+	.["belly_fullscreen_color2"] = belly_fullscreen_color2
+	.["belly_fullscreen_color3"] = belly_fullscreen_color3
+	.["belly_fullscreen_color4"] = belly_fullscreen_color4
+	.["belly_fullscreen_alpha"] = belly_fullscreen_alpha
+	.["colorization_enabled"] = colorization_enabled
+	.["rs_fullscreen_states"] = GLOB.rs_belly_fullscreen_states
+
+	// Idle emote settings (Rogue Star)
+	.["emote_active"] = emote_active
+	.["emote_time"] = emote_time / 10
 
 	// Auto-transfer settings
 	.["autotransfer_enabled"] = autotransfer_enabled
 	.["autotransfer_target"] = autotransfer_target ? REF(autotransfer_target) : null
 	.["autotransfer_target_name"] = autotransfer_target ? autotransfer_target.name : null
 	.["autotransfer_delay"] = autotransfer_delay / 10 // Convert to seconds for display
+	.["autotransfer_chance"] = autotransfer_chance
 
 	.["messages"] += list(
 		"drain_messages_owner" = drain_messages_owner || GLOB.drain_messages_owner,
@@ -30,11 +83,63 @@
 /obj/vore_belly/ui_modify_var(var_name, value)
 	. = ..()
 	switch(var_name)
+		// Extra damage & nutrition (Rogue Star)
+		if("oxy_damage")
+			oxy_damage = clamp(text2num(value) || 0, 0, CONFIG_GET(number/vore_max_brute_damage))
+		if("tox_damage")
+			tox_damage = clamp(text2num(value) || 0, 0, CONFIG_GET(number/vore_max_brute_damage))
+		if("clone_damage")
+			clone_damage = clamp(text2num(value) || 0, 0, CONFIG_GET(number/vore_max_brute_damage))
+		if("nutrition_percent")
+			nutrition_percent = clamp(text2num(value) || 0, 0, 100)
+		// Contamination settings (Rogue Star)
+		if("contaminates")
+			contaminates = !contaminates
+		if("contamination_color")
+			if(istext(value))
+				contamination_color = value
+		if("contamination_flavor")
+			if(istext(value))
+				contamination_flavor = copytext_char(value, 1, 32)
+		// Fullscreen colorized overlays (Rogue Star)
+		if("belly_fullscreen")
+			if(istext(value))
+				belly_fullscreen = value
+		if("belly_fullscreen_color")
+			if(istext(value))
+				belly_fullscreen_color = value
+		if("belly_fullscreen_color2")
+			if(istext(value))
+				belly_fullscreen_color2 = value
+		if("belly_fullscreen_color3")
+			if(istext(value))
+				belly_fullscreen_color3 = value
+		if("belly_fullscreen_color4")
+			if(istext(value))
+				belly_fullscreen_color4 = value
+		if("belly_fullscreen_alpha")
+			belly_fullscreen_alpha = clamp(text2num(value) || 255, 0, 255)
+		if("colorization_enabled")
+			colorization_enabled = !colorization_enabled
+		// Idle emotes (Rogue Star)
+		if("emote_active")
+			emote_active = !emote_active
+			if(!emote_active)
+				emote_timer = 0
+		if("emote_time")
+			var/new_time = tgui_input_number(usr, "Idle emote interval in seconds", "Emote Interval", emote_time / 10, 600, 15)
+			if(new_time)
+				emote_time = new_time * 10
+				emote_timer = 0
 		// Auto-transfer settings
 		if("autotransfer_enabled")
 			autotransfer_enabled = !autotransfer_enabled
 			if(!autotransfer_enabled)
 				autotransfer_timer = 0
+		if("autotransfer_chance")
+			var/new_chance = tgui_input_number(usr, "Auto-transfer chance (1-100%)", "Auto-Transfer Chance", autotransfer_chance, 100, 1)
+			if(new_chance)
+				autotransfer_chance = new_chance
 		if("autotransfer_target")
 			var/list/belly_choices = list()
 			for(var/obj/vore_belly/belly as anything in owner.vore_bellies)
@@ -51,6 +156,32 @@
 			if(new_delay)
 				autotransfer_delay = new_delay * 10 // Convert to deciseconds
 				autotransfer_timer = 0 // Reset timer
+
+/obj/vore_belly/show_fullscreen(mob/M)
+	if(!M.wants_vore_fullscreen())
+		return
+	if(belly_fullscreen && (belly_fullscreen in GLOB.rs_belly_fullscreen_states))
+		var/atom/movable/screen/fullscreen/carrier/vore/V = M.overlay_fullscreen("vore", /atom/movable/screen/fullscreen/carrier/vore)
+		if(V)
+			V.icon = colorization_enabled ? 'modular_zzplurt/icons/mob/screen_full_colorized_vore.dmi' : 'modular_zzplurt/icons/mob/screen_full_vore.dmi'
+			V.icon_state = belly_fullscreen
+			V.alpha = belly_fullscreen_alpha
+			if(colorization_enabled)
+				V.color = belly_fullscreen_color
+		return
+	return ..()
+
+/obj/vore_belly/proc/handle_idle_emotes(seconds_per_tick)
+	if(!emote_active || !LAZYLEN(contents))
+		return
+	emote_timer += seconds_per_tick SECONDS
+	if(emote_timer < emote_time)
+		return
+	emote_timer = 0
+	for(var/mob/living/L in contents)
+		if(L.stat == DEAD)
+			continue
+		to_chat(L, span_notice(get_struggle_messages_inside(L)))
 
 /// Handle automatic transfer of prey between bellies
 /// Note: Transfers prey one at a time to prevent spam and allow gradual movement
@@ -69,12 +200,15 @@
 	if(autotransfer_target == src)
 		return
 
-	// Increment timer
-	autotransfer_timer += seconds_per_tick
+	// Increment timer (convert seconds_per_tick to deciseconds)
+	autotransfer_timer += seconds_per_tick SECONDS
 
 	// Check if it's time to transfer
 	if(autotransfer_timer >= autotransfer_delay)
 		autotransfer_timer = 0
+
+		if(!prob(autotransfer_chance))
+			return
 
 		// Transfer first prey in belly (one at a time to prevent spam)
 		if(LAZYLEN(contents) > 0)
@@ -106,3 +240,44 @@
 				var/mob/M = prey
 				M.clear_fullscreen("vore", FALSE)
 				autotransfer_target.show_fullscreen(M)
+
+/// Rogue Star / CHOMPStation extended belly helpers
+
+/obj/vore_belly/proc/contaminate_atom(atom/movable/AM)
+	if(!contaminates || !isitem(AM))
+		return FALSE
+	var/obj/item/I = AM
+	I.add_atom_colour(contamination_color, TEMPORARY_COLOUR_PRIORITY)
+	to_chat(usr, span_warning("[I] comes out coated in [contamination_flavor] slime."))
+	return TRUE
+
+/obj/vore_belly/proc/leave_remains(mob/living/L)
+	if(!L || !owner?.parent)
+		return FALSE
+	var/turf/T = get_turf(owner.parent)
+	if(!T)
+		return FALSE
+	var/obj/item/stack/sheet/bone/B = new /obj/item/stack/sheet/bone(T)
+	B.name = "[L.name]'s remains"
+	return TRUE
+
+/obj/vore_belly/proc/generate_belly_reagents(amount = 1)
+	if(!reagents)
+		return FALSE
+	reagents.add_reagent(/datum/reagent/water, amount)
+	return TRUE
+
+/obj/vore_belly/proc/export_belly_json()
+	return json_encode(serialize())
+
+/obj/vore_belly/proc/import_belly_json(json_str)
+	if(!istext(json_str) || !length(json_str))
+		return FALSE
+	var/list/data = json_decode(json_str)
+	if(!islist(data))
+		return FALSE
+	deserialize(data)
+	return TRUE
+
+/obj/vore_belly/proc/get_fullness()
+	return LAZYLEN(contents)

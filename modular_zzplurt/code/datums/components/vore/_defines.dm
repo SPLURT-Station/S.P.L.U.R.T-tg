@@ -9,6 +9,25 @@
 
 #define DIGEST_MODE_DRAIN "Drain"
 #define DIGEST_MODE_HEAL "Heal"
+#define DIGEST_MODE_SELECTIVE "Selective"
+#define DIGEST_MODE_NUMB "Numbing"
+#define DIGEST_MODE_STEAL "Steal"
+#define DIGEST_MODE_SIZE_STEAL "Size Steal"
+#define DIGEST_MODE_EGG "Egg"
+
+GLOBAL_LIST_INIT(rs_belly_fullscreen_states, list(
+	"stomach",
+	"stomach_l",
+	"stomach_s",
+	"womb",
+	"womb_l",
+	"balls",
+	"breasts",
+	"tail",
+	"maw",
+	"soft",
+	"dark",
+))
 
 GLOBAL_LIST_INIT(drain_messages_owner, list(
 	"You feel %prey's energy flowing into you as your %belly drains them.",
