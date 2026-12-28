@@ -281,3 +281,27 @@
 
 /obj/vore_belly/proc/get_fullness()
 	return LAZYLEN(contents)
+
+/obj/vore_belly/Exited(atom/movable/gone, direction)
+	. = ..()
+	if(contaminates && isitem(gone))
+		contaminate_atom(gone)
+
+/obj/vore_belly/digestion_death(mob/living/L)
+	if(L && L.vore_can_qdel())
+		leave_remains(L)
+	return ..()
+
+/obj/vore_belly/ui_modify_var(var_name, value)
+	. = ..()
+	switch(var_name)
+		if("export_belly")
+			var/json_out = export_belly_json()
+			tgui_alert(usr, json_out, "Belly JSON Export")
+		if("import_belly")
+			var/json_in = tgui_input_text(usr, "Paste belly JSON to import:", "Belly JSON Import", multiline = TRUE)
+			if(json_in)
+				if(import_belly_json(json_in))
+					to_chat(usr, span_notice("Belly settings imported."))
+				else
+					to_chat(usr, span_warning("Invalid belly JSON."))
