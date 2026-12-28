@@ -293,7 +293,7 @@
 	icon_state = "lemiplush"
 	attack_verb_simple = list("squeak", "yip", "scream")
 	attack_verb_continuous = list("squeaks", "yips", "screams")
-	squeak_override = list('modular_zubbers/sound/emotes/screams/slug_scream.ogg')
+	squeak_override = list('modular_zubbers/sound/emotes/screams/slug_scream.ogg' = 1)
 
 /obj/item/toy/plush/sampleplush
 	name = "Sample Plush Golden Retriever"
