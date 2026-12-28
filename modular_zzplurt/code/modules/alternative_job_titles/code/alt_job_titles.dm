@@ -174,7 +174,6 @@
 		"Bard",
 		"Bear Communist",
 		"Belly Massager",
-		"Blacksmith",
 		"Boxer",
 		"Clerk",
 		"Coffee Runner",
@@ -255,7 +254,7 @@
 	var/list/extra_titles = list(
 		"Chaotic Agent",
 		"Cumedian",
-		"Performer",
+		"Circus Performer",
 		"Scapegoat",
 		"Sexy Clown",
 		"Station Fool",
@@ -288,7 +287,7 @@
 
 /datum/job/curator/New()
 	var/list/extra_titles = list(
-		"Artist",
+		"Gallery Artist",
 		"Author",
 		"Gossip Coordinator",
 		"Tabloid Columnist",
@@ -411,11 +410,11 @@
 		"Hypnotist",
 		"Psycholo-Slut",
 		"Psycholo-Stud",
-		"Rental Daddy",
-		"Rental Mommy",
+		"Clinical Psychologist",
+		"Counseling Psychologist",
 		"Sex Educator",
 		"Sexual Advisor",
-		"Gaslighter",
+		"Trauma Psychologist",
 		// "Psychiatrist",
 		// "Therapist",
 	)
