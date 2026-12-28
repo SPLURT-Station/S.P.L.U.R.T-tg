@@ -5,4 +5,4 @@
 	quirk_flags = QUIRK_HUMAN_ONLY
 	value = 0
 	medical_record_text = "Patient's Lycan form is unusually large."
-	species_whitelist = list(SPECIES_CURSEKIN)
+	species_whitelist = list(SPECIES_LYCAN)

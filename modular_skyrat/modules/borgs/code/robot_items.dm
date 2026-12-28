@@ -610,6 +610,7 @@
 			"Syndicate" = image(icon = 'icons/mob/silicon/robots.dmi', icon_state = "synd_sec"),
 			"Spider Clan" = image(icon = CYBORG_ICON_NINJA, icon_state = "ninja_engi"),
 			"Research" = image(icon = 'modular_zubbers/code/modules/silicons/borgs/sprites/robot_sci.dmi', icon_state = "research"),
+			"Internal Affairs" = image(icon = 'modular_zzplurt/icons/mob/robot/affairs/tallrobot.dmi', icon_state = "fmekaia-rest"), // SPLURT EDIT - IAA Borg
 		))
 		var/model_selection = show_radial_menu(user, user, model_icons, custom_check = CALLBACK(src, PROC_REF(check_menu), user), radius = 42, require_near = TRUE)
 		if(!model_selection)
@@ -643,6 +644,8 @@
 				model = new /obj/item/robot_model/ninja
 			if("Research")
 				model = new /obj/item/robot_model/sci
+			if("Internal Affairs") // SPLURT EDIT - IAA Borg
+				model = new /obj/item/robot_model/iaa // SPLURT EDIT - IAA Borg
 			else
 				return FALSE
 		if (!set_disguise_vars(model, user))
