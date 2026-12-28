@@ -28,3 +28,19 @@
 	if(LAZYLEN(struggle_messages_outside))
 		return format_message(pick(struggle_messages_outside), prey)
 	return format_message(pick(GLOB.struggle_messages_outside), prey)
+
+// SPLURT MODULAR EDIT START - Chomp/Vorestation port: egg + struggle transition messages
+
+/obj/vore_belly/proc/get_egg_messages_owner(mob/prey)
+	return format_message(pick(GLOB.egg_lay_messages_owner), prey)
+
+/obj/vore_belly/proc/get_egg_messages_prey(mob/prey)
+	return format_message(pick(GLOB.egg_lay_messages_prey), prey)
+
+/obj/vore_belly/proc/get_mode_shift_messages_owner(mob/prey)
+	return format_message(pick(GLOB.mode_shift_messages_owner), prey)
+
+/obj/vore_belly/proc/get_mode_shift_messages_prey(mob/prey)
+	return format_message(pick(GLOB.mode_shift_messages_prey), prey)
+
+// SPLURT MODULAR EDIT END

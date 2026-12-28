@@ -49,6 +49,11 @@
 #define DIGEST_MODE_ABSORB "Absorb"
 #define DIGEST_MODE_UNABSORB "Unabsorb"
 
+// SPLURT MODULAR EDIT START - Chomp/Vorestation port: size-based prey capacity
+/// If true, prey capacity is based on prey size instead of a flat count
+#define VORE_SIZE_BASED_CAPACITY CONFIG_GET(flag/vore_size_based_capacity)
+// SPLURT MODULAR EDIT END
+
 /// Max burn damage a player is allowed to set their belly to
 #define MAX_BURN_DAMAGE CONFIG_GET(number/vore_max_burn_damage) // Default: 2.5
 /// Max brute damage a player is allowed to set their belly to

@@ -63,3 +63,9 @@
 /datum/config_entry/flag/vore_no_dead
 
 /datum/config_entry/flag/vore_requires_player
+
+// SPLURT MODULAR EDIT START - Chomp/Vorestation port: size-based prey capacity
+/// When enabled, larger prey take up more of the prey limit (a macro-sized
+/// prey counts for four prey), instead of every prey counting as one.
+/datum/config_entry/flag/vore_size_based_capacity
+// SPLURT MODULAR EDIT END

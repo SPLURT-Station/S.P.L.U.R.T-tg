@@ -55,6 +55,16 @@
 		. += size_examines
 	// SPLURT EDIT END
 
+	// SPLURT MODULAR EDIT START - Chomp/Vorestation port: belly examine messages
+	// If this mob is a vore predator with prey in their belly, show it.
+	var/datum/component/vore/vore_component = GetComponent(/datum/component/vore)
+	if(vore_component?.selected_belly && LAZYLEN(vore_component.selected_belly.contents))
+		var/belly_examine_msg = vore_component.selected_belly.get_examine_msg(user)
+		if(belly_examine_msg)
+			ADD_NEWLINE_IF_NECESSARY(.)
+			. += belly_examine_msg
+	// SPLURT MODULAR EDIT END
+
 	if(get_bodypart(BODY_ZONE_HEAD) && !get_organ_by_type(/obj/item/organ/brain))
 		. += span_deadsay("It appears that [t_his] brain is missing...")
 

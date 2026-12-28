@@ -158,6 +158,21 @@
 		count += LAZYLEN(B.contents)
 	return count
 
+// SPLURT MODULAR EDIT START - Chomp/Vorestation port: size-based prey capacity
+/// Like count_prey(), but larger prey cost more slots. A prey of size 2 (big)
+/// costs two slots, a macro-sized (4x) prey costs four, and anything smaller
+/// than normal still costs one. Only used when VORE_SIZE_BASED_CAPACITY is on.
+/datum/component/vore/proc/count_prey_slots()
+	var/slots = 0
+	for(var/obj/vore_belly/B as anything in vore_bellies)
+		for(var/atom/movable/AM as anything in B.contents)
+			if(ismob(AM))
+				slots += max(1, CEILING(get_size(AM), 1))
+			else
+				slots += 1
+	return slots
+// SPLURT MODULAR EDIT END
+
 /datum/component/vore/proc/download_belly_backup()
 	var/mob/living/living_parent = parent
 	if(living_parent.ckey)
@@ -264,9 +279,12 @@
 	if(!pred_component.selected_belly)
 		to_chat(user, span_danger("[pred] doesn't have a belly selected."))
 		return FALSE
-	if(pred_component.count_prey() >= MAX_PREY)
+	// SPLURT MODULAR EDIT START - Chomp/Vorestation port: size-based prey capacity
+	var/prey_slots_used = VORE_SIZE_BASED_CAPACITY ? pred_component.count_prey_slots() : pred_component.count_prey()
+	if(prey_slots_used >= MAX_PREY)
 		to_chat(user, span_danger("[pred] is too full to eat more."))
 		return FALSE
+	// SPLURT MODULAR EDIT END
 	var/datum/component/vore/prey_component = prey.GetComponent(/datum/component/vore)
 	if(!prey_component)
 		log_game("[user] tried to feed [prey] to [pred] but prey had vore disabled")

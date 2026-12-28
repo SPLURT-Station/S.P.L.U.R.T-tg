@@ -362,6 +362,10 @@
 		// Clean up message timer to prevent memory leak
 		message_timers -= REF(M)
 		// SPLURT MODULAR EDIT END
+		// SPLURT MODULAR EDIT START - Chomp/Vorestation port
+		// Clean up the egg gestation timer to prevent memory leaks
+		egg_timers -= REF(M)
+		// SPLURT MODULAR EDIT END
 		// Absorb control handles deleting itself with binding to COMSIG_MOVABLE_MOVED
 		if(!istype(M.loc, /obj/vore_belly))
 			M.stop_sound_channel(CHANNEL_PREYLOOP)
@@ -419,6 +423,14 @@
 	// Only show the owner the outside message
 	to_chat(living_parent, struggle_outer_message)
 
+	// SPLURT MODULAR EDIT START - Chomp/Vorestation port: audible struggles
+	// Bystanders near the predator can hear their prey squirming, unless the
+	// belly owner has made the struggle private.
+	if(public_struggle)
+		for(var/mob/living/listener as anything in hearers(4, living_parent))
+			listener.show_message(struggle_outer_message, 2)
+	// SPLURT MODULAR EDIT END
+
 	if(is_wet)
 		owner.play_vore_sound(fancy_sounds ? "vore_sounds_struggle_fancy" : "vore_sounds_struggle_classic", 75, vary = TRUE, pref = /datum/vore_pref/toggle/digestion_noises)
 	else
@@ -446,6 +458,12 @@
 				return // don't print struggle message
 		else
 			to_chat(living_parent, span_warning("Your prey appears to be unable to make any progress in escaping your [LOWER_TEXT(name)]."))
+
+	// SPLURT MODULAR EDIT START - Chomp/Vorestation port: struggle mode transitions
+	// A prey that fails to escape may rouse the belly into a more aggressive
+	// mode, based on the belly's digest/absorb/transfer chances.
+	handle_struggle_transition(user, living_parent)
+	// SPLURT MODULAR EDIT END
 
 	to_chat(user, struggle_user_message)
 

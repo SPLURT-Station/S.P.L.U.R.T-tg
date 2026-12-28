@@ -16,6 +16,12 @@ export enum DigestMode {
   Drain = 'Drain',
   Heal = 'Heal',
   // SPLURT MODULAR EDIT END
+  // SPLURT MODULAR EDIT START - Chomp/Vorestation port: new digest modes
+  Shrink = 'Shrink',
+  Grow = 'Grow',
+  SizeSteal = 'Size Steal',
+  Egg = 'Egg',
+  // SPLURT MODULAR EDIT END
 }
 
 export type Belly = {
@@ -41,6 +47,19 @@ export type Belly = {
   is_wet: BooleanLike;
   wet_loop: BooleanLike;
   messages: { [key: string]: string[] };
+  // SPLURT MODULAR EDIT START - Chomp/Vorestation port
+  autotransfer_enabled: BooleanLike;
+  autotransfer_target: string | null;
+  autotransfer_target_name: string | null;
+  autotransfer_delay: number;
+  shrink_grow_size: number;
+  egg_name: string | null;
+  egg_gestation: number;
+  digest_chance: number;
+  absorb_chance: number;
+  transfer_chance: number;
+  public_struggle: BooleanLike;
+  // SPLURT MODULAR EDIT END
 };
 
 export type PreyBellyView = Omit<Belly, 'index' | 'ref'> & {
@@ -88,6 +107,12 @@ export const digestModeToPreyMode = {
     color: 'warning',
   },
   [DigestMode.Heal]: { text: 'being healed.', color: 'good' },
+  // SPLURT MODULAR EDIT END
+  // SPLURT MODULAR EDIT START - Chomp/Vorestation port: new digest mode text
+  [DigestMode.Shrink]: { text: 'being shrunk.', color: 'warning' },
+  [DigestMode.Grow]: { text: 'being grown.', color: 'warning' },
+  [DigestMode.SizeSteal]: { text: 'being drained of size.', color: 'purple' },
+  [DigestMode.Egg]: { text: 'being gestated.', color: 'yellow' },
   // SPLURT MODULAR EDIT END
 };
 

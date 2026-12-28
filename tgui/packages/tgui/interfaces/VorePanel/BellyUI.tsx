@@ -567,6 +567,169 @@ export const BellyUI = (props: {
               <Icon name="volume-up" />
             </Button>
           </LabeledList.Item>
+          {/* SPLURT MODULAR EDIT START - Chomp/Vorestation port: new mode settings */}
+          <LabeledList.Divider />
+          {(belly.digest_mode === types.DigestMode.Shrink ||
+            belly.digest_mode === types.DigestMode.Grow ||
+            belly.digest_mode === types.DigestMode.SizeSteal) && (
+            <LabeledList.Item
+              label="Target Size"
+              tooltip="The size prey are shrunk/grown toward by this belly. Size Steal also grows the owner while shrinking prey."
+            >
+              {editing ? (
+                <NumberInput
+                  value={belly.shrink_grow_size}
+                  minValue={0.25}
+                  maxValue={6}
+                  step={0.05}
+                  format={(val) => toFixed(val, 2)}
+                  onChange={(value) =>
+                    act('edit_belly', {
+                      ref: belly.ref,
+                      var: 'shrink_grow_size',
+                      value,
+                    })
+                  }
+                />
+              ) : (
+                toFixed(belly.shrink_grow_size, 2)
+              )}
+            </LabeledList.Item>
+          )}
+          {belly.digest_mode === types.DigestMode.Egg && (
+            <>
+              <LabeledList.Item
+                label="Egg Name"
+                tooltip="Name given to eggs laid by this belly. Leave blank to use the default."
+              >
+                {editing ? (
+                  <Input
+                    value={belly.egg_name ?? ''}
+                    placeholder="egg"
+                    onChange={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'egg_name',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  belly.egg_name ?? 'egg'
+                )}
+              </LabeledList.Item>
+              <LabeledList.Item
+                label="Egg Gestation"
+                tooltip="How long prey gestate before being laid as an egg."
+              >
+                {editing ? (
+                  <NumberInput
+                    value={belly.egg_gestation}
+                    minValue={30}
+                    maxValue={3600}
+                    step={10}
+                    format={(v) => `${v} seconds`}
+                    onChange={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'egg_gestation',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  `${belly.egg_gestation} seconds`
+                )}
+              </LabeledList.Item>
+            </>
+          )}
+          <LabeledList.Item label="Digest On Struggle" tooltip="Chance a prey that fails to escape shifts this belly into Digest mode.">
+            {editing ? (
+              <NumberInput
+                value={belly.digest_chance}
+                minValue={0}
+                maxValue={100}
+                step={1}
+                format={(v) => `${v}%`}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'digest_chance',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              `${belly.digest_chance}%`
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Absorb On Struggle" tooltip="Chance a prey that fails to escape shifts this belly into Absorb mode.">
+            {editing ? (
+              <NumberInput
+                value={belly.absorb_chance}
+                minValue={0}
+                maxValue={100}
+                step={1}
+                format={(v) => `${v}%`}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'absorb_chance',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              `${belly.absorb_chance}%`
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item
+            label="Transfer On Struggle"
+            tooltip="Chance a prey that fails to escape is sloshed into your auto-transfer target belly. Requires auto-transfer to be set up."
+          >
+            {editing ? (
+              <NumberInput
+                value={belly.transfer_chance}
+                minValue={0}
+                maxValue={100}
+                step={1}
+                format={(v) => `${v}%`}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'transfer_chance',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              `${belly.transfer_chance}%`
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item
+            label="Public Struggles"
+            tooltip="If enabled, people nearby can hear their prey squirming around inside you."
+          >
+            {editing ? (
+              <Button
+                icon={belly.public_struggle ? 'toggle-on' : 'toggle-off'}
+                selected={belly.public_struggle}
+                onClick={() =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'public_struggle',
+                  })
+                }
+              >
+                {belly.public_struggle ? 'Yes' : 'No'}
+              </Button>
+            ) : belly.public_struggle ? (
+              'Yes'
+            ) : (
+              'No'
+            )}
+          </LabeledList.Item>
+          {/* SPLURT MODULAR EDIT END */}
         </LabeledList>
       )}
       {selectedTab === 3 && <BellyVisuals belly={belly} />}
