@@ -36,6 +36,7 @@
 	allow_bureaucratic_error = FALSE
 	job_flags = STATION_JOB_FLAGS | JOB_ANTAG_BLACKLISTED | JOB_CANNOT_OPEN_SLOTS
 	human_authority = JOB_AUTHORITY_NON_HUMANS_ALLOWED
+	tgui_icon = FA_ICON_CLIPBOARD
 
 /obj/effect/landmark/start/nanotrasen_crew_trainer
 	name = "Nanotrasen Crew Trainer"
