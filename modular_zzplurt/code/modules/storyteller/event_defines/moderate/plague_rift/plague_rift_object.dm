@@ -110,12 +110,19 @@
 
 	// Both items and mobs inherit from /atom/movable.
 	var/atom/movable/to_throw = new typepath(get_turf(src))
+	configure_spawn(to_throw)
 	var/list/turf_targets = list()
 	for(var/turf/target in oview(5, src))
 		turf_targets += target
 
 	if(length(turf_targets))
 		to_throw.throw_at(pick(turf_targets), 5, 2)
+
+/// Replace the default retaliatory AI on any fire shark spawned by this rift.
+/obj/effect/plague_rift/proc/configure_spawn(atom/movable/spawned)
+	if(istype(spawned, /mob/living/basic/heretic_summon/fire_shark))
+		// PossessPawn removes the previous controller and attaches this new hostile controller.
+		new /datum/ai_controller/basic_controller/simple/simple_hostile(spawned)
 
 /// Flying oil that becomes a slippery puddle on impact.
 /obj/effect/plague_oil_glob
@@ -180,7 +187,8 @@
 			)
 
 	// One guaranteed wild fireshark
-	new /mob/living/basic/heretic_summon/fire_shark/wild(drop_turf)
+	var/mob/living/basic/heretic_summon/fire_shark/wild/fire_shark = new(drop_turf)
+	configure_spawn(fire_shark)
 
 	// Three independent uncommon maintenance loot rolls.
 	for(var/loot_roll in 1 to 3)
