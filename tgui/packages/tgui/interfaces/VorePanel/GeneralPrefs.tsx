@@ -127,8 +127,6 @@ export const PREF_TYPE_MAP = {
   cyborg_sleepers: { component: PrefBinary, name: 'Cyborg Sleepers' },
   // Rogue Star preferences
   selective_preference: { component: PrefSelective, name: 'Selective Pref' },
-  allow_spont_slipvore: { component: PrefBinary, name: 'Slip Vore' },
-  allow_spont_stumblevore: { component: PrefBinary, name: 'Stumble Vore' },
   allow_spont_vertical_nom: { component: PrefBinary, name: 'Vertical Nom' },
   allow_resize_vore: { component: PrefBinary, name: 'Resize Vore' },
   allow_egg_vore: { component: PrefBinary, name: 'Egg Vore' },

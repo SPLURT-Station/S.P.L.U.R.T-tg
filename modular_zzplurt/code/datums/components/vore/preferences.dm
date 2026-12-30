@@ -5,18 +5,6 @@
 	savefile_key = "drain_allowed"
 
 // Rogue Star preference toggles
-/datum/vore_pref/toggle/allow_spont_slipvore
-	savefile_key = "allow_spont_slipvore"
-
-/datum/vore_pref/toggle/allow_spont_slipvore/create_default_value()
-	return FALSE
-
-/datum/vore_pref/toggle/allow_spont_stumblevore
-	savefile_key = "allow_spont_stumblevore"
-
-/datum/vore_pref/toggle/allow_spont_stumblevore/create_default_value()
-	return FALSE
-
 /datum/vore_pref/toggle/allow_spont_vertical_nom
 	savefile_key = "allow_spont_vertical_nom"
 

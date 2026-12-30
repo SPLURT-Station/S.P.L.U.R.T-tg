@@ -2,15 +2,9 @@
 	default_button_position = "EAST-4:22,SOUTH+1:7"
 
 /datum/component/vore
-	var/is_slipping = FALSE
-	var/slip_vore_cooldown = 0
-	var/stumble_vore_cooldown = 0
 
 /datum/component/vore/RegisterWithParent()
 	. = ..()
-	RegisterSignal(parent, COMSIG_MOB_SLIPPED, PROC_REF(on_owner_slipped))
-	RegisterSignal(parent, COMSIG_MOVABLE_CROSS, PROC_REF(on_owner_crossed))
-	RegisterSignal(parent, COMSIG_MOVABLE_BUMP, PROC_REF(on_owner_bumped))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(apply_belly_sprite_overlay))
 	if(isliving(parent))
 		ASSIGN_GAME_VERB(parent, /mob/living, vore_vertical_nom)
@@ -19,9 +13,6 @@
 
 /datum/component/vore/UnregisterFromParent()
 	UnregisterSignal(parent, list(
-		COMSIG_MOB_SLIPPED,
-		COMSIG_MOVABLE_CROSS,
-		COMSIG_MOVABLE_BUMP,
 		COMSIG_ATOM_UPDATE_OVERLAYS,
 	))
 	if(isliving(parent))
@@ -104,81 +95,8 @@
 		MA.color = B.belly_sprite_color
 		overlays += MA
 
-/// Spontaneous vore: Slipvore (Rogue Star slipvore_vr.dm)
-/datum/component/vore/proc/on_owner_slipped(datum/source, knockdown_amount, slipped_on, lube_flags, paralyze, daze, force_drop)
-	SIGNAL_HANDLER
-	is_slipping = TRUE
-	addtimer(CALLBACK(src, PROC_REF(clear_slipping)), 3 SECONDS, TIMER_UNIQUE | TIMER_OVERRIDE)
-
-/datum/component/vore/proc/clear_slipping()
-	is_slipping = FALSE
-
-/datum/component/vore/proc/on_owner_crossed(datum/source, atom/movable/crossed)
-	SIGNAL_HANDLER
-	if(!isliving(crossed))
-		return
-	var/mob/living/pred = parent
-	var/mob/living/prey = crossed
-	if(pred == prey || !istype(pred))
-		return
-	var/datum/component/vore/prey_comp = prey.GetComponent(/datum/component/vore)
-	if(!prey_comp)
-		return
-	if(prey_comp.is_slipping && COOLDOWN_FINISHED(src, slip_vore_cooldown))
-		if(try_spontaneous_vore(prey, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into"))
-			prey_comp.is_slipping = FALSE
-			COOLDOWN_START(src, slip_vore_cooldown, 5 SECONDS)
-	else if(is_slipping && COOLDOWN_FINISHED(prey_comp, slip_vore_cooldown))
-		if(prey_comp.try_spontaneous_vore(pred, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into"))
-			is_slipping = FALSE
-			COOLDOWN_START(prey_comp, slip_vore_cooldown, 5 SECONDS)
-
-/// Spontaneous vore: Stumblevore (Rogue Star stumblevore_vr.dm)
-/datum/component/vore/proc/on_owner_bumped(datum/source, atom/movable/hit_atom)
-	SIGNAL_HANDLER
-	if(!isliving(hit_atom))
-		return
-	var/mob/living/stumbling = parent
-	var/mob/living/bumped = hit_atom
-	if(!istype(stumbling) || stumbling == bumped || stumbling.stat != 0)
-		return
-	if(stumbling.move_intent != MOVE_INTENT_RUN)
-		return
-	var/confused = stumbling.has_status_effect(/datum/status_effect/confusion)
-	var/blind = stumbling.has_status_effect(/datum/status_effect/grouped/blindness)
-	if(!confused && !blind)
-		return
-	if(!prob(50))
-		return
-	var/datum/component/vore/bumped_comp = bumped.GetComponent(/datum/component/vore)
-	if(!bumped_comp || !COOLDOWN_FINISHED(bumped_comp, stumble_vore_cooldown))
-		return
-	if(bumped_comp.try_spontaneous_vore(stumbling, /datum/vore_pref/toggle/allow_spont_stumblevore, "stumbles headfirst into"))
-		COOLDOWN_START(bumped_comp, stumble_vore_cooldown, 5 SECONDS)
-
-/// Shared preference-checked spontaneous vore executor (no raw unconsented forceMove)
-/datum/component/vore/proc/try_spontaneous_vore(mob/living/prey, pref_type, verb_phrase = "slides into")
-	var/mob/living/pred = parent
-	if(!istype(pred) || !istype(prey) || pred == prey || !selected_belly)
-		return FALSE
-	var/datum/vore_preferences/pred_prefs = pred.get_vore_prefs()
-	var/datum/vore_preferences/prey_prefs = prey.get_vore_prefs()
-	if(!pred_prefs || !prey_prefs)
-		return FALSE
-	if(!pred_prefs.read_preference(pref_type) || !prey_prefs.read_preference(pref_type))
-		return FALSE
-	if(!check_vore_preferences(pred, pred, prey, assume_active_consent = TRUE))
-		return FALSE
-	prey.forceMove(selected_belly)
-	pred.visible_message(
-		span_warning("[prey] [verb_phrase] [pred]'s [LOWER_TEXT(selected_belly.name)]!"),
-		pref_to_check = /datum/preference/toggle/erp/vore_enable,
-	)
-	return TRUE
-
 /// Vertical Nom verb (Rogue Star vertical_nom_vr.dm)
 GAME_VERB_DESC(/mob/living, vore_vertical_nom, "Nom from Above", "Pull someone up from an open space below you into your selected belly.", "IC")
-/mob/living/proc/vore_vertical_nom()
 	var/datum/component/vore/pred_comp = GetComponent(/datum/component/vore)
 	if(!pred_comp || !pred_comp.selected_belly)
 		to_chat(src, span_warning("You don't have a belly selected."))
@@ -237,7 +155,6 @@ GAME_VERB_DESC(/mob/living, vore_vertical_nom, "Nom from Above", "Pull someone u
 
 /// Chat healthbar verbs (Rogue Star chat_healthbar.dm)
 GAME_VERB(/mob/living, vore_print_healthbars, "Print Prey Healthbars", "IC")
-/mob/living/proc/vore_print_healthbars()
 	var/datum/component/vore/comp = GetComponent(/datum/component/vore)
 	if(!comp || !LAZYLEN(comp.vore_bellies))
 		to_chat(src, span_warning("You don't have any bellies."))
@@ -257,7 +174,6 @@ GAME_VERB(/mob/living, vore_print_healthbars, "Print Prey Healthbars", "IC")
 		to_chat(src, span_warning("There are no mobs in any of your bellies."))
 
 GAME_VERB(/mob/living, vore_print_classic_healthbar, "Print Classic Vore Healthbar", "IC")
-/mob/living/proc/vore_print_classic_healthbar()
 	if(!istype(loc, /obj/vore_belly))
 		to_chat(src, span_warning("You aren't inside a belly."))
 		return
