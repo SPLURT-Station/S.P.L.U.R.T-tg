@@ -248,6 +248,32 @@ GLOBAL_LIST_INIT(rs_egg_types, list(
 	"Red" = "egg_red",
 	"Rainbow" = "egg_rainbow",
 	"Spotted Pink" = "egg_pinkspots",
+	// SPLURT pregnancy egg sprites (modular_zzplurt/icons/obj/lewd/egg.dmi)
+	"Spider Cluster" = "egg_spidercluster",
+	"Dragon" = "egg_dragon",
+	"Corrupted Demon" = "egg_corrupteddemon",
+	"Holy" = "egg_holy",
+	"Fish" = "egg_fish",
+	"Insectoid" = "egg_insectoid",
+	"Ashwalker" = "egg_ashwalker",
+	"Void" = "egg_void",
+	"Polychrome" = "egg_polychrome",
+	"Ratvar" = "egg_ratvar",
+	"Hybrid" = "egg_hybrid",
+))
+
+GLOBAL_LIST_INIT(splurt_egg_states, list(
+	"egg_spidercluster",
+	"egg_dragon",
+	"egg_corrupteddemon",
+	"egg_holy",
+	"egg_fish",
+	"egg_insectoid",
+	"egg_ashwalker",
+	"egg_void",
+	"egg_polychrome",
+	"egg_ratvar",
+	"egg_hybrid",
 ))
 
 // Reagent presets mapped to real /tg/station reagent paths

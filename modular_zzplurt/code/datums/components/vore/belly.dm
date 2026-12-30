@@ -98,6 +98,7 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	if(!state)
 		state = "egg"
 	egg_state = state
+	icon = (state in GLOB.splurt_egg_states) ? 'modular_zzplurt/icons/obj/lewd/egg.dmi' : 'modular_zzplurt/icons/obj/egg_new_vr.dmi'
 	icon_state = state
 	if(custom_name)
 		name = custom_name
@@ -106,8 +107,12 @@ GLOBAL_LIST_INIT(rs_gurgled_overlays, init_rs_gurgled_overlays())
 	if(egg_open)
 		return FALSE
 	egg_open = TRUE
-	icon = 'modular_zzplurt/icons/obj/egg_open_vr.dmi'
-	icon_state = egg_state
+	if(egg_state in GLOB.splurt_egg_states)
+		icon = 'modular_zzplurt/icons/obj/lewd/egg.dmi'
+		icon_state = "[egg_state]_broken"
+	else
+		icon = 'modular_zzplurt/icons/obj/egg_open_vr.dmi'
+		icon_state = egg_state
 	desc = "An opened [name]."
 	var/turf/T = get_turf(src)
 	for(var/atom/movable/AM as anything in contents)
