@@ -15,16 +15,11 @@
 	var/datum/action/cooldown/sonar_ping/sonar_ping = new(human_who_gained_species)
 	reconstitute_form.Grant(human_who_gained_species)
 	sonar_ping.Grant(human_who_gained_species)
-	human_who_gained_species.add_movespeed_modifier(/datum/movespeed_modifier/xenochimera)
 
 /datum/species/xeno/on_species_loss(mob/living/carbon/human/C, datum/species/new_species, pref_load)
 	. = ..()
 	var/datum/action/innate/reconstitute_form/reconstitute_form = locate() in C.actions // (for the record, "C" isnt better)
 	qdel(reconstitute_form)
-	C.remove_movespeed_modifier(/datum/movespeed_modifier/xenochimera)
-
-/datum/movespeed_modifier/xenochimera
-	multiplicative_slowdown = -0.1
 
 #define ACTION_STATE_STANDBY 0
 #define ACTION_STATE_PREPARING 1
