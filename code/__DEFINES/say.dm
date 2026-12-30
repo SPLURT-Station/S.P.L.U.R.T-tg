@@ -127,7 +127,7 @@
 #define FOLLOW_OR_TURF_LINK(alice, bob, turfy) "<a href=byond://?src=[REF(alice)];follow=[REF(bob)];x=[turfy.x];y=[turfy.y];z=[turfy.z]>(F)</a>"
 
 //Don't set this very much higher then 1024 unless you like inviting people in to dos your server with message spam
-#define MAX_MESSAGE_LEN 4096 // TOASTE CHANGE!! TOASTE GAVE US MORE ERP!! splurt edit, original 2048 from skyrat doubled from 1024
+#define MAX_MESSAGE_LEN 8192 // TOASTE CHANGE!! TOASTE GAVE US MORE ERP!! splurt edit, original 2048 from skyrat doubled from 1024 -- doubled again to 8192 15/12/2026. TOASTE GAVE US EVEN MORE ERP!!! 
 #define MAX_NAME_LEN 42
 #define MAX_BROADCAST_LEN 512
 #define MAX_CHARTER_LEN 80
