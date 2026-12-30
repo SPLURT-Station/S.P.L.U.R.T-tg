@@ -97,6 +97,7 @@
 /datum/loadout_item/toys/toybaton
 	name = "Toy Wonderprod"
 	item_path = /obj/item/foam_baton/abductor
+
 /datum/loadout_item/toys/hatesplush
 	name = "Stunningly fat tailed plushie"
 	item_path = /obj/item/toy/plush/hatesplush
