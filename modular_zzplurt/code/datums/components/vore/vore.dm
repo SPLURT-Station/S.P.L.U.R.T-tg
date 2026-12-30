@@ -13,11 +13,9 @@
 	RegisterSignal(parent, COMSIG_MOVABLE_BUMP, PROC_REF(on_owner_bumped))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(apply_belly_sprite_overlay))
 	if(isliving(parent))
-		add_verb(parent, list(
-			/mob/living/proc/vore_vertical_nom,
-			/mob/living/proc/vore_print_healthbars,
-			/mob/living/proc/vore_print_classic_healthbar,
-		))
+		ASSIGN_GAME_VERB(parent, /mob/living, vore_vertical_nom)
+		ASSIGN_GAME_VERB(parent, /mob/living, vore_print_healthbars)
+		ASSIGN_GAME_VERB(parent, /mob/living, vore_print_classic_healthbar)
 
 /datum/component/vore/UnregisterFromParent()
 	UnregisterSignal(parent, list(
@@ -27,11 +25,9 @@
 		COMSIG_ATOM_UPDATE_OVERLAYS,
 	))
 	if(isliving(parent))
-		remove_verb(parent, list(
-			/mob/living/proc/vore_vertical_nom,
-			/mob/living/proc/vore_print_healthbars,
-			/mob/living/proc/vore_print_classic_healthbar,
-		))
+		UNASSIGN_GAME_VERB(parent, /mob/living, vore_vertical_nom)
+		UNASSIGN_GAME_VERB(parent, /mob/living, vore_print_healthbars)
+		UNASSIGN_GAME_VERB(parent, /mob/living, vore_print_classic_healthbar)
 	. = ..()
 
 /datum/component/vore/load_bellies_from_prefs()
@@ -181,11 +177,8 @@
 	return TRUE
 
 /// Vertical Nom verb (Rogue Star vertical_nom_vr.dm)
+GAME_VERB_DESC(/mob/living, vore_vertical_nom, "Nom from Above", "Pull someone up from an open space below you into your selected belly.", "IC")
 /mob/living/proc/vore_vertical_nom()
-	set name = "Nom from Above"
-	set desc = "Pull someone up from an open space below you into your selected belly."
-	set category = "IC"
-
 	var/datum/component/vore/pred_comp = GetComponent(/datum/component/vore)
 	if(!pred_comp || !pred_comp.selected_belly)
 		to_chat(src, span_warning("You don't have a belly selected."))
@@ -243,10 +236,8 @@
 	target.forceMove(pred_comp.selected_belly)
 
 /// Chat healthbar verbs (Rogue Star chat_healthbar.dm)
+GAME_VERB(/mob/living, vore_print_healthbars, "Print Prey Healthbars", "IC")
 /mob/living/proc/vore_print_healthbars()
-	set name = "Print Prey Healthbars"
-	set category = "IC"
-
 	var/datum/component/vore/comp = GetComponent(/datum/component/vore)
 	if(!comp || !LAZYLEN(comp.vore_bellies))
 		to_chat(src, span_warning("You don't have any bellies."))
@@ -265,10 +256,8 @@
 	if(!found)
 		to_chat(src, span_warning("There are no mobs in any of your bellies."))
 
+GAME_VERB(/mob/living, vore_print_classic_healthbar, "Print Classic Vore Healthbar", "IC")
 /mob/living/proc/vore_print_classic_healthbar()
-	set name = "Print Classic Vore Healthbar"
-	set category = "IC"
-
 	if(!istype(loc, /obj/vore_belly))
 		to_chat(src, span_warning("You aren't inside a belly."))
 		return
