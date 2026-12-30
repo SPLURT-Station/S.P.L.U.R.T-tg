@@ -128,13 +128,9 @@
 	if(!prey_comp)
 		return
 	if(prey_comp.is_slipping && COOLDOWN_FINISHED(src, slip_vore_cooldown))
-		if(try_spontaneous_vore(prey, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into"))
-			prey_comp.is_slipping = FALSE
-			COOLDOWN_START(src, slip_vore_cooldown, 5 SECONDS)
+		INVOKE_ASYNC(src, PROC_REF(do_spontaneous_vore), prey, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into", src, TRUE, prey_comp)
 	else if(is_slipping && COOLDOWN_FINISHED(prey_comp, slip_vore_cooldown))
-		if(prey_comp.try_spontaneous_vore(pred, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into"))
-			is_slipping = FALSE
-			COOLDOWN_START(prey_comp, slip_vore_cooldown, 5 SECONDS)
+		INVOKE_ASYNC(prey_comp, PROC_REF(do_spontaneous_vore), pred, /datum/vore_pref/toggle/allow_spont_slipvore, "slips directly into", prey_comp, TRUE, src)
 
 /// Spontaneous vore: Stumblevore (Rogue Star stumblevore_vr.dm), gated by SPONTANEOUS_VORE_ENABLED
 /datum/component/vore/proc/on_owner_bumped(datum/source, atom/movable/hit_atom)
@@ -158,8 +154,20 @@
 	var/datum/component/vore/bumped_comp = bumped.GetComponent(/datum/component/vore)
 	if(!bumped_comp || !COOLDOWN_FINISHED(bumped_comp, stumble_vore_cooldown))
 		return
-	if(bumped_comp.try_spontaneous_vore(stumbling, /datum/vore_pref/toggle/allow_spont_stumblevore, "stumbles headfirst into"))
-		COOLDOWN_START(bumped_comp, stumble_vore_cooldown, 5 SECONDS)
+	INVOKE_ASYNC(bumped_comp, PROC_REF(do_spontaneous_vore), stumbling, /datum/vore_pref/toggle/allow_spont_stumblevore, "stumbles headfirst into", bumped_comp, FALSE, null)
+
+/// Runs spontaneous vore asynchronously (may sleep via tgui prompts), then applies cooldowns/reset flags as appropriate.
+/datum/component/vore/proc/do_spontaneous_vore(mob/living/prey, pref_type, verb_phrase, datum/component/vore/cooldown_owner, is_slip, datum/component/vore/flag_owner)
+	if(!try_spontaneous_vore(prey, pref_type, verb_phrase))
+		return
+	if(flag_owner)
+		flag_owner.is_slipping = FALSE
+	if(!cooldown_owner)
+		return
+	if(is_slip)
+		COOLDOWN_START(cooldown_owner, slip_vore_cooldown, 5 SECONDS)
+	else
+		COOLDOWN_START(cooldown_owner, stumble_vore_cooldown, 5 SECONDS)
 
 /// Shared preference-checked spontaneous vore executor (no raw unconsented forceMove)
 /datum/component/vore/proc/try_spontaneous_vore(mob/living/prey, pref_type, verb_phrase = "slides into")
