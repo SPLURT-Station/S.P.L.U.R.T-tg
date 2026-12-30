@@ -4,6 +4,7 @@ import { useBackend, useSharedState } from 'tgui/backend';
 import {
   Box,
   Button,
+  Collapsible,
   ColorBox,
   Dropdown,
   FitText,
@@ -225,6 +226,28 @@ export const BellyUI = (props: {
               </Stack.Item>
               <Stack.Item>
                 <Button
+                  icon="upload"
+                  tooltip="Import single belly JSON (native or VRDB)"
+                  onClick={() =>
+                    act('edit_belly', { ref: belly.ref, var: 'import_belly' })
+                  }
+                >
+                  Import
+                </Button>
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="download"
+                  tooltip="Export this belly as JSON"
+                  onClick={() =>
+                    act('edit_belly', { ref: belly.ref, var: 'export_belly' })
+                  }
+                >
+                  Export
+                </Button>
+              </Stack.Item>
+              <Stack.Item>
+                <Button
                   icon="pencil"
                   selected={editing}
                   onClick={() => setEditing(!editing)}
@@ -347,6 +370,951 @@ export const BellyUI = (props: {
             ) : (
               toFixed(belly.brute_damage, 2)
             )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Oxy Damage">
+            {editing ? (
+              <NumberInput
+                value={belly.oxy_damage ?? 0}
+                minValue={0}
+                maxValue={data.max_brute_damage}
+                step={0.1}
+                format={(val) => toFixed(val, 2)}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'oxy_damage',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              toFixed(belly.oxy_damage ?? 0, 2)
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Tox Damage">
+            {editing ? (
+              <NumberInput
+                value={belly.tox_damage ?? 0}
+                minValue={0}
+                maxValue={data.max_brute_damage}
+                step={0.1}
+                format={(val) => toFixed(val, 2)}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'tox_damage',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              toFixed(belly.tox_damage ?? 0, 2)
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Nutrition Gain %">
+            {editing ? (
+              <NumberInput
+                value={belly.nutrition_percent ?? 100}
+                minValue={0}
+                maxValue={100}
+                step={5}
+                format={(val) => `${val}%`}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'nutrition_percent',
+                    value,
+                  })
+                }
+              />
+            ) : (
+              `${belly.nutrition_percent ?? 100}%`
+            )}
+          </LabeledList.Item>
+          {belly.digest_mode === types.DigestMode.Selective && (
+            <LabeledList.Item label="Selective Default">
+              {editing ? (
+                <Dropdown
+                  options={
+                    belly.rs_selective_choices ?? [
+                      'Default',
+                      'Digest',
+                      'Absorb',
+                      'Drain',
+                    ]
+                  }
+                  selected={belly.selective_preference ?? 'Digest'}
+                  onSelected={(value) =>
+                    act('edit_belly', {
+                      ref: belly.ref,
+                      var: 'selective_preference',
+                      value,
+                    })
+                  }
+                />
+              ) : (
+                (belly.selective_preference ?? 'Digest')
+              )}
+            </LabeledList.Item>
+          )}
+          {(belly.digest_mode === types.DigestMode.Shrink ||
+            belly.digest_mode === types.DigestMode.Grow ||
+            belly.digest_mode === types.DigestMode.SizeSteal) && (
+            <LabeledList.Item label="Target Size">
+              {editing ? (
+                <NumberInput
+                  value={belly.shrink_grow_size ?? 1}
+                  minValue={0.25}
+                  maxValue={2}
+                  step={0.05}
+                  format={(val) => `${toFixed(val, 2)}x`}
+                  onChange={(value) =>
+                    act('edit_belly', {
+                      ref: belly.ref,
+                      var: 'shrink_grow_size',
+                      value,
+                    })
+                  }
+                />
+              ) : (
+                `${toFixed(belly.shrink_grow_size ?? 1, 2)}x`
+              )}
+            </LabeledList.Item>
+          )}
+          {belly.digest_mode === types.DigestMode.Egg && (
+            <>
+              <LabeledList.Item label="Egg Type">
+                {editing ? (
+                  <Dropdown
+                    options={belly.rs_egg_types ?? ['Egg']}
+                    selected={belly.egg_type ?? 'Egg'}
+                    onSelected={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'egg_type',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  (belly.egg_type ?? 'Egg')
+                )}
+              </LabeledList.Item>
+              <LabeledList.Item label="Egg Name">
+                {editing ? (
+                  <Input
+                    value={belly.egg_name ?? ''}
+                    placeholder="Default (<prey>'s egg)"
+                    onChange={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'egg_name',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  belly.egg_name || 'Default'
+                )}
+              </LabeledList.Item>
+            </>
+          )}
+          <LabeledList.Item label="Leave Remains">
+            {editing ? (
+              <Button
+                icon={belly.leave_remains ? 'toggle-on' : 'toggle-off'}
+                selected={belly.leave_remains}
+                onClick={() =>
+                  act('edit_belly', { ref: belly.ref, var: 'leave_remains' })
+                }
+              >
+                {belly.leave_remains ? 'Yes' : 'No'}
+              </Button>
+            ) : belly.leave_remains ? (
+              'Yes'
+            ) : (
+              'No'
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Contaminates">
+            {editing ? (
+              <Button
+                icon={belly.contaminates ? 'toggle-on' : 'toggle-off'}
+                selected={belly.contaminates}
+                onClick={() =>
+                  act('edit_belly', { ref: belly.ref, var: 'contaminates' })
+                }
+              >
+                {belly.contaminates ? 'Yes' : 'No'}
+              </Button>
+            ) : belly.contaminates ? (
+              'Yes'
+            ) : (
+              'No'
+            )}
+          </LabeledList.Item>
+          {Boolean(belly.contaminates) && (
+            <>
+              <LabeledList.Item label="Contamination Color">
+                {editing ? (
+                  <Dropdown
+                    options={belly.rs_contamination_colors ?? ['green']}
+                    selected={belly.contamination_color ?? 'green'}
+                    onSelected={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'contamination_color',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  (belly.contamination_color ?? 'green')
+                )}
+              </LabeledList.Item>
+              <LabeledList.Item label="Contamination Flavor">
+                {editing ? (
+                  <Dropdown
+                    options={belly.rs_contamination_flavors ?? ['Generic']}
+                    selected={belly.contamination_flavor ?? 'Generic'}
+                    onSelected={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'contamination_flavor',
+                        value,
+                      })
+                    }
+                  />
+                ) : (
+                  (belly.contamination_flavor ?? 'Generic')
+                )}
+              </LabeledList.Item>
+            </>
+          )}
+          <LabeledList.Item label="Idle Emotes">
+            {editing ? (
+              <Button
+                icon={belly.emote_active ? 'toggle-on' : 'toggle-off'}
+                selected={belly.emote_active}
+                onClick={() =>
+                  act('edit_belly', { ref: belly.ref, var: 'emote_active' })
+                }
+              >
+                {belly.emote_active ? 'On' : 'Off'}
+              </Button>
+            ) : belly.emote_active ? (
+              `On (${belly.emote_time ?? 60}s)`
+            ) : (
+              'Off'
+            )}
+          </LabeledList.Item>
+          {Boolean(belly.emote_active) && editing && (
+            <LabeledList.Item label="Emote Interval">
+              <Button
+                onClick={() =>
+                  act('edit_belly', { ref: belly.ref, var: 'emote_time' })
+                }
+              >
+                {`${belly.emote_time ?? 60} seconds`}
+              </Button>
+            </LabeledList.Item>
+          )}
+          <LabeledList.Item label="Auto-Transfer">
+            {editing ? (
+              <Stack align="center" wrap>
+                <Stack.Item>
+                  <Button
+                    icon={belly.autotransfer_enabled ? 'toggle-on' : 'toggle-off'}
+                    selected={belly.autotransfer_enabled}
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'autotransfer_enabled',
+                      })
+                    }
+                  >
+                    {belly.autotransfer_enabled ? 'On' : 'Off'}
+                  </Button>
+                </Stack.Item>
+                {Boolean(belly.autotransfer_enabled) && (
+                  <>
+                    <Stack.Item>
+                      <Button
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'autotransfer_target',
+                          })
+                        }
+                      >
+                        {belly.autotransfer_target_name || 'Set Target'}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'autotransfer_delay',
+                          })
+                        }
+                      >
+                        {`${belly.autotransfer_delay ?? 60}s`}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'autotransfer_chance',
+                          })
+                        }
+                      >
+                        {`${belly.autotransfer_chance ?? 100}%`}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        tooltip="Secondary auto-transfer target (Rogue Star)"
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'autotransfer_target_secondary',
+                          })
+                        }
+                      >
+                        {`2nd: ${belly.autotransfer_target_secondary_name || 'None'}`}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        tooltip="Secondary auto-transfer chance %"
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'autotransfer_chance_secondary',
+                          })
+                        }
+                      >
+                        {`2nd %: ${belly.autotransfer_chance_secondary ?? 0}%`}
+                      </Button>
+                    </Stack.Item>
+                  </>
+                )}
+              </Stack>
+            ) : belly.autotransfer_enabled ? (
+              `${belly.autotransfer_target_name || 'No target'} (${belly.autotransfer_delay ?? 60}s, ${belly.autotransfer_chance ?? 100}%)`
+            ) : (
+              'Off'
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="RS Belly Options">
+            <Collapsible title="External Feeding, Absorbed Escape & Multipliers">
+              <LabeledList>
+                <LabeledList.Item label="Allow External Feeding">
+                  {editing ? (
+                    <Button
+                      icon={
+                        belly.allow_external_feeding
+                          ? 'toggle-on'
+                          : 'toggle-off'
+                      }
+                      selected={belly.allow_external_feeding}
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'allow_external_feeding',
+                        })
+                      }
+                    >
+                      {belly.allow_external_feeding ? 'Yes' : 'No'}
+                    </Button>
+                  ) : belly.allow_external_feeding ? (
+                    'Yes'
+                  ) : (
+                    'No'
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Overall Damage Mult">
+                  {editing ? (
+                    <NumberInput
+                      value={belly.belly_overall_mult ?? 1}
+                      minValue={0.1}
+                      maxValue={5}
+                      step={0.1}
+                      format={(v) => `${toFixed(v, 2)}x`}
+                      onChange={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'belly_overall_mult',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    `${toFixed(belly.belly_overall_mult ?? 1, 2)}x`
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Absorbed Escape %">
+                  {editing ? (
+                    <NumberInput
+                      value={belly.escapechance_absorbed ?? 0}
+                      minValue={0}
+                      maxValue={100}
+                      step={5}
+                      format={(v) => `${v}%`}
+                      onChange={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'escapechance_absorbed',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    `${belly.escapechance_absorbed ?? 0}%`
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Absorb Transfer Target">
+                  {editing ? (
+                    <Button
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'transferlocation_absorb',
+                        })
+                      }
+                    >
+                      {belly.transferlocation_absorb || 'None'}
+                    </Button>
+                  ) : (
+                    belly.transferlocation_absorb || 'None'
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Unconscious Eject %">
+                  {editing ? (
+                    <NumberInput
+                      value={belly.vore_unconcious_eject_chance ?? 0}
+                      minValue={0}
+                      maxValue={100}
+                      step={5}
+                      format={(v) => `${v}%`}
+                      onChange={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'vore_unconcious_eject_chance',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    `${belly.vore_unconcious_eject_chance ?? 0}%`
+                  )}
+                </LabeledList.Item>
+              </LabeledList>
+            </Collapsible>
+          </LabeledList.Item>
+          <LabeledList.Item label="Sprite Fullness Weights">
+            <Collapsible title="Configure Rogue Star Fullness Weights">
+              <LabeledList>
+                <LabeledList.Item label="Affects Belly Sprite">
+                  <Button
+                    disabled={!editing}
+                    selected={belly.affects_vore_sprites}
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'affects_vore_sprites',
+                      })
+                    }
+                  >
+                    {belly.affects_vore_sprites ? 'Yes' : 'No'}
+                  </Button>
+                </LabeledList.Item>
+                <LabeledList.Item label="Health Impacts Size">
+                  <Button
+                    disabled={!editing}
+                    selected={belly.health_impacts_size}
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'health_impacts_size',
+                      })
+                    }
+                  >
+                    {belly.health_impacts_size ? 'Yes' : 'No'}
+                  </Button>
+                </LabeledList.Item>
+                <LabeledList.Item label="Size Factor">
+                  <NumberInput
+                    value={belly.size_factor_for_sprite ?? 1}
+                    minValue={0.1}
+                    maxValue={5}
+                    step={0.1}
+                    format={(v) => `${toFixed(v, 2)}x`}
+                    onChange={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'size_factor_for_sprite',
+                        value,
+                      })
+                    }
+                  />
+                </LabeledList.Item>
+                <LabeledList.Item label="Count Absorbed">
+                  <Stack align="center">
+                    <Stack.Item>
+                      <Button
+                        disabled={!editing}
+                        selected={belly.count_absorbed_prey_for_sprite}
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'count_absorbed_prey_for_sprite',
+                          })
+                        }
+                      >
+                        {belly.count_absorbed_prey_for_sprite ? 'Yes' : 'No'}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <NumberInput
+                        value={belly.absorbed_multiplier ?? 1}
+                        minValue={0}
+                        maxValue={5}
+                        step={0.1}
+                        format={(v) => `${toFixed(v, 1)}x`}
+                        onChange={(value) =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'absorbed_multiplier',
+                            value,
+                          })
+                        }
+                      />
+                    </Stack.Item>
+                  </Stack>
+                </LabeledList.Item>
+                <LabeledList.Item label="Count Liquids">
+                  <Stack align="center">
+                    <Stack.Item>
+                      <Button
+                        disabled={!editing}
+                        selected={belly.count_liquid_for_sprite}
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'count_liquid_for_sprite',
+                          })
+                        }
+                      >
+                        {belly.count_liquid_for_sprite ? 'Yes' : 'No'}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <NumberInput
+                        value={belly.liquid_multiplier ?? 1}
+                        minValue={0}
+                        maxValue={5}
+                        step={0.1}
+                        format={(v) => `${toFixed(v, 1)}x`}
+                        onChange={(value) =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'liquid_multiplier',
+                            value,
+                          })
+                        }
+                      />
+                    </Stack.Item>
+                  </Stack>
+                </LabeledList.Item>
+                <LabeledList.Item label="Count Nutrition">
+                  <Stack align="center">
+                    <Stack.Item>
+                      <Button
+                        disabled={!editing}
+                        selected={belly.count_nutrition_for_sprite}
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'count_nutrition_for_sprite',
+                          })
+                        }
+                      >
+                        {belly.count_nutrition_for_sprite ? 'Yes' : 'No'}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <NumberInput
+                        value={belly.nutrition_multiplier ?? 1}
+                        minValue={0}
+                        maxValue={5}
+                        step={0.1}
+                        format={(v) => `${toFixed(v, 1)}x`}
+                        onChange={(value) =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'nutrition_multiplier',
+                            value,
+                          })
+                        }
+                      />
+                    </Stack.Item>
+                  </Stack>
+                </LabeledList.Item>
+                <LabeledList.Item label="Count Items">
+                  <Stack align="center">
+                    <Stack.Item>
+                      <Button
+                        disabled={!editing}
+                        selected={belly.count_items_for_sprite}
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'count_items_for_sprite',
+                          })
+                        }
+                      >
+                        {belly.count_items_for_sprite ? 'Yes' : 'No'}
+                      </Button>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <NumberInput
+                        value={belly.item_multiplier ?? 1}
+                        minValue={0}
+                        maxValue={5}
+                        step={0.1}
+                        format={(v) => `${toFixed(v, 1)}x`}
+                        onChange={(value) =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'item_multiplier',
+                            value,
+                          })
+                        }
+                      />
+                    </Stack.Item>
+                  </Stack>
+                </LabeledList.Item>
+              </LabeledList>
+            </Collapsible>
+          </LabeledList.Item>
+          <LabeledList.Item label="On-Mob Belly Sprite">
+            {editing ? (
+              <Stack align="center">
+                <Stack.Item>
+                  <Button
+                    icon={
+                      belly.belly_sprite_enabled ? 'toggle-on' : 'toggle-off'
+                    }
+                    selected={belly.belly_sprite_enabled}
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'belly_sprite_enabled',
+                      })
+                    }
+                  >
+                    {belly.belly_sprite_enabled ? 'On' : 'Off'}
+                  </Button>
+                </Stack.Item>
+                {Boolean(belly.belly_sprite_enabled) && (
+                  <>
+                    <Stack.Item>
+                      <Dropdown
+                        options={belly.rs_belly_sprite_states ?? []}
+                        selected={belly.belly_sprite_state ?? 'Human (Belly)'}
+                        onSelected={(value) =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'belly_sprite_state',
+                            value,
+                          })
+                        }
+                      />
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        color="transparent"
+                        onClick={() =>
+                          act('edit_belly', {
+                            ref: belly.ref,
+                            var: 'belly_sprite_color',
+                          })
+                        }
+                      >
+                        <ColorBox
+                          color={belly.belly_sprite_color ?? '#ffffff'}
+                        />
+                      </Button>
+                    </Stack.Item>
+                  </>
+                )}
+              </Stack>
+            ) : belly.belly_sprite_enabled ? (
+              belly.belly_sprite_state || 'On'
+            ) : (
+              'Off'
+            )}
+          </LabeledList.Item>
+          <LabeledList.Item label="Liquids / Reagents">
+            <Collapsible
+              title={`${belly.reagent_chosen ?? 'Water'} (${belly.reagent_volume ?? 0} / ${belly.reagent_max_volume ?? 100}u)`}
+            >
+              <LabeledList>
+                <LabeledList.Item label="Enable Reagent Belly">
+                  {editing ? (
+                    <Button
+                      icon={belly.reagentbellymode ? 'toggle-on' : 'toggle-off'}
+                      selected={belly.reagentbellymode}
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'reagentbellymode',
+                        })
+                      }
+                    >
+                      {belly.reagentbellymode ? 'On' : 'Off'}
+                    </Button>
+                  ) : belly.reagentbellymode ? (
+                    'On'
+                  ) : (
+                    'Off'
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Generation Flags">
+                  <Stack wrap>
+                    {[
+                      { label: 'Produce', flag: types.REAGENT_MODE_NUTRI },
+                      { label: 'Digest', flag: types.REAGENT_MODE_DIGEST },
+                      { label: 'Absorb', flag: types.REAGENT_MODE_ABSORB },
+                      { label: 'Drain', flag: types.REAGENT_MODE_DRAIN },
+                    ].map(({ label, flag }) => (
+                      <Stack.Item key={label}>
+                        <Button
+                          selected={Boolean(
+                            (belly.reagent_mode_flags ?? 0) & flag,
+                          )}
+                          disabled={!editing}
+                          onClick={() =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'toggle_reagent_flag',
+                              value: flag,
+                            })
+                          }
+                        >
+                          {label}
+                        </Button>
+                      </Stack.Item>
+                    ))}
+                  </Stack>
+                </LabeledList.Item>
+                <LabeledList.Item label="Reagent">
+                  {editing ? (
+                    <Dropdown
+                      options={belly.rs_reagent_choices ?? ['Water']}
+                      selected={belly.reagent_chosen ?? 'Water'}
+                      onSelected={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'reagent_chosen',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    (belly.reagent_chosen ?? 'Water')
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Max Volume">
+                  {editing ? (
+                    <NumberInput
+                      value={belly.custom_max_volume ?? 100}
+                      minValue={10}
+                      maxValue={500}
+                      step={10}
+                      format={(v) => `${v}u`}
+                      onChange={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'custom_max_volume',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    `${belly.custom_max_volume ?? 100}u`
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Gen Interval">
+                  {editing ? (
+                    <NumberInput
+                      value={belly.gen_time ?? 3}
+                      minValue={1}
+                      maxValue={60}
+                      step={1}
+                      format={(v) => `${v}s`}
+                      onChange={(value) =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'gen_time',
+                          value,
+                        })
+                      }
+                    />
+                  ) : (
+                    `${belly.gen_time ?? 3}s`
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Extract">
+                  <Button
+                    icon="flask"
+                    disabled={!belly.reagent_volume}
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'extract_reagents',
+                      })
+                    }
+                  >
+                    To Held Container
+                  </Button>
+                </LabeledList.Item>
+                <LabeledList.Item label="Touches Contents">
+                  {editing ? (
+                    <Button
+                      icon={belly.reagent_touches ? 'toggle-on' : 'toggle-off'}
+                      selected={belly.reagent_touches}
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'reagent_touches',
+                        })
+                      }
+                    >
+                      {belly.reagent_touches ? 'Yes' : 'No'}
+                    </Button>
+                  ) : belly.reagent_touches ? (
+                    'Yes'
+                  ) : (
+                    'No'
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Liquid Overlay">
+                  {editing ? (
+                    <Stack align="center">
+                      <Stack.Item>
+                        <Button
+                          icon={
+                            belly.liquid_overlay ? 'toggle-on' : 'toggle-off'
+                          }
+                          selected={belly.liquid_overlay}
+                          onClick={() =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'liquid_overlay',
+                            })
+                          }
+                        >
+                          {belly.liquid_overlay ? 'On' : 'Off'}
+                        </Button>
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          color="transparent"
+                          onClick={() =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'custom_reagentcolor',
+                            })
+                          }
+                          tooltip="Custom liquid color (Cancel to reset)"
+                        >
+                          <ColorBox
+                            color={belly.custom_reagentcolor || '#0064c8'}
+                          />
+                        </Button>
+                      </Stack.Item>
+                      <Stack.Item>
+                        <NumberInput
+                          value={belly.max_liquid_level ?? 100}
+                          minValue={10}
+                          maxValue={100}
+                          step={5}
+                          format={(v) => `${v}%`}
+                          onChange={(value) =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'max_liquid_level',
+                              value,
+                            })
+                          }
+                        />
+                      </Stack.Item>
+                    </Stack>
+                  ) : belly.liquid_overlay ? (
+                    `On (${belly.max_liquid_level ?? 100}%)`
+                  ) : (
+                    'Off'
+                  )}
+                </LabeledList.Item>
+                <LabeledList.Item label="Mush Overlay">
+                  {editing ? (
+                    <Stack align="center">
+                      <Stack.Item>
+                        <Button
+                          icon={belly.mush_overlay ? 'toggle-on' : 'toggle-off'}
+                          selected={belly.mush_overlay}
+                          onClick={() =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'mush_overlay',
+                            })
+                          }
+                        >
+                          {belly.mush_overlay ? 'On' : 'Off'}
+                        </Button>
+                      </Stack.Item>
+                      <Stack.Item>
+                        <Button
+                          color="transparent"
+                          onClick={() =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'mush_color',
+                            })
+                          }
+                        >
+                          <ColorBox color={belly.mush_color ?? '#664330'} />
+                        </Button>
+                      </Stack.Item>
+                      <Stack.Item>
+                        <NumberInput
+                          value={belly.mush_alpha ?? 255}
+                          minValue={0}
+                          maxValue={255}
+                          step={5}
+                          onChange={(value) =>
+                            act('edit_belly', {
+                              ref: belly.ref,
+                              var: 'mush_alpha',
+                              value,
+                            })
+                          }
+                        />
+                      </Stack.Item>
+                    </Stack>
+                  ) : belly.mush_overlay ? (
+                    'On'
+                  ) : (
+                    'Off'
+                  )}
+                </LabeledList.Item>
+              </LabeledList>
+            </Collapsible>
           </LabeledList.Item>
           <LabeledList.Item label="Muffle Radio">
             {editing ? (
@@ -802,16 +1770,159 @@ const BellyVisuals = (props: { belly: types.Belly }) => {
         </Stack>
       </Box>
       <Stack.Item basis="100%" mb={1} ml={0}>
+        <Section title="Rogue Star Multi-Layer Fullscreen">
+          <LabeledList>
+            <LabeledList.Item label="Overlay State">
+              <Dropdown
+                options={['', ...(belly.rs_fullscreen_states ?? [])]}
+                selected={belly.belly_fullscreen ?? ''}
+                onSelected={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'belly_fullscreen',
+                    value,
+                  })
+                }
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Colorization">
+              <Button
+                icon={belly.colorization_enabled ? 'toggle-on' : 'toggle-off'}
+                selected={belly.colorization_enabled}
+                onClick={() =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'colorization_enabled',
+                  })
+                }
+              >
+                {belly.colorization_enabled ? 'Colorized' : 'Classic'}
+              </Button>
+            </LabeledList.Item>
+            {Boolean(belly.colorization_enabled) && (
+              <LabeledList.Item label="Layer Colors">
+                <Stack align="center">
+                  <Stack.Item>
+                    <Button
+                      color="transparent"
+                      tooltip="Base layer color"
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'belly_fullscreen_color',
+                        })
+                      }
+                    >
+                      <ColorBox
+                        color={belly.belly_fullscreen_color ?? '#823232'}
+                      />{' '}
+                      Base
+                    </Button>
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      color="transparent"
+                      tooltip="Layer 1 overlay color (_l1)"
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'belly_fullscreen_color2',
+                        })
+                      }
+                    >
+                      <ColorBox
+                        color={belly.belly_fullscreen_color2 ?? '#ffffff'}
+                      />{' '}
+                      Layer 1
+                    </Button>
+                  </Stack.Item>
+                  <Stack.Item>
+                    <Button
+                      color="transparent"
+                      tooltip="Layer 2 overlay color (_l2)"
+                      onClick={() =>
+                        act('edit_belly', {
+                          ref: belly.ref,
+                          var: 'belly_fullscreen_color3',
+                        })
+                      }
+                    >
+                      <ColorBox
+                        color={belly.belly_fullscreen_color3 ?? '#823232'}
+                      />{' '}
+                      Layer 2
+                    </Button>
+                  </Stack.Item>
+                </Stack>
+              </LabeledList.Item>
+            )}
+            <LabeledList.Item label="Alpha">
+              <NumberInput
+                value={belly.belly_fullscreen_alpha ?? 255}
+                minValue={0}
+                maxValue={255}
+                step={5}
+                onChange={(value) =>
+                  act('edit_belly', {
+                    ref: belly.ref,
+                    var: 'belly_fullscreen_alpha',
+                    value,
+                  })
+                }
+              />
+            </LabeledList.Item>
+            <LabeledList.Item label="Healthbar HUD Theme">
+              <Stack align="center">
+                <Stack.Item>
+                  <Dropdown
+                    options={['', ...(belly.rs_healthbar_themes ?? [])]}
+                    selected={belly.belly_healthbar_overlay_theme ?? ''}
+                    onSelected={(value) =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'belly_healthbar_overlay_theme',
+                        value,
+                      })
+                    }
+                  />
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    color="transparent"
+                    tooltip="Healthbar overlay color"
+                    onClick={() =>
+                      act('edit_belly', {
+                        ref: belly.ref,
+                        var: 'belly_healthbar_overlay_color',
+                      })
+                    }
+                  >
+                    <ColorBox
+                      color={belly.belly_healthbar_overlay_color ?? '#ffffff'}
+                    />
+                  </Button>
+                </Stack.Item>
+              </Stack>
+            </LabeledList.Item>
+          </LabeledList>
+        </Section>
+      </Stack.Item>
+      <Stack.Item basis="100%" mb={1} ml={0}>
         <Button
           fluid
-          selected={belly.overlay_path === null}
-          onClick={() =>
+          selected={belly.overlay_path === null && !belly.belly_fullscreen}
+          onClick={() => {
             act('edit_belly', {
               ref: belly.ref,
               var: 'overlay_path',
               value: null,
-            })
-          }
+            });
+            act('edit_belly', {
+              ref: belly.ref,
+              var: 'belly_fullscreen',
+              value: '',
+            });
+          }}
           icon="eye-slash"
         >
           No Overlay

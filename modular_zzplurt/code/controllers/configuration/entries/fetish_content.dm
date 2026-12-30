@@ -12,3 +12,6 @@
 /datum/config_entry/number/sex_table_multiplier
 	default = 1
 	min_val = 0
+
+/datum/config_entry/flag/spontaneous_vore_enabled
+	default = TRUE
