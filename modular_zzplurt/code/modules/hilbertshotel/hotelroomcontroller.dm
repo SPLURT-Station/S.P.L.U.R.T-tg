@@ -13,6 +13,7 @@
 	rad_insulation = RAD_FULL_INSULATION
 	integrity_failure = 0
 	max_integrity = INFINITY
+	layer = WALL_OBJ_LAYER
 
 	/// The number of the hotel room
 	var/room_number

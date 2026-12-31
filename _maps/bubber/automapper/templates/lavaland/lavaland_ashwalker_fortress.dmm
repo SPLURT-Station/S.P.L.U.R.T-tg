@@ -62,6 +62,11 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"aG" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/flora/ash/seraka,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "aS" = (
 /obj/structure/stone_tile/surrounding_tile{
 	dir = 4
@@ -76,9 +81,9 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"ba" = (
-/mob/living/basic/mining/gutlunch/warrior,
+"bb" = (
 /obj/effect/mapping_helpers/no_lava,
+/obj/effect/decal/cleanable/blood/tracks,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "bh" = (
@@ -298,24 +303,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"dF" = (
-/obj/structure/wall_torch/spawns_lit/directional/west,
-/obj/structure/rack/wooden,
-/obj/item/clothing/suit/ash_plates{
-	pixel_x = -10
-	},
-/obj/item/clothing/suit/ash_plates/decorated{
-	pixel_x = -5;
-	pixel_y = 5
-	},
-/obj/item/clothing/suit/ash_plates,
-/obj/item/clothing/suit/ash_plates/decorated{
-	pixel_y = 5;
-	pixel_x = 5
-	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "dH" = (
 /obj/structure/rack/wooden,
 /obj/item/stack/sheet/glass{
@@ -367,6 +354,13 @@
 	},
 /obj/item/storage/bag/ore{
 	pixel_x = 2
+	},
+/obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"eG" = (
+/obj/structure/railing/wooden_fencing{
+	dir = 4
 	},
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
@@ -464,11 +458,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /obj/structure/ore_vein/stone,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"fP" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/structure/ore_container/food_trough/raptor_trough,
-/turf/open/floor/grass/lavaland,
 /area/ruin/unpowered/ash_walkers)
 "fU" = (
 /obj/structure/wall_torch/spawns_lit/directional/east,
@@ -611,6 +600,11 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"hX" = (
+/obj/effect/mapping_helpers/no_lava,
+/mob/living/basic/mining/gutlunch/warrior,
+/turf/open/floor/grass/lavaland,
+/area/ruin/unpowered/ash_walkers)
 "ik" = (
 /obj/structure/stone_tile/block{
 	dir = 8
@@ -679,23 +673,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"jL" = (
-/obj/item/melee/forged_reagent_weapon/bokken{
-	pixel_x = -7
-	},
-/obj/item/melee/forged_reagent_weapon/bokken{
-	pixel_x = 14
-	},
-/obj/item/melee/forged_reagent_weapon/bokken{
-	pixel_x = 7
-	},
-/obj/structure/rack/wooden,
-/obj/structure/stone_tile/block/burnt{
-	dir = 4
-	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "jO" = (
 /obj/structure/table/wood,
 /obj/effect/turf_decal/siding/wood{
@@ -749,14 +726,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"kr" = (
-/obj/structure/railing/wooden_fencing{
-	dir = 4
-	},
-/obj/structure/water_source/puddle,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "kP" = (
 /obj/structure/table/wood,
 /obj/item/reagent_containers/cup/bowl/mushroom_bowl{
@@ -801,6 +770,14 @@
 /obj/structure/stone_tile/block/burnt,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"lx" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/water_source/puddle,
+/obj/item/reagent_containers/cup/bucket/wooden{
+	pixel_x = -10
+	},
+/turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "lL" = (
 /obj/structure/table/wood,
@@ -851,14 +828,6 @@
 /obj/structure/stone_tile/block/cracked{
 	dir = 1
 	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"mw" = (
-/obj/structure/railing/wooden_fencing/gate{
-	dir = 1
-	},
-/obj/structure/stone_tile/block/cracked,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
@@ -951,20 +920,6 @@
 "ns" = (
 /obj/structure/flora/ash/cap_shroom,
 /obj/effect/mapping_helpers/no_lava,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"nA" = (
-/obj/structure/railing/wooden_fencing{
-	dir = 4
-	},
-/obj/structure/railing/wooden_fencing{
-	dir = 1
-	},
-/obj/structure/stone_tile/block,
-/obj/item/reagent_containers/cup/bucket/wooden{
-	pixel_x = -10
-	},
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
@@ -1093,11 +1048,6 @@
 "pk" = (
 /turf/closed/indestructible/riveted/boss/see_through,
 /area/ruin/unpowered/ash_walkers)
-"pm" = (
-/mob/living/basic/mining/gutlunch/grub,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "pn" = (
 /obj/structure/table/wood,
 /obj/item/cutting_board,
@@ -1105,6 +1055,14 @@
 /obj/structure/stone_tile/surrounding_tile{
 	dir = 8
 	},
+/obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"pB" = (
+/obj/structure/railing/wooden_fencing{
+	dir = 1
+	},
+/obj/structure/stone_tile/block/cracked,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
@@ -1425,11 +1383,6 @@
 "um" = (
 /turf/closed/wall/mineral/stone,
 /area/ruin/unpowered/ash_walkers)
-"un" = (
-/obj/machinery/cauldron,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "ut" = (
 /obj/effect/mapping_helpers/no_lava,
 /turf/closed/indestructible/riveted/boss,
@@ -1522,6 +1475,18 @@
 	},
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"uW" = (
+/obj/structure/railing/wooden_fencing/gate{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/no_lava,
+/mob/living/basic/chicken{
+	name = "\improper gunther";
+	desc = "An odd looking gutlunch, this one seems to have feathers and lay eggs, not like you'd complain about that.";
+	unsuitable_atmos_damage = 0
+	},
+/turf/open/floor/grass/lavaland,
 /area/ruin/unpowered/ash_walkers)
 "uZ" = (
 /obj/structure/stone_tile{
@@ -1630,15 +1595,6 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"wh" = (
-/obj/structure/railing/wooden_fencing{
-	dir = 1
-	},
-/obj/structure/ore_container/food_trough/gutlunch_trough,
-/obj/structure/stone_tile/block/cracked,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "wM" = (
 /obj/structure/closet/xenoarch/ashwalker_version,
 /obj/effect/mapping_helpers/no_lava,
@@ -1668,6 +1624,23 @@
 /obj/structure/bed/maint,
 /obj/structure/curtain/bounty,
 /obj/structure/stone_tile/block{
+	dir = 4
+	},
+/obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"xb" = (
+/obj/item/melee/forged_reagent_weapon/bokken{
+	pixel_x = -7
+	},
+/obj/item/melee/forged_reagent_weapon/bokken{
+	pixel_x = 14
+	},
+/obj/item/melee/forged_reagent_weapon/bokken{
+	pixel_x = 7
+	},
+/obj/structure/rack/wooden,
+/obj/structure/stone_tile/block/burnt{
 	dir = 4
 	},
 /obj/effect/mapping_helpers/no_lava,
@@ -1722,22 +1695,10 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"xE" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/structure/closet/crate{
-	desc = "A metal box, stolen from the ruins of old colony.";
-	name = "old cargo crate"
-	},
-/obj/item/clothing/head/utility/hardhat/white,
-/obj/item/clothing/suit/hazardvest,
-/obj/item/clothing/shoes/jackboots/colonial,
-/obj/item/storage/box/tiziran_cans,
-/obj/item/toy/plush/lizard_plushie,
-/obj/item/storage/crayons,
-/obj/item/toy/crayon/spraycan,
-/obj/item/hand_labeler,
-/obj/item/raptor_dex,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
+"xF" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/reagent_dispensers/reagent_smithing_basin/prefilled,
+/turf/open/floor/stone/lavaland,
 /area/ruin/unpowered/ash_walkers)
 "xW" = (
 /obj/structure/railing/wooden_fencing{
@@ -1745,6 +1706,11 @@
 	},
 /obj/structure/flora/ash/tall_shroom,
 /obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"xX" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/effect/decal/remains/human,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "xZ" = (
@@ -1892,14 +1858,6 @@
 "zu" = (
 /turf/closed/indestructible/riveted/boss/see_through,
 /area/lavaland/surface/outdoors)
-"zE" = (
-/obj/structure/wall_torch/spawns_lit/directional/north,
-/obj/machinery/cauldron,
-/obj/structure/stone_tile/block{
-	dir = 4
-	},
-/turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
 "zK" = (
 /obj/structure/stone_tile/surrounding_tile/cracked,
 /obj/structure/wall_torch/spawns_lit/directional/north,
@@ -1948,14 +1906,6 @@
 /obj/effect/decal/cleanable/blood/trail_holder,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"Aa" = (
-/mob/living/basic/chicken/gunther,
-/obj/structure/railing/wooden_fencing/gate{
-	dir = 1
-	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/floor/grass/lavaland,
-/area/ruin/unpowered/ash_walkers)
 "Ad" = (
 /obj/structure/stone_tile/surrounding/burnt,
 /obj/effect/mapping_helpers/no_lava,
@@ -1991,11 +1941,6 @@
 /obj/structure/geyser,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"AF" = (
-/obj/effect/decal/cleanable/dirt,
-/obj/structure/reagent_dispensers/reagent_smithing_basin/prefilled,
-/turf/open/floor/stone/lavaland,
 /area/ruin/unpowered/ash_walkers)
 "AG" = (
 /obj/structure/table/wood,
@@ -2064,12 +2009,12 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"BU" = (
-/obj/structure/railing/wooden_fencing{
-	dir = 1
-	},
-/obj/structure/stone_tile/block,
+"Bu" = (
 /obj/effect/mapping_helpers/no_lava,
+/mob/living/basic/mining/gutlunch/grub{
+	pixel_x = 0;
+	pixel_y = 0
+	},
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "Cf" = (
@@ -2123,6 +2068,18 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"Db" = (
+/obj/structure/railing/wooden_fencing{
+	dir = 4
+	},
+/obj/structure/railing/wooden_fencing{
+	dir = 1
+	},
+/obj/structure/stone_tile/block,
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/ore_container/food_trough/raptor_trough,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "Dh" = (
 /obj/structure/chair/pew/left{
 	dir = 4
@@ -2152,6 +2109,22 @@
 "Dq" = (
 /obj/structure/stone_tile/surrounding/burnt,
 /obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"Du" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/closet/crate{
+	desc = "A metal box, stolen from the ruins of old colony.";
+	name = "old cargo crate"
+	},
+/obj/item/clothing/head/utility/hardhat/white,
+/obj/item/clothing/suit/hazardvest,
+/obj/item/clothing/shoes/jackboots/colonial,
+/obj/item/storage/box/tiziran_cans,
+/obj/item/toy/plush/lizard_plushie,
+/obj/item/storage/crayons,
+/obj/item/toy/crayon/spraycan,
+/obj/item/hand_labeler,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "DD" = (
@@ -2255,17 +2228,20 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"Fi" = (
+/obj/structure/wall_torch/spawns_lit/directional/north,
+/obj/structure/stone_tile/block{
+	dir = 4
+	},
+/obj/machinery/cauldron,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "Fo" = (
 /obj/structure/chair/wood{
 	dir = 1
 	},
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"Fu" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/effect/spawner/random/lavaland_mob/raptor,
-/turf/open/floor/grass/lavaland,
 /area/ruin/unpowered/ash_walkers)
 "FD" = (
 /obj/structure/bonfire/dense,
@@ -2361,17 +2337,17 @@
 /obj/item/weldingtool/mini,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"Hw" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/item/raptor_dex,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "HA" = (
 /obj/structure/statue/bone/rib,
 /obj/structure/stone_tile/block/burnt,
 /obj/effect/mapping_helpers/no_lava,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
-/area/ruin/unpowered/ash_walkers)
-"HB" = (
-/mob/living/basic/mining/gutlunch/milk,
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "HK" = (
 /obj/structure/closet/crate/wooden/storage_barrel,
@@ -2627,6 +2603,15 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/lava/smooth/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"LD" = (
+/obj/structure/railing/wooden_fencing{
+	dir = 1
+	},
+/obj/structure/stone_tile/block,
+/obj/effect/mapping_helpers/no_lava,
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "LK" = (
 /obj/structure/table/wood,
 /obj/structure/stone_tile/surrounding_tile/cracked{
@@ -2764,11 +2749,13 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
-"Np" = (
-/obj/effect/mapping_helpers/no_lava,
-/obj/structure/railing/wooden_fencing{
+"Nl" = (
+/obj/structure/railing/wooden_fencing/gate{
 	dir = 1
 	},
+/obj/structure/stone_tile/block/cracked,
+/obj/effect/mapping_helpers/no_lava,
+/obj/effect/decal/cleanable/blood/footprints,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "Nv" = (
@@ -2795,6 +2782,22 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/floor/wood/lavaland,
+/area/ruin/unpowered/ash_walkers)
+"Ob" = (
+/obj/structure/wall_torch/spawns_lit/directional/south,
+/obj/structure/rack/wooden,
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 1
+	},
+/obj/item/dice/d6/bone{
+	pixel_x = 3;
+	pixel_y = -3
+	},
+/obj/effect/mapping_helpers/no_lava,
+/obj/item/chisel{
+	pixel_x = -9
+	},
+/turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "On" = (
 /obj/structure/stone_tile/block/burnt{
@@ -2990,6 +2993,24 @@
 	pixel_x = -6
 	},
 /obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"RQ" = (
+/obj/structure/wall_torch/spawns_lit/directional/west,
+/obj/structure/rack/wooden,
+/obj/effect/mapping_helpers/no_lava,
+/obj/item/clothing/under/costume/gladiator/ash_walker/ash_plates{
+	pixel_x = -10
+	},
+/obj/item/clothing/under/costume/gladiator/ash_walker/ash_plates,
+/obj/item/clothing/under/costume/gladiator/ash_walker/ash_plates/decorated{
+	pixel_x = -5;
+	pixel_y = 5
+	},
+/obj/item/clothing/under/costume/gladiator/ash_walker/ash_plates/decorated{
+	pixel_x = 5;
+	pixel_y = 5
+	},
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "RU" = (
@@ -3260,6 +3281,11 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"Uq" = (
+/obj/effect/mapping_helpers/no_lava,
+/mob/living/basic/mining/gutlunch/milk,
+/turf/open/floor/grass/lavaland,
+/area/ruin/unpowered/ash_walkers)
 "Uw" = (
 /obj/structure/railing/wooden_fencing{
 	dir = 8
@@ -3292,6 +3318,14 @@
 	dir = 4
 	},
 /obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"UP" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/structure/railing/wooden_fencing{
+	dir = 1
+	},
+/obj/structure/ore_container/food_trough/gutlunch_trough,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "UT" = (
@@ -3460,6 +3494,11 @@
 /obj/effect/mapping_helpers/no_lava,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
+"WX" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/effect/decal/cleanable/blood/drip,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
 "Xf" = (
 /obj/structure/stone_tile/block{
 	dir = 4
@@ -3490,22 +3529,6 @@
 /turf/open/misc/asteroid/lavaland_atmos{
 	name = "arena sand"
 	},
-/area/ruin/unpowered/ash_walkers)
-"Xx" = (
-/obj/structure/wall_torch/spawns_lit/directional/south,
-/obj/structure/rack/wooden,
-/obj/structure/stone_tile/surrounding_tile{
-	dir = 1
-	},
-/obj/item/chisel/ashwalker{
-	pixel_x = -9
-	},
-/obj/item/dice/d6/bone{
-	pixel_x = 3;
-	pixel_y = -3
-	},
-/obj/effect/mapping_helpers/no_lava,
-/turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "XA" = (
 /obj/structure/stone_tile/surrounding_tile/burnt,
@@ -3641,6 +3664,11 @@
 	dir = 8
 	},
 /obj/effect/mapping_helpers/no_lava,
+/turf/open/misc/asteroid/basalt/lava_land_surface,
+/area/ruin/unpowered/ash_walkers)
+"ZY" = (
+/obj/effect/mapping_helpers/no_lava,
+/obj/effect/spawner/random/lavaland_mob/raptor,
 /turf/open/misc/asteroid/basalt/lava_land_surface,
 /area/ruin/unpowered/ash_walkers)
 "ZZ" = (
@@ -3840,10 +3868,10 @@ Au
 qX
 LQ
 CV
-BU
-pm
+LD
+xX
 CV
-HB
+CV
 um
 GP
 Ho
@@ -3875,8 +3903,8 @@ zQ
 Do
 IQ
 zY
-mw
-CV
+Nl
+bb
 CV
 Zo
 um
@@ -3904,15 +3932,15 @@ GH
 CV
 CV
 CV
-Xx
+Ob
 JC
 sQ
-CV
+Hw
 mZ
 CV
-wh
-UA
-ba
+pB
+WX
+ZY
 CV
 um
 Ho
@@ -3945,8 +3973,8 @@ sQ
 Nv
 Wl
 CV
-nA
-kr
+Db
+eG
 Wf
 sQ
 um
@@ -4055,7 +4083,7 @@ CV
 cF
 YI
 ZZ
-AF
+xF
 JC
 Ho
 Ho
@@ -4245,7 +4273,7 @@ rD
 (18,1,1) = {"
 JC
 cs
-dF
+RQ
 WD
 JC
 JC
@@ -4751,7 +4779,7 @@ XA
 CV
 JC
 JC
-zE
+Fi
 qA
 CV
 hy
@@ -4862,7 +4890,7 @@ uT
 RW
 Ea
 CV
-Aa
+uW
 um
 Ho
 Ho
@@ -4948,7 +4976,7 @@ JC
 sQ
 sQ
 sQ
-un
+CV
 CV
 CV
 JC
@@ -5247,7 +5275,7 @@ CV
 CV
 CV
 CV
-xE
+Du
 um
 XC
 Ho
@@ -5310,10 +5338,10 @@ JC
 JC
 CV
 CV
-Np
+UP
 CV
-CV
-CV
+lx
+Bu
 HP
 HP
 HP
@@ -5346,11 +5374,11 @@ JC
 CV
 CV
 gT
-CV
+aG
 HP
 HP
 HP
-HP
+Uq
 HP
 HP
 JC
@@ -5383,9 +5411,9 @@ CV
 iv
 HP
 HP
+hX
 HP
 HP
-Fu
 HP
 HP
 JC
@@ -5421,7 +5449,7 @@ HP
 HP
 HP
 HP
-fP
+HP
 JC
 JC
 Ho
@@ -5440,7 +5468,7 @@ li
 li
 JC
 JC
-jL
+xb
 fU
 KC
 JC
