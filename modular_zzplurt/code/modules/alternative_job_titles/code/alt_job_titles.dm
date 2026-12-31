@@ -144,7 +144,6 @@
 
 /datum/job/station_engineer/New()
 	var/list/extra_titles = list(
-		"Apprentice Engineer",
 		"Astromechanic",
 		"Engi-Slut",
 		"Hazardous Material Operator",
@@ -174,7 +173,6 @@
 		"Bard",
 		"Bear Communist",
 		"Belly Massager",
-		"Blacksmith",
 		"Boxer",
 		"Clerk",
 		"Coffee Runner",
@@ -255,7 +253,7 @@
 	var/list/extra_titles = list(
 		"Chaotic Agent",
 		"Cumedian",
-		"Performer",
+		"Circus Performer",
 		"Scapegoat",
 		"Sexy Clown",
 		"Station Fool",
@@ -288,7 +286,7 @@
 
 /datum/job/curator/New()
 	var/list/extra_titles = list(
-		"Artist",
+		"Gallery Artist",
 		"Author",
 		"Gossip Coordinator",
 		"Tabloid Columnist",
@@ -347,7 +345,6 @@
 		"Sex Researcher",
 		"Tetromino Researcher",
 		"Toxins Researcher",
-		"Xenoarchaeologist",
 	)
 	LAZYADD(alt_titles, extra_titles)
 	. = ..()
@@ -395,7 +392,6 @@
 		"Medi-Slut",
 		"Medi-Stud",
 		"Medical Intern",
-		"Medical Resident",
 		"Medtech",
 		"Oral Doctor",
 		"Physical Examiner",
@@ -411,11 +407,11 @@
 		"Hypnotist",
 		"Psycholo-Slut",
 		"Psycholo-Stud",
-		"Rental Daddy",
-		"Rental Mommy",
+		"Clinical Psychologist",
+		"Counseling Psychologist",
 		"Sex Educator",
 		"Sexual Advisor",
-		"Gaslighter",
+		"Trauma Psychologist",
 		// "Psychiatrist",
 		// "Therapist",
 	)
@@ -426,7 +422,6 @@
 	var/list/extra_titles = list(
 		"Gene-Slut",
 		"Gene-Stud",
-		"Genetics Researcher",
 	)
 	LAZYADD(alt_titles, extra_titles)
 	. = ..()
