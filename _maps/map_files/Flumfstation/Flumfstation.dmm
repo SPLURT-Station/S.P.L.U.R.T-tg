@@ -4530,6 +4530,11 @@
 /obj/effect/spawner/random/structure/girder,
 /turf/open/floor/plating,
 /area/station/maintenance/port)
+"bea" = (
+/obj/structure/fake_stairs/directional/north,
+/obj/machinery/firealarm/directional/east,
+/turf/open/floor/iron/white,
+/area/station/medical/lower)
 "beb" = (
 /obj/item/book/manual/wiki/grenades,
 /obj/structure/table/glass,
@@ -4961,12 +4966,13 @@
 /obj/machinery/hydroponics/constructable,
 /obj/structure/window/spawner/directional/west,
 /obj/effect/turf_decal/siding/green{
-	dir = 4
+	dir = 6
 	},
 /obj/effect/turf_decal/box/corners,
 /obj/effect/turf_decal/box/corners{
 	dir = 4
 	},
+/obj/machinery/door/window/left/directional/north,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "biu" = (
@@ -13138,7 +13144,7 @@
 /obj/effect/turf_decal/box/corners{
 	dir = 1
 	},
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/right/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "dbg" = (
@@ -15020,6 +15026,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/door/window/right/directional/north,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "dya" = (
@@ -33237,7 +33244,7 @@
 /obj/effect/turf_decal/box/corners{
 	dir = 4
 	},
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/left/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "hAZ" = (
@@ -34372,13 +34379,18 @@
 /turf/open/floor/iron,
 /area/station/science/server)
 "hOs" = (
-/obj/structure/fake_stairs/directional/north,
-/obj/machinery/door/firedoor/border_only{
-	dir = 1
+/obj/machinery/hydroponics/constructable,
+/obj/structure/window/spawner/directional/west,
+/obj/effect/turf_decal/siding/green{
+	dir = 4
 	},
-/obj/machinery/firealarm/directional/east,
-/turf/open/floor/iron/white,
-/area/station/medical/medbay/central)
+/obj/effect/turf_decal/box/corners,
+/obj/effect/turf_decal/box/corners{
+	dir = 4
+	},
+/obj/machinery/door/window/left/directional/north,
+/turf/open/floor/iron,
+/area/station/service/hydroponics)
 "hOu" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/dark/visible,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
@@ -40111,6 +40123,13 @@
 /obj/structure/cable,
 /turf/closed/wall,
 /area/station/maintenance/aft)
+"jgR" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/effect/landmark/start/cook,
+/turf/open/floor/iron,
+/area/station/service/kitchen/shared_storage)
 "jgU" = (
 /obj/machinery/computer/apc_control,
 /obj/machinery/light/directional/north,
@@ -42260,10 +42279,12 @@
 /turf/open/floor/engine/hull/reinforced/air,
 /area/station/science/server)
 "jEu" = (
-/obj/machinery/door/firedoor/border_only,
-/obj/machinery/firealarm/directional/east,
-/turf/open/floor/iron/white,
-/area/station/medical/lower)
+/obj/effect/decal/cleanable/dirt,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/effect/landmark/start/botanist,
+/turf/open/floor/iron,
+/area/station/service/kitchen/shared_storage)
 "jEv" = (
 /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible,
 /obj/structure/cable,
@@ -44024,7 +44045,7 @@
 	dir = 1
 	},
 /obj/machinery/light/directional/east,
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/right/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "kal" = (
@@ -45103,6 +45124,7 @@
 /area/station/maintenance/department/security/greater)
 "koz" = (
 /obj/machinery/light/directional/east,
+/obj/machinery/firealarm/directional/east,
 /turf/open/openspace,
 /area/station/medical/medbay/central)
 "koA" = (
@@ -60343,6 +60365,7 @@
 	dir = 1
 	},
 /obj/effect/decal/cleanable/dirt,
+/obj/machinery/door/window/right/directional/north,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "nNo" = (
@@ -61544,7 +61567,7 @@
 /obj/effect/turf_decal/box/corners{
 	dir = 4
 	},
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/left/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "ocr" = (
@@ -62910,7 +62933,7 @@
 /obj/effect/turf_decal/box/corners{
 	dir = 1
 	},
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/right/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "otU" = (
@@ -69730,7 +69753,7 @@
 	network = list("ss13","service")
 	},
 /obj/machinery/light/directional/west,
-/obj/structure/window/spawner/directional/south,
+/obj/machinery/door/window/left/directional/south,
 /turf/open/floor/iron,
 /area/station/service/hydroponics)
 "pUG" = (
@@ -130647,7 +130670,7 @@ xOw
 ohm
 wqG
 tAv
-sNA
+jgR
 qwo
 bgE
 otG
@@ -131164,7 +131187,7 @@ oSP
 fhF
 sBs
 sBs
-sBs
+jEu
 eju
 eju
 pUH
@@ -132704,11 +132727,11 @@ nXT
 vMP
 aqP
 gvK
-qLX
-uRM
-uRM
-uRM
-bjX
+fHu
+hOs
+hOs
+hOs
+biq
 gvp
 cwv
 mjL
@@ -133475,10 +133498,10 @@ niC
 uig
 cgP
 dxi
-fHu
-biq
-biq
-biq
+qLX
+uRM
+uRM
+uRM
 bjX
 pif
 fXx
@@ -143806,8 +143829,8 @@ lxf
 xEp
 qJu
 oAF
-gKl
-jEu
+bea
+tdW
 osL
 erM
 sUB
@@ -190046,7 +190069,7 @@ mpe
 iwz
 xHw
 xHw
-xHw
+jgY
 xET
 hwg
 hwg
@@ -209340,7 +209363,7 @@ mEi
 wUl
 gZk
 qGQ
-hOs
+iUb
 koz
 stj
 kCn
